@@ -16,7 +16,7 @@ Built especially with heavy RPG/MMO game modes like **Hypixel SkyBlock** in mind
 Read NPC dialogue where you're already looking! Translated messages appear directly above character heads in the 3D world:
 - **Stacked Dialogue (Comic/RPG Style):** When an NPC speaks multiple lines rapidly, previous lines don't vanish! Earlier sentences slide upward into an elegant vertical stack so you can read everything in chronological order.
 - **Dynamic Reading Duration:** Bubble display time dynamically calculates based on message length (`4s + 65ms per character`). When translation completes, extra reading time is automatically added so you never run out of time before finishing a sentence.
-- **Modern Rounded Aesthetic:** Sleek rounded comic-balloon boxes with dark slate backdrop, sky blue borders, amber gold speaker titles, and a directional pointer tail pointing down to the character.
+- **Ticker Tape Design:** Every line is a strip of torn paper tape hanging on a thin wire above the speaker, with a red name tab on top. Older lines turn yellow.
 - **Full Control in Settings:** Toggle On/Off, adjust base display duration (3s - 15s), restrict to NPCs only, and adjust max visibility distance (6m - 32m).
 
 ### 💬 Interactive Chat Translation
@@ -55,7 +55,7 @@ Your **Epic** items stay purple, and your **Legendary** items remain orange!
 
 ### 🛡️ Smart Error Handling & Automatic Model Fallback
 - If an API key is missing or invalid, an in-game warning will appear directly in the tooltip or chat.
-- **Auto-Fallback on Rate Limit:** If an AI model hits rate limits (429), the mod silently and automatically retries using the next available model from the same provider!
+- **Auto-Fallback on Rate Limit:** If an AI model hits rate limits (429), is down or has been retired, the mod silently and automatically retries using the next available model from the same provider!
 
 ---
 
@@ -91,20 +91,21 @@ You have full control over the translation backend through the configuration men
 
 | Engine | Description |
 |---|---|
-| 🤖 **Gemini AI** | Google's latest Gemini models (e.g. Gemini 2.5 Flash, Flash-Lite). Excellent contextual understanding and formatting retention. Get a free API key at [Google AI Studio](https://aistudio.google.com). |
-| ⚡ **Groq AI** | Ultra-fast LLMs (Llama 3.3 70B, Qwen3) to contextually understand Minecraft and MMO terminology. Get a free API key at [console.groq.com](https://console.groq.com). |
-| 🌪️ **Mistral AI** | Mistral's powerful models (Mistral Large, Ministral). Reliable and high quality. Get a free API key at [console.mistral.ai](https://console.mistral.ai). |
-| 🌍 **OpenRouter AI** | Access a wide variety of LLMs (Claude, Llama, Qwen, DeepSeek, etc.) through a single unified API. Get a key at [openrouter.ai](https://openrouter.ai). |
+| 🤖 **Gemini AI** | Google's latest Gemini models (e.g. Gemini 3.5 Flash-Lite, 3.8 Flash). Excellent contextual understanding and formatting retention. Get a free API key at [Google AI Studio](https://aistudio.google.com). |
+| ⚡ **Groq AI** | Ultra-fast LLMs (GPT OSS 120B, Qwen3.8) to contextually understand Minecraft and MMO terminology. Get a free API key at [console.groq.com](https://console.groq.com). |
+| 🌪️ **Mistral AI** | Mistral's powerful models (Mistral Small, Mistral Large, Ministral). Reliable and high quality. Get a free API key at [console.mistral.ai](https://console.mistral.ai). |
+| 🌍 **OpenRouter AI** | Free models (Gemma, Nemotron and whatever OpenRouter picks automatically) through a single API. Get a key at [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | No API key required! Enjoy unlimited, fast, and completely free translations with zero setup. |
 
 ---
 
 ## 🔧 Configuration & Commands
 
+- **The Switchboard:** The settings screen is an old telephone exchange. Drag the red cord to the engine that should translate your chat, plug yellow cords in for items, and click a name plate to paste its API key, pick a model or try the line.
 - **In-game GUI:** `/translate` command, **`Z`** keybind, or `ESC → Mods → NPC & Items Translator`
 - **Dynamic Language:** Translate to your Minecraft Client Language automatically, or choose a specific Target Language.
 - **Keybinds:** `Options → Controls → Key Binds → NPC & Items Translator`
-- **Dictionary Reset:** `/translate DeleteDict` or via the in-game Hub menu.
+- **Dictionary Reset:** `/translate DeleteDict` or via the switchboard.
 
 ---
 
@@ -114,8 +115,7 @@ You have full control over the translation backend through the configuration men
 - **Supported Minecraft Versions:** `1.21.11`, `26.1`, `26.2`, `26.3`
 - **Dependencies:** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
-  - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)
-  - [ModMenu](https://modrinth.com/mod/modmenu)
+  - [ModMenu](https://modrinth.com/mod/modmenu) (optional)
 - **Side:** Client-side ONLY — 100% safe to use on multiplayer servers including Hypixel!
 
 ---

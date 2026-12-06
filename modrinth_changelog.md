@@ -1,28 +1,48 @@
-# NPC Translator v1.1.6 — Changelog
+# NPC Translator v1.6.0
 
-## 🐛 Bug Fixes
+For Minecraft 1.21.11, 26.1, 26.2 and 26.3 (Fabric). Pick the jar that matches your game version.
 
-### Chat Translation
-- **Fixed scroll position reset**: Translating an older message while scrolled up no longer jumps you to the bottom of chat.
-- **Fixed duplicate message targeting**: When multiple identical messages exist in chat (e.g. repeated NPC dialogue), clicking [Translate] on a specific one now correctly translates only that exact message — not the bottom-most copy.
-- **Fixed auto-translate not working**: Enabling "Auto-Translate Chat" now properly translates all incoming messages in real-time.
-- **Fixed username/NPC name translation**: The AI no longer translates speaker names, player names, or prefixes (e.g. `[NPC] Farmhand:`, `<PlayerName>`). Only the actual message content is translated.
+## The switchboard
 
-### Item Tooltip Translation
-- **Fixed unreliable key detection**: Pressing the translate key (default: X) now reliably triggers on the first press in inventories and chests. Previously required multiple presses due to tooltip render frequency conflicts.
-- **Improved RER/RRV compatibility**: Added per-tick toggle locking to prevent rapid state flickering caused by high-FPS tooltip rendering in Recipe Viewer mods.
+The settings screen is now an old telephone exchange. Five lines, five translation engines.
 
-## ✨ New Features
-- **Groq API setup guide**: Hovering over the "Groq API Key" field in settings now shows a step-by-step guide on how to get your free API key (localized in English and Turkish).
+- The red cord decides who translates your chat. Pull it out and plug it in somewhere else.
+- Yellow cords switch item translation on for each engine, with its key written next to the socket.
+- Click a name plate for that engine's card: paste an API key, pick a model, try the line.
+- The knife switch turns the whole mod off.
+- Works with Tab, arrow keys and Enter too.
 
-## ⚙️ Internal Improvements
-- Unique message ID system for precise chat message targeting
-- Scroll position preservation using `scrolledLines` accessor
-- `TOGGLED_THIS_TICK` debounce mechanism for tooltip key inputs
-- Proper JAR naming: output is now `npc_translator-{version}.jar`
+Speech bubbles are strips of ticker tape hanging above the NPC, and the welcome screen is a telegram.
 
----
+## Fixed
 
-**Full Compatibility:** Minecraft 1.21.11 (Fabric)  
-**Dependencies:** Fabric API, Cloth Config, Mod Menu  
-**License:** MIT
+**Chat**
+- [Translate] could change a different message, or write over an empty line.
+- A failed translation now says why instead of doing nothing.
+- NPC names are no longer translated by Google.
+
+**Items**
+- Mistral and OpenRouter item translation never worked. It does now.
+- Blank lines between item stats stay where they are.
+- Typing G, X or C in a search box no longer translates the item under the mouse.
+- Items with live prices no longer send a new request every time a number changes.
+- Changing your language no longer brings back translations in the old one.
+
+**Engines**
+- Most AI models in the lists had been shut down by their providers. The lists are up to date.
+- If a model is retired or down, the mod moves on to the next one.
+- A hanging connection no longer leaves an item on "Translating" forever.
+
+**Security**
+- A server could replace your Groq key with a clickable chat message (`/npc_setkey`). The command no longer stores keys; it opens the switchboard.
+
+**Voice**
+- Lines longer than 200 characters are read out in full.
+- Text that was not translated is read in English, not with your language's voice.
+
+**Bubbles**
+- On 1.21.11, bubbles no longer slide around while you sprint or draw a bow.
+
+## Dependencies
+
+Fabric API. Mod Menu is optional. YetAnotherConfigLib is no longer needed. Your old settings and API keys are kept.

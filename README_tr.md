@@ -16,7 +16,7 @@ Favori sunucularınızda oynarken dil engeli artık bir sorun olmamalı. **NPC &
 NPC diyaloglarını okumak için sohbet kutusuna bakmanıza gerek yok! Çevrilen mesajlar doğrudan oyun dünyasında karakterlerin başının üzerinde belirir:
 - **Üst Üste Biriken Balonlar (Çizgi Roman / RPG Stili):** NPC arka arkaya birkaç cümle kurduğunda önceki cümleler kaybolmaz! Eski balonlar zarifçe yukarı doğru kayarak sıralı bir yığın oluşturur, böylece tüm diyaloğu kronolojik sırada rahatça okuyabilirsiniz.
 - **Dinamik Okuma Süresi:** Balonun ekranda kalma süresi metnin uzunluğuna göre dinamik olarak hesaplanır (`4s + her harf için 65ms`). Çeviri tamamlandığında balona otomatik ek okuma süresi tanınır; böylece cümleyi bitiremeden balon asla yok olmaz.
-- **Modern Kavisli (Rounded) Tasarım:** Koyu arduvaz arka plan, gök mavisi çerçeve, altın sarısı `[NPC] İsim` başlığı ve konuşan karaktere yönelen işaret kuyruğu ile estetik çizgi roman balonu görünümü.
+- **Telgraf Şeridi Tasarımı:** Her satır, konuşanın başının üstünde ince bir tele asılı yırtık kâğıt şerittir; tepesinde kırmızı isim etiketi durur. Eski satırlar sararır.
 - **Gelişmiş Ayarlar:** Menüden açıp kapatabilir, temel gösterim süresini (3s - 15s), sadece NPC'ler filtresini ve maksimum görünürlük mesafesini (6m - 32m) kolayca ayarlayabilirsiniz.
 
 ### 💬 Etkileşimli Sohbet Çevirisi
@@ -55,7 +55,7 @@ Minecraft formatlarını bozan basit çevirmenlerin aksine, bu mod `§` renk kod
 
 ### 🛡️ Akıllı Hata Yakalama & Limitte Otomatik Model Değişimi
 - API anahtarı girilmediğinde veya hatalı olduğunda doğrudan eşya açıklamasında net bir uyarı görünür.
-- **Limitte Otomatik Geçiş:** Eğer bir model kota aşımına (429) takılırsa, mod çeviriyi yarıda bırakmaz; arka planda aynı sağlayıcının **bir sonraki uygun modeline** otomatik geçer!
+- **Limitte Otomatik Geçiş:** Eğer bir model kota aşımına (429) takılırsa, çökerse ya da kapatılmışsa, mod çeviriyi yarıda bırakmaz; arka planda aynı sağlayıcının **bir sonraki uygun modeline** otomatik geçer!
 
 ---
 
@@ -91,20 +91,21 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 
 | Motor | Açıklama |
 |---|---|
-| 🤖 **Gemini API** | Google'ın en yeni Gemini modelleri (Gemini 2.5 Flash, Flash-Lite vb.). [Google AI Studio](https://aistudio.google.com) üzerinden ücretsiz anahtar alınabilir. |
-| ⚡ **Groq API** | Minecraft terimlerini bağlam içinde anlamak için aşırı hızlı dil modelleri (Llama 3.3 70B, Qwen3). [console.groq.com](https://console.groq.com) üzerinden ücretsiz anahtar alınabilir. |
-| 🌪️ **Mistral API** | Mistral'in yüksek performanslı modelleri (Mistral Large vb.). [console.mistral.ai](https://console.mistral.ai) üzerinden ücretsiz anahtar alınabilir. |
-| 🌍 **OpenRouter API** | Claude, Llama, Qwen, DeepSeek gibi yüzlerce modele tek API ile erişim. [openrouter.ai](https://openrouter.ai) üzerinden anahtar alınabilir. |
+| 🤖 **Gemini API** | Google'ın en yeni Gemini modelleri (Gemini 3.5 Flash-Lite, 3.8 Flash vb.). [Google AI Studio](https://aistudio.google.com) üzerinden ücretsiz anahtar alınabilir. |
+| ⚡ **Groq API** | Minecraft terimlerini bağlam içinde anlamak için aşırı hızlı dil modelleri (GPT OSS 120B, Qwen3.8). [console.groq.com](https://console.groq.com) üzerinden ücretsiz anahtar alınabilir. |
+| 🌪️ **Mistral API** | Mistral'in yüksek performanslı modelleri (Mistral Small, Mistral Large vb.). [console.mistral.ai](https://console.mistral.ai) üzerinden ücretsiz anahtar alınabilir. |
+| 🌍 **OpenRouter API** | Tek API ile ücretsiz modeller (Gemma, Nemotron ve OpenRouter'ın otomatik seçtikleri). [openrouter.ai](https://openrouter.ai) üzerinden anahtar alınabilir. |
 | 🌐 **Google Translate** | API anahtarı gerekmez! Sınırsız, hızlı ve tamamen ücretsiz. |
 
 ---
 
 ## 🔧 Yapılandırma & Komutlar
 
+- **Santral:** Ayar ekranı eski bir telefon santralidir. Kırmızı kabloyu sohbetini çevirecek motora tak, sarı kablolarla eşya çevirisini aç. İsim plakasına tıklayınca API anahtarını yapıştırır, model seçer, hattı denersin.
 - **Oyun İçi Menü:** `/translate` komutu, **`Z`** kısayolu veya `ESC → Seçenekler → Mods → NPC & Items Translator`
 - **Dinamik Dil:** İster mevcut Minecraft dilinize otomatik çevirir, isterseniz sabit bir Hedef Dil seçebilirsiniz.
 - **Kısayollar:** `Seçenekler → Kontroller → Tuş Atamaları → NPC & Items Translator`
-- **Sözlük Sıfırlama:** `/translate DeleteDict` veya oyun içi menüden sözlüğü temizleyebilirsiniz.
+- **Sözlük Sıfırlama:** `/translate DeleteDict` veya santraldeki Unut düğmesinden sözlüğü temizleyebilirsiniz.
 
 ---
 
@@ -114,8 +115,7 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 - **Desteklenen Minecraft Sürümleri:** `1.21.11`, `26.1`, `26.2`, `26.3`
 - **Gerekli Modlar:** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
-  - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)
-  - [ModMenu](https://modrinth.com/mod/modmenu)
+  - [ModMenu](https://modrinth.com/mod/modmenu) (isteğe bağlı)
 - **Taraf:** YALNIZCA İstemci Taraflı (Client-side) — Hypixel dahil hiçbir sunucuda ban riski taşımaz!
 
 ---

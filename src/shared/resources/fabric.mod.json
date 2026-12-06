@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "hypixel-npc-and-items-translate",
+	"version": "${version}",
+	"name": "NPC & Items Translator",
+	"description": "Translates NPC chat and item tooltips on Hypixel SkyBlock and other servers. Google Translate works without a key; Gemini, Groq, Mistral and OpenRouter are optional. Client-side only.",
+	"authors": [
+		"KALPSIZ__"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/hypixel-npc-and-items-translate/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.npctranslator.NPCTranslatorClient"
+		],
+		"modmenu": [
+			"com.npctranslator.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"npc_translator.mixins.json",
+		"npc_translator.platform.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "${minecraft_range}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	}
+}

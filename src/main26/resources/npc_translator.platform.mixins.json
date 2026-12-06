@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.npctranslator.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ChatLinesAccessor",
+    "TooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.npctranslator.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CommandMixin",
+    "EditBoxMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

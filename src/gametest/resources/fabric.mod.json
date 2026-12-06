@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "npctranslator-gametest",
+	"version": "1.0.0",
+	"name": "NPC Translator tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.npctranslator.gametest.SwitchboardGameTest"
+		]
+	}
+}

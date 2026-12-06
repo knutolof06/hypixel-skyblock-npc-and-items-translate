@@ -16,7 +16,7 @@
 将目光集中在游戏世界中即可阅读！已翻译的消息将直接显示在 3D 世界中 NPC 的头顶上方：
 - **堆叠式对话（漫画/RPG 风格）：** 当 NPC 连续说出多句话时，先前的句子不会消失！较早的气泡会平滑向上滑动堆叠，让您可以按时间顺序从容阅读完整对话。
 - **动态阅读时长：** 气泡停留时间根据文字长度动态计算（`4秒 + 每字符 65毫秒`）。翻译完成后会自动延长停留时间，确保您在阅读完毕前气泡绝不提前消失。
-- **现代化圆角美学：** 柔和圆角漫画气泡框，深石板蓝半透明背景、天蓝色边框、琥珀金色 `[NPC] 名字` 标题，以及指向说话角色的三角形尾巴。
+- **电报纸条设计：** 每句话都是一条撕下的纸带，用细铁丝挂在说话者头顶，上方是红色姓名牌。旧的纸条会发黄。
 - **丰富的配置选项：** 在设置菜单中可轻松切换开关、调整基础显示时间（3秒 - 15秒）、限制仅对 NPC 生效以及调整最大可见距离（6格 - 32格）。
 
 ### 💬 交互式聊天翻译
@@ -55,7 +55,7 @@
 
 ### 🛡️ 智能错误处理与超额自动轮换模型
 - 若未填写 API 密钥或密钥无效，物品提示或聊天中将出现明确提示。
-- **速率超限自动降级：** 当某个 AI 模型达到并发或速率限制 (429) 时，模组会自动静默切换至同一提供商的**下一个可用模型**继续翻译！
+- **速率超限自动降级：** 当某个 AI 模型达到并发或速率限制 (429)、出现故障或已下线时，模组会自动静默切换至同一提供商的**下一个可用模型**继续翻译！
 
 ---
 
@@ -91,20 +91,21 @@
 
 | 引擎 | 说明 |
 |---|---|
-| 🤖 **Gemini AI** | 谷歌最新的 Gemini 模型（如 Gemini 2.5 Flash 等）。可在 [Google AI Studio](https://aistudio.google.com) 获取免费 API 密钥。 |
-| ⚡ **Groq AI** | 超快速的开源 LLM（Llama 3.3 70B、Qwen3 等），上下文理解准确。可在 [console.groq.com](https://console.groq.com) 获取免费 API 密钥。 |
-| 🌪️ **Mistral AI** | Mistral 的高性能模型（Mistral Large 等）。可在 [console.mistral.ai](https://console.mistral.ai) 获取免费 API 密钥。 |
-| 🌍 **OpenRouter AI** | 通过统一的 API 访问上百款顶尖模型（Claude、Llama、Qwen、DeepSeek 等）。可在 [openrouter.ai](https://openrouter.ai) 获取密钥。 |
+| 🤖 **Gemini AI** | 谷歌最新的 Gemini 模型（如 Gemini 3.5 Flash-Lite、3.8 Flash 等）。可在 [Google AI Studio](https://aistudio.google.com) 获取免费 API 密钥。 |
+| ⚡ **Groq AI** | 超快速的开源 LLM（GPT OSS 120B、Qwen3.8 等），上下文理解准确。可在 [console.groq.com](https://console.groq.com) 获取免费 API 密钥。 |
+| 🌪️ **Mistral AI** | Mistral 的高性能模型（Mistral Small、Mistral Large 等）。可在 [console.mistral.ai](https://console.mistral.ai) 获取免费 API 密钥。 |
+| 🌍 **OpenRouter AI** | 通过统一的 API 使用免费模型（Gemma、Nemotron 以及 OpenRouter 自动选择的模型）。可在 [openrouter.ai](https://openrouter.ai) 获取密钥。 |
 | 🌐 **Google 翻译** | 无需 API 密钥！免配置、完全免费且快速可用。 |
 
 ---
 
 ## 🔧 配置与命令
 
+- **电话总机：** 设置界面是一台老式电话总机。把红色插线插到负责翻译聊天的引擎上，用黄色插线开启物品翻译。点击名牌即可粘贴 API 密钥、选择模型或测试线路。
 - **游戏内界面：** `/translate` 命令、**`Z`** 快捷键，或 `ESC → 选项 → 模组 → NPC & Items Translator`
 - **动态语言：** 自动匹配您的 Minecraft 游戏语言，或指定固定的目标语言。
 - **按键绑定：** `选项 → 控制 → 按键绑定 → NPC & Items Translator`
-- **词典清理：** `/translate DeleteDict` 或通过游戏内菜单清空翻译缓存。
+- **词典清理：** `/translate DeleteDict` 或通过总机清空翻译缓存。
 
 ---
 
@@ -114,8 +115,7 @@
 - **支持的 Minecraft 版本：** `1.21.11`, `26.1`, `26.2`, `26.3`
 - **前置模组：** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
-  - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)
-  - [ModMenu](https://modrinth.com/mod/modmenu)
+  - [ModMenu](https://modrinth.com/mod/modmenu) （可选）
 - **运行端：** 仅客户端 (Client-side) — 在包括 Hypixel 在内的所有多人服务器上 100% 安全！
 
 ---

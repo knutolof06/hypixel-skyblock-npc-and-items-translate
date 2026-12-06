@@ -1,82 +1,99 @@
 plugins {
-	id 'fabric-loom' version "${loom_version}"
-	id 'maven-publish'
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
 
-version = project.mod_version
-group = project.maven_group
+// One build file for every supported Minecraft version: gradlew build -Pmc=26.3
+def target = new Properties()
+file("versions/${mc}.properties").withInputStream { target.load(it) }
+
+// 26.x ships unobfuscated; 1.21.11 still has to be remapped.
+def remapped = !mc.startsWith('26.')
+def javaVersion = target.java_version as int
+def platformDirs = target.platform_dirs.split(',')
+
+apply plugin: remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = mod_version
+group = maven_group
 
 base {
-    archivesName = "npc_translator"
+	archivesName = 'npc_translator'
 }
+
+// Keep the outputs of different Minecraft versions apart. build-all.ps1 moves them off the Desktop.
+layout.buildDirectory = file("${findProperty('buildRoot') ?: 'build'}/${mc}")
 
 repositories {
-	maven { url "https://maven.shedaniel.me/" }
-	maven { url "https://maven.terraformersmc.com/releases/" }
-	maven { url "https://maven.isxander.dev/releases" }
+	maven { url 'https://maven.terraformersmc.com/releases/' }
+	mavenCentral()
 }
 
-loom {
+sourceSets {
+	main {
+		java.srcDirs = ['src/shared/java'] + platformDirs.collect { "src/${it}/java" }
+		resources.srcDirs = ['src/shared/resources'] + platformDirs.collect { "src/${it}/resources" }
+	}
+	test {
+		java.srcDirs = ['src/test/java']
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'npctranslator-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:1.21.11+build.5:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	minecraft "com.mojang:minecraft:${target.minecraft_version}"
+	if (remapped) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${target.loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+		modCompileOnly "com.terraformersmc:modmenu:${target.modmenu_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${target.loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+		compileOnly "com.terraformersmc:modmenu:${target.modmenu_version}"
+	}
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	
-	modImplementation "dev.isxander:yet-another-config-lib:3.8.2+1.21.1-fabric"
-	modImplementation "com.terraformersmc:modmenu:13.0.2"
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
-
-	filesMatching("fabric.mod.json") {
-		expand "version": version
-	}
+	def values = [
+		version: mod_version,
+		minecraft_range: target.minecraft_range,
+		loader_version: target.loader_version,
+		java_version: target.java_version
+	]
+	inputs.properties values
+	filesMatching('fabric.mod.json') { expand values }
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 21
+	options.release = javaVersion
+	options.encoding = 'UTF-8'
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
 	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(javaVersion)
+	targetCompatibility = JavaVersion.toVersion(javaVersion)
+}
 
-	sourceCompatibility = JavaVersion.VERSION_21
-	targetCompatibility = JavaVersion.VERSION_21
+test {
+	useJUnitPlatform()
 }
 
 jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
-
-	from("LICENSE") {
-		rename { "${it}_$projectName"}
-	}
-}
-
-// configure the maven publication
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			from components.java
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
+	from('LICENSE') {
+		rename { "${it}_npc_translator" }
 	}
 }
