@@ -107,7 +107,7 @@ public final class BoardGameTest implements FabricClientGameTest {
         pointOnScreen(last[0], last[1]);
         game.waitTicks(10);
         game.takeScreenshot("gallery-lifted");
-        game.getInput().pressMouse(0);
+        game.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         game.waitTicks(10);
         check(config.design == Design.HANDHELD, "a click must choose the look: " + config.design);
         check(config.hasSeenWelcomeScreen, "the tips must come with the first board");
@@ -137,14 +137,14 @@ public final class BoardGameTest implements FabricClientGameTest {
 
         // Carry the red plug from Google to Groq.
         point(38, 82);
-        game.getInput().holdMouse(0);
+        game.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
         game.waitTicks(2);
         point(120, 110);
         game.waitTicks(3);
         game.takeScreenshot("board-carrying");
         point(142, 84);
         game.waitTicks(2);
-        game.getInput().releaseMouse(0);
+        game.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
         game.waitTicks(10);
         check(config.chatTranslationProvider == TranslationProvider.GROQ, "dragging the plug must choose the engine");
         click(38, 82);
@@ -233,7 +233,7 @@ public final class BoardGameTest implements FabricClientGameTest {
         click(303, 137);
         check(config.chatBubbleDuration == duration, "minus must take one away");
         click(150, 137);
-        game.getInput().pressMouse(1);
+        game.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
         game.waitTick();
         check(config.chatBubbleDuration == duration, "a click on the text must not change a number");
 
@@ -339,14 +339,14 @@ public final class BoardGameTest implements FabricClientGameTest {
             click(groq[0], groq[1]);
         } else {
             point(marker[0], marker[1]);
-            game.getInput().holdMouse(0);
+            game.getInput().holdMouse(InputConstants.MOUSE_BUTTON_LEFT);
             game.waitTicks(2);
             point((marker[0] + groq[0]) / 2, (marker[1] + groq[1]) / 2);
             game.waitTicks(3);
             game.takeScreenshot(name + "-carrying");
             point(groq[0], groq[1]);
             game.waitTicks(2);
-            game.getInput().releaseMouse(0);
+            game.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_LEFT);
         }
         game.waitTicks(3);
         check(config.chatTranslationProvider == TranslationProvider.GROQ, name + ": chat must move to Groq");
@@ -505,7 +505,7 @@ public final class BoardGameTest implements FabricClientGameTest {
     void click(int boardX, int boardY) {
         point(boardX, boardY);
         game.waitTick();
-        game.getInput().pressMouse(0);
+        game.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         game.waitTick();
     }
 

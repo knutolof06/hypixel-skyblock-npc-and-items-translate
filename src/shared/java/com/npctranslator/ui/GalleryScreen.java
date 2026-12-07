@@ -1,5 +1,6 @@
 package com.npctranslator.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Design;
 import com.npctranslator.platform.Game;
@@ -142,7 +143,7 @@ public final class GalleryScreen extends PaintedScreen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
         int cell = cellAt(event.x() / zoom, event.y() / zoom);
-        if (cell < 0 || event.button() != 0) return false;
+        if (cell < 0 || event.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
         choose(cell);
         return true;
     }

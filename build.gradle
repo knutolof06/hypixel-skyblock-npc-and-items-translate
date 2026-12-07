@@ -49,6 +49,11 @@ fabricApi {
 	}
 }
 
+// The game itself crashed on a test PC while several threads loaded 26.3.
+if (mc == '26.3') {
+	loom.runs.configureEach { vmArg '-Dmax.bg.threads=1' }
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${target.minecraft_version}"
 	if (remapped) {

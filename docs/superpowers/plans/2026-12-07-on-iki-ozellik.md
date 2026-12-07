@@ -45,7 +45,7 @@
 
 ## Sonraki Adım
 
-GitHub'a gönderildi, Modrinth'te yayında (7 Aralık 2026). 26.3 bu bilgisayarda açılmadığı için yalnız derlendi; gerçek Ollama ve Linux'ta ses tonu denenmedi.
+GitHub'a gönderildi, Modrinth'te yayında (7 Aralık 2026). 1.8.1 (26.3'te fare tıkları) hazır, yalnız 26.3 için yüklenecek. 26.3 oyun testi `-Dmax.bg.threads=1` ile burada çalışıyor ve geçiyor. Gerçek Ollama ve Linux'ta ses tonu denenmedi.
 
 ## Açık Sorular / Bekleyen Onaylar
 

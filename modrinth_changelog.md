@@ -1,3 +1,7 @@
+# NPC Translator v1.8.1
+
+**Minecraft 26.3:** mouse clicks work again. You could not choose a look, and in the settings a left click went the wrong way. The other game versions did not have this problem.
+
 # NPC Translator v1.8.0
 
 For Minecraft 1.21.11, 26.1, 26.2 and 26.3 (Fabric). Pick the jar that matches your game version.

@@ -1,5 +1,6 @@
 package com.npctranslator.ui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.config.ModConfig;
@@ -345,17 +346,19 @@ public abstract class Desk extends PaintedScreen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
-        if (event.button() > 1 || carrying) return carrying;
+        // The numbers behind these names changed in Minecraft 26.3.
+        boolean left = event.button() == InputConstants.MOUSE_BUTTON_LEFT;
+        if (carrying || !left && event.button() != InputConstants.MOUSE_BUTTON_RIGHT) return carrying;
         moveHand(event.x(), event.y());
         if (pressCasing()) return true;
         focused = null;
         held = partUnderHand();
-        if (event.button() == 0 && grabsMarker()) {
+        if (left && grabsMarker()) {
             carrying = true;
             carried = false;
             Part.sound(SoundEvents.TRIPWIRE_CLICK_OFF, 1.4f);
         } else if (held != null) {
-            held.use(event.button() == 0 ? 1 : -1);
+            held.use(left ? 1 : -1);
         } else if (card != null) {
             boolean besideCard = handX < CARD_X || handY < CARD_Y || handX >= CARD_X + Card.WIDTH || handY >= CARD_Y + Card.HEIGHT;
             if (besideCard) closeCard();
@@ -371,7 +374,7 @@ public abstract class Desk extends PaintedScreen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (carrying && event.button() != 0) return true;
+        if (carrying && event.button() != InputConstants.MOUSE_BUTTON_LEFT) return true;
         held = null;
         if (!carrying) return false;
         carrying = false;

@@ -1,10 +1,12 @@
 # build-all.ps1 ile derlenen jar dosyalarini Modrinth'e yukler, sayfa aciklamasini README.md ile yeniler.
 #   .\publish-modrinth.ps1          yukler
+#   .\publish-modrinth.ps1 -Versions 26.3   yalniz bu Minecraft surumunu yukler
 #   .\publish-modrinth.ps1 -Check   hicbir sey gondermez, ne yapacagini yazar
 # Jeton: https://modrinth.com/settings/pats ("Create versions" ve "Write projects" izinleri)
 # Yarida kalirsa tekrar calistirilabilir: Modrinth'te olan surum ve resimleri atlar.
 param(
     [switch] $Check,
+    [string[]] $Versions,
     [string] $JarDir = "$([Environment]::GetFolderPath('Desktop'))\npc-mods",
     [string] $Api = 'https://api.modrinth.com/v2'
 )
@@ -19,7 +21,7 @@ $Targets = @(
     @('26.1.1', '26.1', 'release'),
     @('26.1.2', '26.1', 'release'),
     @('26.2', '26.2', 'release'),
-    @('26.3', '26.3', 'beta')
+    @('26.3', '26.3', 'release')
 )
 
 Add-Type -AssemblyName System.Net.Http
@@ -62,7 +64,7 @@ function New-FilePart([string] $Path, [string] $Type) {
 
 $Project = Send-Modrinth GET "project/$Slug"
 $Known = @(Send-Modrinth GET "project/$Slug/version" | ForEach-Object { $_ }) | Where-Object { $_.version_number -eq $ModVersion } | ForEach-Object { $_.game_versions }
-$Missing = @($Targets | Where-Object { $Known -notcontains $_[0] })
+$Missing = @($Targets | Where-Object { $Known -notcontains $_[0] -and (-not $Versions -or $Versions -contains $_[0]) })
 $Pictures = @(Get-ChildItem "$JarDir\modrinth\[0-9][0-9] *.png" -ErrorAction SilentlyContinue | Sort-Object Name | Where-Object { $_.BaseName.Substring(3) -notin $Project.gallery.title })
 
 foreach ($target in $Missing) {

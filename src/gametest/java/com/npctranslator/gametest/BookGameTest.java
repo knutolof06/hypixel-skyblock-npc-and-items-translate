@@ -277,7 +277,7 @@ final class BookGameTest {
         game.getInput().typeChars("merhaba millet");
         int[] button = game.computeOnClient(client -> new int[]{client.getWindow().getWidth(), client.getWindow().getHeight(), client.getWindow().getGuiScale()});
         game.getInput().setCursorPos(button[0] - 15 * button[2], button[1] - 24 * button[2]);
-        game.getInput().pressMouse(0);
+        game.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
         game.waitTicks(15);
         game.takeScreenshot("reply-button");
         check(typed().equals("hi everyone"), "the button must do it too: " + typed());
