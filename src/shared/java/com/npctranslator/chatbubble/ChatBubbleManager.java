@@ -24,10 +24,10 @@ public class ChatBubbleManager {
         // Clean up expired bubbles from each speaker's stack
         BUBBLES_BY_SPEAKER.entrySet().removeIf(entry -> {
             List<ChatBubble> list = entry.getValue();
-            list.removeIf(b -> b.getAlpha() <= 0f);
+            list.removeIf(ChatBubble::isOver);
             return list.isEmpty();
         });
-        BUBBLES_BY_MSG_ID.values().removeIf(b -> b.getAlpha() <= 0f);
+        BUBBLES_BY_MSG_ID.values().removeIf(ChatBubble::isOver);
         return BUBBLES_BY_SPEAKER.values();
     }
 

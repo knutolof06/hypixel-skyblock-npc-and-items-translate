@@ -38,6 +38,11 @@ public class ChatBubble {
         this.durationMs = Math.min(this.durationMs, elapsed + 400L);
     }
 
+    /** Not the same as invisible: a new bubble is still fading in. */
+    public boolean isOver() {
+        return System.currentTimeMillis() - createdAt > durationMs;
+    }
+
     public float getAlpha() {
         long elapsed = System.currentTimeMillis() - createdAt;
         if (elapsed > durationMs) return 0f;

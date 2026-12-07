@@ -33,7 +33,7 @@
 - **自然语音输出：** 使用高质量 Google TTS 引擎自动朗读已翻译的 NPC 对话或聊天消息。
 - **完全自定义：** 可在设置菜单中轻松调节**语速** (0.25x - 2.00x) 和**音调 / 声音粗细** (0.60x - 1.40x)。
 - **跨平台与完全安全（彻底移除 PowerShell）：**
-  - **Windows：** 100% 内存中原生 Windows Multimedia (`winmm.dll`) C API 调用。绝不启动 PowerShell 或外部脚本，杜绝杀毒软件误报。
+  - **Windows：** 原生 Windows Multimedia (`winmm.dll`) C API 调用。绝不启动 PowerShell 或外部脚本，杜绝杀毒软件误报。
   - **macOS (MacBook / iMac)：** 原生调用 Apple CoreAudio (`/usr/bin/afplay`)，支持即时语速调节 (`-r`)，开箱即用，无需额外配置。
   - **Linux：** 自动适配常用原生音频管线 (`ffplay`, `mpv`, `play`)。
 - **智能对话队列：** 连续对话流畅有序地依次播放，避免音频重叠。

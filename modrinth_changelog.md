@@ -79,6 +79,7 @@ Speech bubbles follow the look you pick. Every screen also works with Tab, arrow
 - Text that was not translated is read in English, not with your language's voice.
 
 **Bubbles**
+- Some bubbles never showed up, most often on fast computers.
 - On 1.21.11, bubbles no longer slide around while you sprint or draw a bow.
 
 ## Dependencies

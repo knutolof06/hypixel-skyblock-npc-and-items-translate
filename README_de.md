@@ -33,7 +33,7 @@ Hören Sie NPC-Dialoge laut in Ihrer Sprache!
 - **Natürliche Sprachausgabe:** Liest übersetzte NPC-Nachrichten mithilfe der hochwertigen Google TTS-Engine automatisch vor.
 - **Vollständige Anpassung:** Passen Sie **Sprechgeschwindigkeit** (0.25x - 2.00x) und **Tonhöhe / Stimmlage** (0.60x - 1.40x) direkt im Menü an.
 - **Plattformübergreifend & Sicher (Kein PowerShell):**
-  - **Windows:** 100% nativer Windows Multimedia (`winmm.dll`) In-Memory-Aufruf. Kein PowerShell, keine externen Skripte und keine Antivirus-Fehlalarme.
+  - **Windows:** Nativer Windows-Multimedia-Aufruf (`winmm.dll`). Kein PowerShell, keine externen Skripte und keine Antivirus-Fehlalarme.
   - **macOS (MacBook / iMac):** Nativer Apple CoreAudio (`/usr/bin/afplay`) Player mit Echtzeit-Geschwindigkeitssteuerung (`-r`). Funktioniert ohne zusätzliche Installationen.
   - **Linux:** Automatische native Audioweiterleitung (`ffplay`, `mpv`, `play`).
 - **Intelligente Warteschlange:** Schnelle Dialogfolgen werden flüssig, nacheinander und ohne Überlappungen vorgelesen.

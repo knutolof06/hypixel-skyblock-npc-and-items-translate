@@ -45,8 +45,9 @@
 
 ## Sonraki Adım
 
-Kullanıcı 1.8.0 jar'larını oyunda dener, beğenirse push eder. 26.3 bu bilgisayarda açılmadığı için yalnız derlendi; gerçek Ollama ve Linux'ta ses tonu denenmedi.
+GitHub'a gönderildi. Kullanıcı `publish-modrinth.ps1` ile kendi jetonunu yazıp Modrinth'e yükler. 26.3 bu bilgisayarda açılmadığı için yalnız derlendi; gerçek Ollama ve Linux'ta ses tonu denenmedi.
 
 ## Açık Sorular / Bekleyen Onaylar
 
-- [ ] 1.7.0 ve 1.8.0 push (kullanıcı söyleyecek)
+- [x] 1.7.0 ve 1.8.0 push
+- [ ] Modrinth'e yükleme (kullanıcı çalıştıracak)

@@ -7,6 +7,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.chat.CallLog;
 import com.npctranslator.chat.WordBook;
+import com.npctranslator.chatbubble.ChatBubbleManager;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.platform.Game;
@@ -311,6 +312,7 @@ final class BookGameTest {
         game.getInput().pressKey(NPCTranslatorClient.readKey);
         game.waitTicks(15);
         game.takeScreenshot("read-sign");
+        checkBubble("Demirhane bahara kadar kapalı.");
         world.getServer().runCommand("execute at @p run setblock ~ ~1 ~3 minecraft:air");
         world.getServer().runCommand("execute at @p run setblock ~ ~ ~3 minecraft:air");
         world.getServer().runCommand("execute at @p run summon minecraft:text_display ~ ~1.5 ~4 {text:'Click to open the Bazaar',billboard:'center'}");
@@ -318,6 +320,7 @@ final class BookGameTest {
         game.getInput().pressKey(NPCTranslatorClient.readKey);
         game.waitTicks(15);
         game.takeScreenshot("read-hologram");
+        checkBubble("Bazaar'ı açmak için tıkla");
         world.getServer().runCommand("kill @e[type=minecraft:text_display]");
         game.waitTicks(5);
         game.getInput().pressKey(NPCTranslatorClient.readKey);
@@ -336,6 +339,11 @@ final class BookGameTest {
         game.waitTicks(3);
         check(game.computeOnClient(client -> button(Game.screen()).contains("Translate")), "and the translation again");
         game.runOnClient(client -> Game.setScreen(null));
+    }
+
+    private void checkBubble(String text) {
+        String shown = game.computeOnClient(client -> ChatBubbleManager.getActiveBubbleStacks().stream().flatMap(List::stream).map(bubble -> bubble.text).collect(Collectors.joining("|")));
+        check(shown.equals(text), "the translation must hang in the world: " + shown);
     }
 
     private static String button(Screen screen) {
