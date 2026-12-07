@@ -17,7 +17,7 @@ New-Item -ItemType Directory -Force $OutputDir, $Work | Out-Null
 $Failed = @()
 foreach ($mc in $Versions) {
     Write-Host "`nMinecraft $mc" -ForegroundColor Cyan
-    & "$PSScriptRoot\gradlew.bat" -p $PSScriptRoot build "-Pmc=$mc" "-PbuildRoot=$Work\out" --project-cache-dir "$Work\cache" --console=plain -q
+    & "$PSScriptRoot\gradlew.bat" -p $PSScriptRoot clean build "-Pmc=$mc" "-PbuildRoot=$Work\out" --project-cache-dir "$Work\cache" --console=plain -q
     if ($LASTEXITCODE -ne 0) {
         $Failed += $mc
         continue

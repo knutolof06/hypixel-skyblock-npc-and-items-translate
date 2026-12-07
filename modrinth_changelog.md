@@ -1,18 +1,28 @@
-# NPC Translator v1.6.0
+# NPC Translator v1.7.0
 
 For Minecraft 1.21.11, 26.1, 26.2 and 26.3 (Fabric). Pick the jar that matches your game version.
 
-## The switchboard
+## Ten looks
 
-The settings screen is now an old telephone exchange. Five lines, five translation engines.
+The settings screen was redrawn from scratch, ten times. The first time you join, all ten are shown side by side, running live. Click the one you like. You can switch at any time with the Look button in the settings.
 
-- The red cord decides who translates your chat. Pull it out and plug it in somewhere else.
-- Yellow cords switch item translation on for each engine, with its key written next to the socket.
-- Click a name plate for that engine's card: paste an API key, pick a model, try the line.
-- The knife switch turns the whole mod off.
-- Works with Tab, arrow keys and Enter too.
+Four for every day:
 
-Speech bubbles are strips of ticker tape hanging above the NPC, and the welcome screen is a telegram.
+- **Simple**: tabs, full names and an explanation under every setting.
+- **Dark list**: everything on one dark page. No tabs.
+- **Big buttons**: buttons too big to miss, with item pictures from your own resource pack.
+- **Notepad**: a checklist. What you change most is on the first page.
+
+Six for fun:
+
+- **Switchboard**: an old telephone exchange. Plug the red cord into the engine that should translate your chat.
+- **Radio**: pull the needle to a station. The ivory keys switch item translation on.
+- **Loom**: throw the shuttle under a ball of wool and watch the next row start.
+- **Departures**: a split-flap station board. The clock shows your real time.
+- **Sea chart**: send the ship to an island. Engines without an API key are still uncharted.
+- **Handheld**: four shades of green, and a villager who reads the help out to you. The buttons work.
+
+Speech bubbles follow the look you pick. Every screen also works with Tab, arrow keys and Enter.
 
 ## Fixed
 
@@ -34,7 +44,7 @@ Speech bubbles are strips of ticker tape hanging above the NPC, and the welcome 
 - A hanging connection no longer leaves an item on "Translating" forever.
 
 **Security**
-- A server could replace your Groq key with a clickable chat message (`/npc_setkey`). The command no longer stores keys; it opens the switchboard.
+- A server could replace your Groq key with a clickable chat message (`/npc_setkey`). The command no longer stores keys; it opens the settings.
 
 **Voice**
 - Lines longer than 200 characters are read out in full.

@@ -1,9 +1,9 @@
 package com.npctranslator.chatbubble;
 
 import com.npctranslator.config.ModConfig;
+import com.npctranslator.config.ModConfig.Design;
 import com.npctranslator.platform.Game;
 import com.npctranslator.ui.Canvas;
-import com.npctranslator.ui.Paper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,13 +18,11 @@ import org.joml.Vector3f;
 
 import java.util.List;
 
-/** What an NPC says, as strips of ticker tape hung on a wire above its head. */
+/** Shows what an NPC says above its head. {@link Balloon} paints it. */
 public final class ChatBubbleRenderer {
 
     private static final int LINE_ROOM = 165;
     private static final int MAX_LINES = 6;
-    private static final int STRIP = 11;
-    private static final int WIRE = 12;
 
     private ChatBubbleRenderer() {
     }
@@ -71,37 +69,18 @@ public final class ChatBubbleRenderer {
     }
 
     private static void drawStack(Canvas canvas, Font font, List<ChatBubble> stack, int headX, int headY) {
+        Design chosen = ModConfig.INSTANCE.design;
+        Balloon balloon = new Balloon(canvas, font, chosen == null ? Design.PLAIN : chosen, headX, headY);
         ChatBubble newest = stack.get(stack.size() - 1);
-        float fresh = newest.getAlpha();
-        int bottom = headY - WIRE;
-        // The wire kinks once, the way a bent one does.
-        canvas.fill(headX, bottom, 1, WIRE / 2, Paper.fade(0x2B2823, fresh));
-        canvas.fill(headX + 1, bottom + WIRE / 2, 1, WIRE - WIRE / 2, Paper.fade(0x2B2823, fresh));
-
+        balloon.post(newest.getAlpha());
         for (int i = stack.size() - 1; i >= 0; i--) {
             ChatBubble bubble = stack.get(i);
             float alpha = bubble.getAlpha();
             if (alpha <= 0.02f) continue;
-            float age = (stack.size() - 1 - i) * 0.5f;
-            int seed = bubble.msgId.hashCode();
             List<FormattedCharSequence> lines = font.split(FormattedText.of(bubble.text), LINE_ROOM);
-            for (int l = Math.min(lines.size(), MAX_LINES) - 1; l >= 0; l--) {
-                int width = font.width(lines.get(l)) + 10;
-                int x = headX - width / 2 + Math.floorMod(seed * 7 + l * 5, 5) - 2;
-                bottom -= STRIP + 1;
-                Paper.strip(canvas, x, bottom, width, STRIP, seed + l * 13, alpha, age);
-                canvas.text(lines.get(l), x + 5, bottom + 2, Paper.fade(0x3B3229, alpha), false);
-            }
-            bottom -= 2;
+            if (lines.isEmpty()) continue;
+            balloon.message(lines.subList(0, Math.min(lines.size(), MAX_LINES)), alpha, (stack.size() - 1 - i) * 0.5f, bubble.msgId.hashCode());
         }
-
-        Component name = Component.literal(newest.speakerName);
-        int width = font.width(name) + 8;
-        int x = headX - width / 2 - 6;
-        bottom -= STRIP - 1;
-        canvas.fill(x, bottom, width, STRIP, Paper.fade(0x8E2C22, fresh));
-        canvas.fill(x, bottom, width, 1, Paper.fade(0xB0392D, fresh));
-        canvas.fill(x, bottom + STRIP - 1, width, 1, Paper.fade(0x5E1A13, fresh));
-        canvas.text(name, x + 4, bottom + 2, Paper.fade(0xF7F0DC, fresh), false);
+        balloon.name(Component.literal(newest.speakerName).getVisualOrderText(), newest.getAlpha());
     }
 }

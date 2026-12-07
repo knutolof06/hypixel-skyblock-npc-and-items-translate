@@ -15,8 +15,7 @@ import com.npctranslator.translate.Languages;
 import com.npctranslator.translate.TranslateException;
 import com.npctranslator.translate.TranslationDictionary;
 import com.npctranslator.translate.Translator;
-import com.npctranslator.ui.SwitchboardScreen;
-import com.npctranslator.ui.WelcomeScreen;
+import com.npctranslator.ui.Desk;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -53,7 +52,6 @@ public final class NPCTranslatorClient implements ClientModInitializer {
     public static KeyMapping menuKey;
 
     private static boolean boardWanted;
-    private static boolean telegramWaiting;
 
     @Override
     public void onInitializeClient() {
@@ -66,10 +64,7 @@ public final class NPCTranslatorClient implements ClientModInitializer {
 
         ClientReceiveMessageEvents.MODIFY_GAME.register(ChatTranslator::onMessage);
         ClientTickEvents.END_CLIENT_TICK.register(NPCTranslatorClient::tick);
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(() -> {
-            ChatBubbleManager.clear();
-            telegramWaiting = !ModConfig.INSTANCE.hasSeenWelcomeScreen;
-        }));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(ChatBubbleManager::clear));
         // The dictionary lives as long as the visit to a server.
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> {
             forgetTranslations();
@@ -138,13 +133,11 @@ public final class NPCTranslatorClient implements ClientModInitializer {
         ItemKeys.tick();
         while (menuKey.consumeClick()) boardWanted = true;
         if (Game.screen() != null || client.player == null) return;
-        // Chat closes itself after a command, so screens have to wait for that.
-        if (boardWanted) {
+        // Chat closes itself after a command, so screens have to wait for that. Servers like to close
+        // screens too, so a player without a look is asked until there is an answer.
+        if (boardWanted || ModConfig.INSTANCE.design == null) {
             boardWanted = false;
-            Game.setScreen(new SwitchboardScreen(null));
-        } else if (telegramWaiting) {
-            telegramWaiting = false;
-            Game.setScreen(new WelcomeScreen());
+            Game.setScreen(Desk.open(null));
         }
     }
 

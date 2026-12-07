@@ -16,7 +16,7 @@ Speziell für anspruchsvolle RPG/MMO-Spielmodi wie **Hypixel SkyBlock** entwicke
 Lesen Sie Dialoge genau dort, wo Sie hinsehen! Übersetzte Nachrichten erscheinen direkt über den Köpfen der Charaktere in der 3D-Welt:
 - **Gestapelte Dialoge (Comic-/RPG-Stil):** Wenn ein NPC mehrere Sätze hintereinander sagt, verschwinden vorherige Sätze nicht! Ältere Sprechblasen gleiten sanft nach oben in einen vertikalen Stapel, sodass Sie alles in chronologischer Reihenfolge lesen können.
 - **Dynamische Lesedauer:** Die Anzeigedauer berechnet sich dynamisch anhand der Textlänge (`4s + 65ms pro Zeichen`). Nach Abschluss der Übersetzung wird zusätzliche Lesezeit gewährt, damit kein Text vorzeitig verschwindet.
-- **Tickerstreifen-Design:** Jede Zeile ist ein abgerissener Papierstreifen, der an einem dünnen Draht über dem Sprecher hängt, mit rotem Namensschild obenauf. Ältere Zeilen vergilben.
+- **Sprechblasen passend zum Design:** Schlichte dunkle Kästen, Zeilen wie Namensschilder, Comicblasen, Haftnotizen, Lochstreifen am Draht, beleuchtetes Radioglas, gewebter Streifen mit Fransen, Bahnhofsklappen, gerolltes Pergament oder eine Dialogbox wie in alten Spielen. Sie richten sich nach dem Design, das du für die Einstellungen gewählt hast.
 - **Vollständige Konfiguration:** Ein-/Ausschaltbar, Basisdauer (3s - 15s), Nur-NPC-Filter und maximale Sichtweite (6m - 32m) im Einstellungsmenü anpassbar.
 
 ### 💬 Interaktive Chat-Übersetzung
@@ -101,11 +101,11 @@ Wählen Sie Ihre bevorzugte Engine im Konfigurationsmenü (`/translate`, ModMenu
 
 ## 🔧 Konfiguration & Befehle
 
-- **Die Vermittlung:** Das Einstellungsmenü ist eine alte Telefonvermittlung. Stecke das rote Kabel in den Dienst, der deinen Chat übersetzen soll, und die gelben Kabel für Items ein. Ein Klick auf ein Namensschild öffnet die Karte für API-Schlüssel, Modell und Leitungstest.
+- **Zehn Designs:** Beim ersten Betreten zeigt der Mod zehn lebendige Einstellungsmenüs und du wählst eines aus. Vier sind für den schnellen Alltag: Schlicht (Reiter und Erklärungen), Dunkle Liste (alles auf einer Seite), Große Knöpfe und Notizblock (zum Abhaken). Sechs sind zum Spaß: Telefonvermittlung, Radio, Webstuhl, Abfahrtstafel, Seekarte und Handheld. Im Menü kannst du das Design jederzeit wechseln.
 - **Menü im Spiel:** Befehl `/translate`, Taste **`Z`** oder `ESC → Mods → NPC & Items Translator`
 - **Dynamische Sprache:** Automatisch in Ihre Minecraft-Sprache übersetzen oder eine feste Zielsprache wählen.
 - **Tastenbelegungen:** `Optionen → Steuerung → Tastenbelegung → NPC & Items Translator`
-- **Wörterbuch zurücksetzen:** `/translate DeleteDict` oder über die Vermittlung.
+- **Wörterbuch zurücksetzen:** `/translate DeleteDict` oder über die Einstellungen.
 
 ---
 

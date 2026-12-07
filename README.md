@@ -16,7 +16,7 @@ Built especially with heavy RPG/MMO game modes like **Hypixel SkyBlock** in mind
 Read NPC dialogue where you're already looking! Translated messages appear directly above character heads in the 3D world:
 - **Stacked Dialogue (Comic/RPG Style):** When an NPC speaks multiple lines rapidly, previous lines don't vanish! Earlier sentences slide upward into an elegant vertical stack so you can read everything in chronological order.
 - **Dynamic Reading Duration:** Bubble display time dynamically calculates based on message length (`4s + 65ms per character`). When translation completes, extra reading time is automatically added so you never run out of time before finishing a sentence.
-- **Ticker Tape Design:** Every line is a strip of torn paper tape hanging on a thin wire above the speaker, with a red name tab on top. Older lines turn yellow.
+- **Bubbles That Match Your Look:** Plain dark boxes, name-tag lines, comic bubbles, sticky notes, ticker tape on a wire, lit radio glass, a woven strip with fringe, station flaps, rolled parchment or a retro game dialogue box. They follow the look you picked for the settings.
 - **Full Control in Settings:** Toggle On/Off, adjust base display duration (3s - 15s), restrict to NPCs only, and adjust max visibility distance (6m - 32m).
 
 ### 💬 Interactive Chat Translation
@@ -101,11 +101,11 @@ You have full control over the translation backend through the configuration men
 
 ## 🔧 Configuration & Commands
 
-- **The Switchboard:** The settings screen is an old telephone exchange. Drag the red cord to the engine that should translate your chat, plug yellow cords in for items, and click a name plate to paste its API key, pick a model or try the line.
+- **Ten Looks:** The first time you join, the mod shows ten live settings screens and you pick one. Four are made for quick everyday use: Simple (tabs and explanations), Dark list (everything on one page), Big buttons and Notepad (a checklist). Six are for fun: Switchboard, Radio, Loom, Departures, Sea chart and Handheld. Change it any time with the **Look** button in the settings.
 - **In-game GUI:** `/translate` command, **`Z`** keybind, or `ESC → Mods → NPC & Items Translator`
 - **Dynamic Language:** Translate to your Minecraft Client Language automatically, or choose a specific Target Language.
 - **Keybinds:** `Options → Controls → Key Binds → NPC & Items Translator`
-- **Dictionary Reset:** `/translate DeleteDict` or via the switchboard.
+- **Dictionary Reset:** `/translate DeleteDict` or the Forget button in the settings.
 
 ---
 

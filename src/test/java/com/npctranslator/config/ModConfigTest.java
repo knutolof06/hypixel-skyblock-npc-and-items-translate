@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ModConfigTest {
@@ -26,6 +27,13 @@ class ModConfigTest {
         assertEquals(32, config.chatBubbleMaxDistance);
         assertEquals(1.0f, config.ttsSpeed);
         assertNotNull(config.groqModel);
+    }
+
+    @Test
+    void theLookIsOnlyAskedForOnce() {
+        assertNull(ModConfig.fromJson("{\"hasSeenWelcomeScreen\": true}").design);
+        assertNull(ModConfig.fromJson("{\"design\": \"A_LOOK_THAT_WAS_DROPPED\"}").design);
+        assertEquals(ModConfig.Design.CHART, ModConfig.fromJson("{\"design\": \"CHART\"}").design);
     }
 
     @Test

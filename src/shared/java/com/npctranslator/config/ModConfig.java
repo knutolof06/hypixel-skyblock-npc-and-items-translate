@@ -140,6 +140,21 @@ public class ModConfig {
     }
 
     public boolean hasSeenWelcomeScreen = false;
+    /** Null until the player has picked one. */
+    public Design design = null;
+
+    public enum Design {
+        PLAIN,
+        LIST,
+        TILES,
+        NOTEPAD,
+        SWITCHBOARD,
+        RADIO,
+        LOOM,
+        STATION,
+        CHART,
+        HANDHELD
+    }
 
     public boolean enabled = true;
     public TranslationProvider chatTranslationProvider = TranslationProvider.GOOGLE;

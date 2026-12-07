@@ -16,7 +16,7 @@ Favori sunucularınızda oynarken dil engeli artık bir sorun olmamalı. **NPC &
 NPC diyaloglarını okumak için sohbet kutusuna bakmanıza gerek yok! Çevrilen mesajlar doğrudan oyun dünyasında karakterlerin başının üzerinde belirir:
 - **Üst Üste Biriken Balonlar (Çizgi Roman / RPG Stili):** NPC arka arkaya birkaç cümle kurduğunda önceki cümleler kaybolmaz! Eski balonlar zarifçe yukarı doğru kayarak sıralı bir yığın oluşturur, böylece tüm diyaloğu kronolojik sırada rahatça okuyabilirsiniz.
 - **Dinamik Okuma Süresi:** Balonun ekranda kalma süresi metnin uzunluğuna göre dinamik olarak hesaplanır (`4s + her harf için 65ms`). Çeviri tamamlandığında balona otomatik ek okuma süresi tanınır; böylece cümleyi bitiremeden balon asla yok olmaz.
-- **Telgraf Şeridi Tasarımı:** Her satır, konuşanın başının üstünde ince bir tele asılı yırtık kâğıt şerittir; tepesinde kırmızı isim etiketi durur. Eski satırlar sararır.
+- **Arayüzüne Uyan Balonlar:** Düz koyu kutu, isim etiketi gibi satırlar, çizgi roman balonu, yapışkan not, tele asılı telgraf şeridi, ışıklı radyo camı, saçaklı dokuma, istasyon yaprakları, rulo parşömen ya da eski oyunlardaki diyalog kutusu. Balonlar, ayarlar için seçtiğin tasarıma uyar.
 - **Gelişmiş Ayarlar:** Menüden açıp kapatabilir, temel gösterim süresini (3s - 15s), sadece NPC'ler filtresini ve maksimum görünürlük mesafesini (6m - 32m) kolayca ayarlayabilirsiniz.
 
 ### 💬 Etkileşimli Sohbet Çevirisi
@@ -101,11 +101,11 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 
 ## 🔧 Yapılandırma & Komutlar
 
-- **Santral:** Ayar ekranı eski bir telefon santralidir. Kırmızı kabloyu sohbetini çevirecek motora tak, sarı kablolarla eşya çevirisini aç. İsim plakasına tıklayınca API anahtarını yapıştırır, model seçer, hattı denersin.
+- **On Arayüz:** İlk girişte mod sana on canlı ayar ekranı gösterir, birini seçersin. Dördü hızlı günlük kullanım için: Sade (sekmeler ve açıklamalar), Koyu liste (her şey tek sayfada), Büyük düğmeler ve Not defteri (tik atılan liste). Altısı keyif için: Santral, Radyo, Kilim tezgâhı, İstasyon, Deniz haritası, El konsolu. Ayarlardaki **Arayüz** düğmesiyle istediğin zaman değiştirirsin.
 - **Oyun İçi Menü:** `/translate` komutu, **`Z`** kısayolu veya `ESC → Seçenekler → Mods → NPC & Items Translator`
 - **Dinamik Dil:** İster mevcut Minecraft dilinize otomatik çevirir, isterseniz sabit bir Hedef Dil seçebilirsiniz.
 - **Kısayollar:** `Seçenekler → Kontroller → Tuş Atamaları → NPC & Items Translator`
-- **Sözlük Sıfırlama:** `/translate DeleteDict` veya santraldeki Unut düğmesinden sözlüğü temizleyebilirsiniz.
+- **Sözlük Sıfırlama:** `/translate DeleteDict` veya ayarlardaki Unut düğmesinden sözlüğü temizleyebilirsiniz.
 
 ---
 

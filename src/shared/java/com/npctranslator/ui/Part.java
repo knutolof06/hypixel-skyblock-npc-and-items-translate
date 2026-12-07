@@ -1,6 +1,5 @@
 package com.npctranslator.ui;
 
-import com.npctranslator.NPCTranslatorClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -8,15 +7,13 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.FormattedCharSequence;
 
-/** Something on the board a hand can work: a switch, a dial, a socket, a line on a card. */
+import java.util.List;
+
+/** A place a hand can work: a switch, a dial, a socket, a line on a card. */
 abstract class Part {
-
-    static final Identifier PARTS = Identifier.fromNamespaceAndPath(NPCTranslatorClient.MOD_ID, "textures/gui/parts.png");
-    static final int LABEL = 0xFFF3EBD3;
-    static final int VALUE = 0xFFFFD98A;
 
     final int x;
     final int y;
@@ -41,13 +38,12 @@ abstract class Part {
         return Component.empty();
     }
 
-    abstract void draw(Canvas canvas, Font font, boolean held);
-
-    /** @param direction 1 for a click or Enter, -1 for a right click or the left arrow */
+    /** @param direction 1 for a click or Enter, -1 for a right click */
     abstract void use(int direction);
 
-    static void sprite(Canvas canvas, int x, int y, int u, int v, int width, int height) {
-        canvas.picture(PARTS, x, y, u, v, width, height, 128, 128);
+    /** What turning it does: the mouse wheel, or the left and right arrow keys. False if it does not turn. */
+    boolean turn(int direction) {
+        return false;
     }
 
     static void sound(SoundEvent event, float pitch) {
@@ -59,6 +55,15 @@ abstract class Part {
         return font.width(text.getVisualOrderText());
     }
 
+    /** Breaks a text into lines that still fit once their letters have joined. */
+    static List<FormattedCharSequence> wrap(Font font, Component text, int room) {
+        List<FormattedCharSequence> lines = font.split(text, room);
+        for (int tried = room - 6; tried > room / 2 && lines.stream().anyMatch(line -> font.width(line) > room); tried -= 6) {
+            lines = font.split(text, tried);
+        }
+        return lines;
+    }
+
     /** Writes a label and cuts it short if it would run off its place. The note always has the full name. */
     static void write(Canvas canvas, Font font, Component text, int x, int y, int room, int color, boolean shadow) {
         if (widthOf(font, text) <= room) {
@@ -67,5 +72,9 @@ abstract class Part {
         }
         FormattedText cut = FormattedText.composite(font.substrByWidth(text, Math.max(0, room - font.width(".."))), FormattedText.of("..", Style.EMPTY));
         canvas.text(Language.getInstance().getVisualOrder(cut), x, y, color, shadow);
+    }
+
+    static void center(Canvas canvas, Font font, Component text, int middle, int y, int room, int color) {
+        write(canvas, font, text, middle - Math.min(widthOf(font, text), room) / 2, y, room, color, false);
     }
 }

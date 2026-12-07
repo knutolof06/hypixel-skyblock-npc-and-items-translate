@@ -3,10 +3,6 @@ package com.npctranslator.ui;
 /** Strips of paper cut by hand: no two ends are torn the same way. */
 public final class Paper {
 
-    public static final int INK = 0xFF3B3229;
-    public static final int FADED_INK = 0xFF84765A;
-    public static final int RED_INK = 0xFFA63326;
-
     private static final int LIGHT = 0xF7F0DC;
     private static final int FACE = 0xECE2C6;
     private static final int EDGE = 0xD3C49D;
@@ -28,6 +24,10 @@ public final class Paper {
             int color = row == 0 ? fade(mix(LIGHT, 0xD8CAA0, age), alpha) : row == height - 1 ? fade(mix(EDGE, 0xA8966C, age), alpha) : face;
             canvas.fill(x + left, y + row, width - left - right, 1, color);
         }
+    }
+
+    static int darker(int argb) {
+        return argb & 0xFF000000 | mix(argb, 0x1A120D, 0.3f);
     }
 
     private static int tear(int seed, int row) {
