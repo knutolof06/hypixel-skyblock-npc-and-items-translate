@@ -4,8 +4,10 @@
   "package": "com.npctranslator.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "BookAccessor",
     "CommandMixin",
-    "EditBoxMixin"
+    "EditBoxMixin",
+    "ScreenInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

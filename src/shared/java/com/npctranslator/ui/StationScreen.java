@@ -47,7 +47,7 @@ public final class StationScreen extends Desk {
     }
 
     private static int engineY(int line) {
-        return 48 + line * 13;
+        return 46 + line * 12;
     }
 
     private static int groupX(int group) {
@@ -69,9 +69,9 @@ public final class StationScreen extends Desk {
         Part.center(canvas, font, lookLabel(), 294, 18, 68, 0xFF16181A);
         drawClock(canvas);
 
-        Part.write(canvas, font, Setting.board("chat"), 12, 38, 56, 0xFF9AA3AA, false);
-        Part.write(canvas, font, Setting.board("engines"), 76, 38, 130, 0xFF9AA3AA, false);
-        Part.write(canvas, font, Setting.board("item"), 216, 38, 60, 0xFF9AA3AA, false);
+        Part.write(canvas, font, Setting.board("chat"), 12, 37, 56, 0xFF9AA3AA, false);
+        Part.write(canvas, font, Setting.board("engines"), 76, 37, 130, 0xFF9AA3AA, false);
+        Part.write(canvas, font, Setting.board("item"), 216, 37, 60, 0xFF9AA3AA, false);
         for (int i = 0; i < LINES.length; i++) drawEngine(canvas, font, seconds, i, on);
 
         for (int g = 0; g < 4; g++) Part.center(canvas, font, Setting.board(Setting.GROUPS[g]), groupX(g) + 25, groupY(g) + 31, 50, WHITE);
@@ -84,16 +84,11 @@ public final class StationScreen extends Desk {
         boolean chat = on && line == chatLine();
         boolean item = on && itemOn(line);
         State state = state(line);
-        String status = switch (state) {
-            case NO_KEY -> "no_key";
-            case READY -> "ready";
-            case FAULT -> "fault";
-        };
         Component name = Component.literal(LINES[line].displayName);
         flaps[0].draw(canvas, font, seconds, 8, y, 62, new Face(Component.empty(), WHITE, chat ? 0 : -1));
         flaps[1].draw(canvas, font, seconds, 72, y, 138, new Face(name, chat ? YELLOW : WHITE, -1));
         flaps[2].draw(canvas, font, seconds, 212, y, 66, new Face(item ? itemKey(line) : Component.empty(), YELLOW, item ? 12 : -1));
-        flaps[3].draw(canvas, font, seconds, 280, y, 116, new Face(on ? Setting.board(status) : Component.empty(),
+        flaps[3].draw(canvas, font, seconds, 280, y, 116, new Face(on ? status(line) : Component.empty(),
                 state == State.READY ? GREEN : state == State.FAULT ? RED : GREY, -1));
     }
 

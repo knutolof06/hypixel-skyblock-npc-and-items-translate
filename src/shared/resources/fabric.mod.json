@@ -3,7 +3,7 @@
 	"id": "hypixel-npc-and-items-translate",
 	"version": "${version}",
 	"name": "NPC & Items Translator",
-	"description": "Translates NPC chat and item tooltips on Hypixel SkyBlock and other servers. Google Translate works without a key; Gemini, Groq, Mistral and OpenRouter are optional. Client-side only.",
+	"description": "Translates NPC chat, items, signs and books on Hypixel SkyBlock and other servers. Google Translate works without a key; Gemini, Groq, Mistral, OpenRouter and Ollama are optional. Client-side only.",
 	"authors": [
 		"KALPSIZ__"
 	],

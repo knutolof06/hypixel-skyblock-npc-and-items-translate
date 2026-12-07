@@ -17,7 +17,7 @@ public record NumberTemplate(String text, List<String> numbers) {
     private static final Pattern NUMBER = Pattern.compile("(?<!§)\\d(?:[\\d.,:]*\\d)?");
     // Engines write 1,204.5 the way their language does: 1.204,5 or 1 204,5.
     private static final Pattern LOCAL_NUMBER = Pattern.compile("(?<!§)\\d(?:(?:[.,:]+|[ \u00a0\u202f](?=\\d{3}(?!\\d)))?\\d)*");
-    private static final Pattern SLOT = Pattern.compile("\u0001(\\d+)\u0002");
+    private static final Pattern SLOT = Pattern.compile("\u0001(\\d{1,3})\u0002");
 
     public static NumberTemplate of(String line) {
         return of(line, NUMBER);

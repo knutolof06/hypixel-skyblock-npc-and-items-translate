@@ -54,10 +54,10 @@ public final class HandheldScreen extends Desk {
         parts.clear();
         parts.addAll(menu);
         for (int i = 0; page == 0 && i < LINES.length; i++) {
-            int y = 29 + i * 17;
-            parts.add(new ChatPick(i, 170, y, 14, 16));
-            parts.add(new EngineName(i, 185, y, 64, 16));
-            parts.add(new ItemPick(i, 250, y, 50, 16));
+            int y = 28 + i * 15;
+            parts.add(new ChatPick(i, 170, y, 14, 14));
+            parts.add(new EngineName(i, 185, y, 64, 14));
+            parts.add(new ItemPick(i, 250, y, 50, 14));
         }
         for (int i = 0; page > 0 && i < 4; i++) addRow(171, 30 + i * 21, 144, 18, page - 1, i);
         parts.add(power);
@@ -110,7 +110,7 @@ public final class HandheldScreen extends Desk {
     }
 
     private void drawEngine(Canvas canvas, Font font, int line) {
-        int y = 33 + line * 17;
+        int y = 31 + line * 15;
         sprite(canvas, 173, y, 40, line == chatLine() ? 28 : 38, 9, 8);
         Part.write(canvas, font, shortName(line), 187, y, 64, DARK, false);
         sprite(canvas, 254, y, 52, itemOn(line) ? 28 : 38, 9, 8);

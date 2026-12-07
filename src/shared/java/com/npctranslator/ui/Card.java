@@ -15,6 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -69,7 +70,10 @@ class Card {
     // ---- an engine's card ---------------------------------------------------------------
 
     static final class Line extends Card {
+        private static final int MODELS = 5;
+
         private final TranslationProvider provider;
+        private Component found = Component.empty();
         private Component result = Component.empty();
         private int resultColor;
         private final int testWidth;
@@ -78,16 +82,14 @@ class Card {
             super(look, Component.literal(provider.displayName), close);
             this.provider = provider;
             Font font = Minecraft.getInstance().font;
-            if (provider != TranslationProvider.GOOGLE) {
-                int at = 10;
-                for (Stamp stamp : List.of(
-                        new Stamp(0, 0, 0, text("paste"), this::paste),
+            if (provider == TranslationProvider.OLLAMA) {
+                stamps(font, new Stamp(0, 0, 0, text("ollama.again"), this::lookForModels),
+                        new Stamp(0, 0, 0, text("ollama.get"), () -> openLink.accept(keyPage(provider))));
+                lookForModels();
+            } else if (provider != TranslationProvider.GOOGLE) {
+                stamps(font, new Stamp(0, 0, 0, text("paste"), this::paste),
                         new Stamp(0, 0, 0, text("erase"), () -> setKey("")),
-                        new Stamp(0, 0, 0, text("get"), () -> openLink.accept(keyPage(provider))))) {
-                    int width = Math.min(Part.widthOf(font, stamp.label) + 8, WIDTH - 10 - at);
-                    parts.add(new Stamp(at, line(1) - 2, width, stamp.label, stamp.action));
-                    at += width + 5;
-                }
+                        new Stamp(0, 0, 0, text("get"), () -> openLink.accept(keyPage(provider))));
                 Model[] models = ModConfig.models(provider);
                 for (int i = 0; i < models.length; i++) {
                     Model model = models[i];
@@ -105,6 +107,44 @@ class Card {
             });
         }
 
+        private void stamps(Font font, Stamp... stamps) {
+            int at = 10;
+            for (Stamp stamp : stamps) {
+                int width = Math.min(Part.widthOf(font, stamp.label) + 8, WIDTH - 10 - at);
+                parts.add(new Stamp(at, line(1) - 2, width, stamp.label, stamp.action));
+                at += width + 5;
+            }
+        }
+
+        /** Only Ollama itself knows which models are on this computer. */
+        private void lookForModels() {
+            found = text("ollama.looking");
+            NPCTranslatorClient.WORKERS.execute(() -> {
+                try {
+                    List<String> models = NPCTranslatorClient.TRANSLATOR.ollamaModels();
+                    Minecraft.getInstance().execute(() -> offer(models, text(models.isEmpty() ? "ollama.none" : "ollama.choose")));
+                } catch (TranslateException e) {
+                    Minecraft.getInstance().execute(() -> offer(List.of(), NPCTranslatorClient.explain(e)));
+                }
+            });
+        }
+
+        private void offer(List<String> models, Component caption) {
+            found = caption;
+            ModConfig config = ModConfig.INSTANCE;
+            List<String> shown = new ArrayList<>(models);
+            // There is room for five, and the one in use has to be among them.
+            if (shown.indexOf(config.ollamaModel) >= MODELS) Collections.swap(shown, shown.indexOf(config.ollamaModel), 0);
+            parts.removeIf(Choice.class::isInstance);
+            for (int i = 0; i < Math.min(MODELS, shown.size()); i++) {
+                String model = shown.get(i);
+                parts.add(parts.size() - 1, new Choice(10, line(2 + i) - 2, 216, Component.literal(model), () -> config.ollamaModel.equals(model), () -> {
+                    config.ollamaModel = model;
+                    NPCTranslatorClient.TRANSLATOR.forgetFault(provider);
+                }));
+            }
+        }
+
         static String keyPage(TranslationProvider provider) {
             return switch (provider) {
                 case GEMINI -> "https://aistudio.google.com/app/apikey";
@@ -112,6 +152,7 @@ class Card {
                 case MISTRAL -> "https://console.mistral.ai/api-keys/";
                 case OPENROUTER -> "https://openrouter.ai/settings/keys";
                 case GOOGLE -> "https://translate.google.com";
+                case OLLAMA -> "https://ollama.com/download";
             };
         }
 
@@ -120,6 +161,8 @@ class Card {
             super.draw(canvas, font, held);
             if (provider == TranslationProvider.GOOGLE) {
                 writeLines(canvas, font, text("free_line"), 0);
+            } else if (provider == TranslationProvider.OLLAMA) {
+                Part.write(canvas, font, found, 10, line(0), WIDTH - 20, look.faded(), false);
             } else {
                 canvas.text(text("key"), 10, line(0), look.faded(), false);
                 int at = 10 + Part.widthOf(font, text("key")) + 8;
@@ -137,7 +180,7 @@ class Card {
 
         @Override
         void paste() {
-            if (provider == TranslationProvider.GOOGLE) return;
+            if (provider == TranslationProvider.GOOGLE || provider == TranslationProvider.OLLAMA) return;
             String clip = Minecraft.getInstance().keyboardHandler.getClipboard().replaceAll("\\s", "");
             if (!clip.isEmpty() && clip.length() <= 300) setKey(clip);
         }
@@ -153,7 +196,7 @@ class Card {
             result = text("testing");
             resultColor = look.faded();
             Translator.Target target = NPCTranslatorClient.target();
-            NPCTranslatorClient.WORKERS.execute(() -> {
+            NPCTranslatorClient.work(provider, () -> {
                 try {
                     String answer = NPCTranslatorClient.TRANSLATOR.chatLine("Hello, traveler!", target, provider);
                     Minecraft.getInstance().execute(() -> {
@@ -215,7 +258,7 @@ class Card {
 
     // ---- things written on cards --------------------------------------------------------
 
-    private abstract static class Written extends Part {
+    abstract static class Written extends Part {
         Written(int x, int y, int width, int height) {
             super(x, y, width, height);
         }
@@ -223,7 +266,7 @@ class Card {
         abstract void draw(Canvas canvas, Font font, Look look, boolean held);
     }
 
-    private static class Stamp extends Written {
+    static class Stamp extends Written {
         final Component label;
         final Runnable action;
 
@@ -282,16 +325,19 @@ class Card {
 
         @Override
         void draw(Canvas canvas, Font font, Look look, boolean held) {
+            box(canvas, look, x, y, chosen.getAsBoolean());
+            write(canvas, font, label, x + 12, y + 2, width - 12, chosen.getAsBoolean() ? look.ink() : look.faded(), false);
+        }
+
+        static void box(Canvas canvas, Look look, int x, int y, boolean crossed) {
             canvas.fill(x, y + 2, 7, 1, look.faded());
             canvas.fill(x, y + 8, 7, 1, look.faded());
             canvas.fill(x, y + 3, 1, 5, look.faded());
             canvas.fill(x + 6, y + 3, 1, 5, look.faded());
-            if (chosen.getAsBoolean()) {
-                // Two quick strokes that overshoot the box.
-                int[][] cross = {{-1, 1}, {0, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 1}, {6, 2}, {5, 3}, {4, 4}, {2, 6}, {1, 7}, {0, 8}, {8, 0}};
-                for (int[] dot : cross) canvas.fill(x + dot[0], y + dot[1], 1, 1, look.accent());
-            }
-            write(canvas, font, label, x + 12, y + 2, width - 12, chosen.getAsBoolean() ? look.ink() : look.faded(), false);
+            if (!crossed) return;
+            // Two quick strokes that overshoot the box.
+            int[][] cross = {{-1, 1}, {0, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 1}, {6, 2}, {5, 3}, {4, 4}, {2, 6}, {1, 7}, {0, 8}, {8, 0}};
+            for (int[] dot : cross) canvas.fill(x + dot[0], y + dot[1], 1, 1, look.accent());
         }
 
         @Override

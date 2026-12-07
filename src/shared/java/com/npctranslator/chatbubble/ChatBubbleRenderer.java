@@ -23,6 +23,7 @@ public final class ChatBubbleRenderer {
 
     private static final int LINE_ROOM = 165;
     private static final int MAX_LINES = 6;
+    private static final int MAX_LINES_READING = 14;
 
     private ChatBubbleRenderer() {
     }
@@ -79,8 +80,10 @@ public final class ChatBubbleRenderer {
             if (alpha <= 0.02f) continue;
             List<FormattedCharSequence> lines = font.split(FormattedText.of(bubble.text), LINE_ROOM);
             if (lines.isEmpty()) continue;
-            balloon.message(lines.subList(0, Math.min(lines.size(), MAX_LINES)), alpha, (stack.size() - 1 - i) * 0.5f, bubble.msgId.hashCode());
+            if (!bubble.original.isEmpty()) balloon.caption(bubble.original, LINE_ROOM, alpha);
+            int most = bubble.speakerName.isEmpty() ? MAX_LINES_READING : MAX_LINES;
+            balloon.message(lines.subList(0, Math.min(lines.size(), most)), alpha, (stack.size() - 1 - i) * 0.5f, bubble.msgId.hashCode());
         }
-        balloon.name(Component.literal(newest.speakerName).getVisualOrderText(), newest.getAlpha());
+        if (!newest.speakerName.isEmpty()) balloon.name(Component.literal(newest.speakerName).getVisualOrderText(), newest.getAlpha());
     }
 }

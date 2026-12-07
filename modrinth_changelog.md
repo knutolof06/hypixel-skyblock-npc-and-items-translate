@@ -1,6 +1,34 @@
-# NPC Translator v1.7.0
+# NPC Translator v1.8.0
 
 For Minecraft 1.21.11, 26.1, 26.2 and 26.3 (Fabric). Pick the jar that matches your game version.
+
+## The Book
+
+Press N, or click Book in the settings.
+
+- **Talks**: what NPCs told you today. Search it, read it again, listen to it, or ask what you have to do. Player chat is never written down.
+- **Words**: click an English word to learn it. Four words start a quiz.
+- **Names**: choose how a name is always translated, or keep it in English.
+- **Files**: share your translations as a file. Drop a friend's file on the window to use it.
+
+## More to translate
+
+- **Signs and floating text**: look at them and press H.
+- **Books**: press H in an open book. It translates up to 40 pages and switches back.
+- **Your own messages**: type in your language, press F7 or the button next to the chat box, and the English is in the box. You press Enter yourself.
+- **Ollama** is the sixth engine. It runs on your own computer, without a key or a limit.
+
+## Better translations
+
+- Item texts are translated sentence by sentence, not line by line.
+- Show the English too, under chat lines, bubbles and item names.
+- Each NPC is read aloud in a tone of its own.
+- A short note can tell you what an NPC wants once it stops talking.
+- NPCs can speak plainly, politely, like the street or like a fairy tale. This needs an engine other than Google.
+
+## Larger settings
+
+The settings now fill most of the window, whatever your GUI scale is.
 
 ## Ten looks
 

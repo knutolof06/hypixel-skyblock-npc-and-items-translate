@@ -41,6 +41,7 @@ class TranslatorTest {
 
     private void giveEveryEngineAKey() {
         for (TranslationProvider provider : TranslationProvider.values()) config.setApiKey(provider, SECRET);
+        config.ollamaModel = "llama3.2";
     }
 
     private static Reply answer(TranslationProvider provider, String text) {
@@ -48,6 +49,7 @@ class TranslatorTest {
         return new Reply(200, switch (provider) {
             case GOOGLE -> "[[[\"" + json + "\",\"source\",null]],null,\"en\"]";
             case GEMINI -> "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hmm\",\"thought\":true},{\"text\":\"" + json + "\"}]}}]}";
+            case OLLAMA -> "{\"message\":{\"role\":\"assistant\",\"content\":\"" + json + "\"}}";
             default -> "{\"choices\":[{\"message\":{\"content\":\"" + json + "\"}}]}";
         });
     }
@@ -138,6 +140,16 @@ class TranslatorTest {
     }
 
     @Test
+    void googleIsAskedWithoutMarksWhenItLosesOne() throws Exception {
+        Terms.change("tr", "Bazaar", "");
+        replies.add(answer(TranslationProvider.GOOGLE, "Oraya git."));
+        replies.add(answer(TranslationProvider.GOOGLE, "Pazara git."));
+        assertEquals("Pazara git.", translator.chatLine("Go to the Bazaar.", TURKISH, TranslationProvider.GOOGLE));
+        assertTrue(sent.get(1).uri().toString().contains("Bazaar"));
+        Terms.change("tr", "Bazaar", null);
+    }
+
+    @Test
     void anEmptyGoogleReplyTriesTheNextAddress() {
         replies.add(new Reply(200, ""));
         replies.add(new Reply(200, "[{}]"));
@@ -145,6 +157,42 @@ class TranslatorTest {
         TranslateException error = assertThrows(TranslateException.class, () -> translator.chatLine("Hello", TURKISH, TranslationProvider.GOOGLE));
         assertEquals(Reason.FAILED, error.reason);
         assertEquals(3, sent.size());
+    }
+
+    @Test
+    void ollamaStaysOnThisComputer() throws Exception {
+        replies.add(new Reply(200, "{\"models\":[{\"name\":\"llama3.2:latest\",\"size\":1},{\"name\":\"gemma3:4b\"}]}"));
+        assertEquals(List.of("llama3.2:latest", "gemma3:4b"), translator.ollamaModels());
+        assertEquals(Reason.NO_KEY, assertThrows(TranslateException.class, () -> translator.chatLine("Hello", TURKISH, TranslationProvider.OLLAMA)).reason);
+        config.ollamaModel = "gemma3:4b";
+        replies.add(answer(TranslationProvider.OLLAMA, "Merhaba"));
+        assertEquals("Merhaba", translator.chatLine("Hello", TURKISH, TranslationProvider.OLLAMA));
+        assertTrue(sent.stream().allMatch(request -> request.uri().getHost().equals("127.0.0.1")));
+        assertTrue(body(sent.get(1)).contains("gemma3:4b"));
+    }
+
+    @Test
+    void anAnswerThatIsNotOllamasIsAFault() {
+        replies.add(new Reply(404, "not found"));
+        assertEquals(Reason.FAILED, assertThrows(TranslateException.class, translator::ollamaModels).reason);
+        config.ollamaAddress = "http://not a host";
+        assertEquals(Reason.FAILED, assertThrows(TranslateException.class, translator::ollamaModels).reason);
+    }
+
+    @Test
+    void theMannerOfSpeechReachesTheEngine() throws Exception {
+        giveEveryEngineAKey();
+        replies.add(answer(TranslationProvider.GROQ, "Selam"));
+        translator.npcLine("Hello", TURKISH, TranslationProvider.GROQ, ModConfig.Dialect.TALE);
+        assertTrue(body(sent.get(0)).contains(ModConfig.Dialect.TALE.wish.strip()));
+    }
+
+    @Test
+    void longBooksGoOutInPieces() throws Exception {
+        replies.add(answer(TranslationProvider.GOOGLE, "0|Bir"));
+        replies.add(answer(TranslationProvider.GOOGLE, "0|İki"));
+        assertEquals(List.of("Bir", "İki"), translator.itemLines(List.of("a".repeat(3000), "b".repeat(3000)), TURKISH, TranslationProvider.GOOGLE));
+        assertEquals(2, sent.size());
     }
 
     @Test

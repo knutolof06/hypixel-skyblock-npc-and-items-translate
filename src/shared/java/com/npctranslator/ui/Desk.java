@@ -1,5 +1,6 @@
 package com.npctranslator.ui;
 
+import com.mojang.blaze3d.platform.Window;
 import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Design;
@@ -124,6 +125,23 @@ public abstract class Desk extends PaintedScreen {
         return NPCTranslatorClient.TRANSLATOR.hasFault(LINES[line]) ? State.FAULT : State.READY;
     }
 
+    static Component status(int line) {
+        return Setting.board(switch (state(line)) {
+            case NO_KEY -> LINES[line] == TranslationProvider.OLLAMA ? "no_model" : "no_key";
+            case READY -> "ready";
+            case FAULT -> "fault";
+        });
+    }
+
+    /** What an engine's card is for, where that stands on a button. */
+    static Component cardLabel(int line) {
+        return Card.text(switch (LINES[line]) {
+            case GOOGLE -> "test";
+            case OLLAMA -> "model";
+            default -> "key";
+        });
+    }
+
     static Component shortName(int line) {
         return Component.literal(LINES[line].shortName);
     }
@@ -184,8 +202,20 @@ public abstract class Desk extends PaintedScreen {
         card = Card.tips(look, this::closeCard);
     }
 
+    /**
+     * How large a pixel of the board is in the game's own units. The board fills most of the window
+     * whatever the GUI scale, and its pixels stay whole where the window allows it.
+     */
+    static float scale(Window window) {
+        float fit = Math.min(window.getWidth() / (float) WIDTH, window.getHeight() / (float) HEIGHT);
+        float size = (float) Math.floor(fit * 0.92f);
+        if (size < fit * 0.75f) size = (float) Math.floor(fit);
+        if (size < fit * 0.75f) size = fit;
+        return size / Math.max(1, window.getGuiScale());
+    }
+
     private float scale() {
-        return Math.min(1f, Math.min(width / (float) WIDTH, height / (float) HEIGHT));
+        return scale(minecraft.getWindow());
     }
 
     private int left() {
@@ -261,15 +291,22 @@ public abstract class Desk extends PaintedScreen {
         int w = widest + 12;
         int h = (heading.size() + body.size()) * 10 + 8;
 
-        int partX = part.x + (card == null ? 0 : CARD_X);
-        int partY = part.y + (card == null ? 0 : CARD_Y);
-        int wantedX = byHand ? mouseX + 10 : left() + Math.round(partX * scale());
-        int below = byHand ? mouseY + 12 : top() + Math.round((partY + part.height + 4) * scale());
-        int above = (byHand ? mouseY - 6 : top() + Math.round((partY - 4) * scale())) - h;
-        int x = Math.clamp(wantedX, 2, Math.max(2, width - w - 2));
-        int y = below + h + 2 > height ? Math.max(2, above) : below;
+        // As large as the print on the board, but never smaller than the game's own.
+        float size = Math.max(1, scale());
+        float ratio = scale() / size;
+        int right = (int) (width / size);
+        int bottom = (int) (height / size);
+        int partX = Math.round(left() / size + (part.x + (card == null ? 0 : CARD_X)) * ratio);
+        int partY = Math.round(top() / size + (part.y + (card == null ? 0 : CARD_Y)) * ratio);
+        int wantedX = byHand ? (int) (mouseX / size) + 10 : partX;
+        int below = byHand ? (int) (mouseY / size) + 12 : partY + Math.round((part.height + 4) * ratio);
+        int above = (byHand ? (int) (mouseY / size) - 6 : partY - 4) - h;
+        int x = Math.clamp(wantedX, 2, Math.max(2, right - w - 2));
+        int y = below + h + 2 > bottom ? Math.max(2, above) : below;
 
         canvas.layer();
+        canvas.pose().pushMatrix();
+        canvas.pose().scale(size);
         canvas.fill(x + 2, y + 3, w, h, 0x60000000);
         canvas.fill(x - 1, y - 1, w + 2, h + 2, look.noteEdge());
         if (look.torn()) Paper.strip(canvas, x, y, w, h, part.x * 31 + part.y, 1, 0);
@@ -283,6 +320,7 @@ public abstract class Desk extends PaintedScreen {
             canvas.text(line, x + 6, at, look.noteBody(), false);
             at += 10;
         }
+        canvas.pose().popMatrix();
     }
 
     // ---- hands --------------------------------------------------------------------------
@@ -550,7 +588,8 @@ public abstract class Desk extends PaintedScreen {
 
         @Override
         Component note() {
-            return Setting.board(state(line) == State.NO_KEY ? "needs_key" : "plate");
+            if (state(line) != State.NO_KEY) return Setting.board("plate");
+            return Setting.board(LINES[line] == TranslationProvider.OLLAMA ? "needs_model" : "needs_key");
         }
 
         @Override

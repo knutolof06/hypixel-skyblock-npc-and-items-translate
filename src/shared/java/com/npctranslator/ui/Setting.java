@@ -2,6 +2,7 @@ package com.npctranslator.ui;
 
 import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.config.ModConfig;
+import com.npctranslator.item.ItemTranslator;
 import com.npctranslator.platform.Game;
 import com.npctranslator.speech.Speech;
 import com.npctranslator.translate.TranslationDictionary;
@@ -77,9 +78,8 @@ abstract class Setting {
                 new Toggle("autoTranslateChat", board("auto"), () -> config.autoTranslateChat, on -> config.autoTranslateChat = on),
                 new Toggle("onlyTranslateNpcChat", board("npc_only"), () -> config.onlyTranslateNpcChat, on -> config.onlyTranslateNpcChat = on),
                 new Toggle("showTranslateButton", board("button"), () -> config.showTranslateButton, on -> config.showTranslateButton = on),
-                new Dial("buttonPosition", null, 0, 1, 1,
-                        () -> config.buttonPosition.ordinal(), v -> config.buttonPosition = ModConfig.ButtonPosition.values()[(int) Math.round(v)],
-                        v -> board(Math.round(v) == 0 ? "button_start" : "button_end"))
+                new Push(board("book"), board("book.name"), () -> Component.translatable("npctranslator.board.book.note", NPCTranslatorClient.bookKey.getTranslatedKeyMessage()),
+                        () -> "", () -> Game.setScreen(new BookScreen(screen)))
         }, {
                 new Toggle("autoTranslateItems", board("auto"), () -> config.autoTranslateItems, on -> config.autoTranslateItems = on),
                 new Toggle("autoFallbackOnLimit", board("spare"), () -> config.autoFallbackOnLimit, on -> config.autoFallbackOnLimit = on),
@@ -107,6 +107,26 @@ abstract class Setting {
                 new Dial("chatBubbleMaxDistance", board("range"), 6, 32, 2,
                         () -> config.chatBubbleMaxDistance, v -> config.chatBubbleMaxDistance = (int) Math.round(v), v -> Component.literal(Math.round(v) + "m"))
         }};
+    }
+
+    /** What the last page of the book holds. */
+    static List<Setting> extras() {
+        ModConfig config = ModConfig.INSTANCE;
+        return List.of(
+                new Toggle("showOriginal", null, () -> config.showOriginal, on -> config.showOriginal = on),
+                new Toggle("joinSentences", null, () -> config.joinSentences, on -> {
+                    config.joinSentences = on;
+                    ItemTranslator.forgetAll();
+                }),
+                new Toggle("npcVoices", null, () -> config.npcVoices, on -> config.npcVoices = on),
+                new Toggle("questNotes", null, () -> config.questNotes, on -> config.questNotes = on),
+                new Toggle("replyButton", null, () -> config.replyButton, on -> config.replyButton = on),
+                new Dial("dialect", null, 0, 3, 1,
+                        () -> config.dialect.ordinal(), v -> config.dialect = ModConfig.Dialect.values()[(int) Math.round(v)],
+                        v -> board("dialect." + ModConfig.Dialect.values()[(int) Math.round(v)].name().toLowerCase(Locale.ROOT))),
+                new Dial("buttonPosition", null, 0, 1, 1,
+                        () -> config.buttonPosition.ordinal(), v -> config.buttonPosition = ModConfig.ButtonPosition.values()[(int) Math.round(v)],
+                        v -> board(Math.round(v) == 0 ? "button_start" : "button_end")));
     }
 
     static final class Toggle extends Setting {

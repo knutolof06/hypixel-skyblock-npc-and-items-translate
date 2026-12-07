@@ -38,10 +38,13 @@ final class AudioPlayer {
     }
 
     private void linux(Path file, float rate) throws InterruptedException {
-        String speed = String.format(Locale.ROOT, "%.2f", Math.clamp(rate, 0.5f, 2.0f));
-        if (run(List.of("ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-af", "atempo=" + speed, file.toString()))) return;
-        if (run(List.of("mpv", "--no-video", "--really-quiet", "--speed=" + speed, file.toString()))) return;
-        run(List.of("play", "-q", file.toString(), "tempo", speed));
+        // Speed and tone change together, as they do on Windows.
+        float clamped = Math.clamp(rate, 0.5f, 2.0f);
+        String speed = String.format(Locale.ROOT, "%.2f", clamped);
+        String filter = "aresample=44100,asetrate=" + Math.round(44100 * clamped);
+        if (run(List.of("ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-af", filter, file.toString()))) return;
+        if (run(List.of("mpv", "--no-video", "--really-quiet", "--audio-pitch-correction=no", "--speed=" + speed, file.toString()))) return;
+        run(List.of("play", "-q", file.toString(), "speed", speed));
     }
 
     private static boolean run(List<String> command) throws InterruptedException {

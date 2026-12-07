@@ -2,7 +2,6 @@ package com.npctranslator.ui;
 
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Design;
-import com.npctranslator.config.ModConfig.TranslationProvider;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -54,9 +53,9 @@ public final class TilesScreen extends EasyDesk {
         } else {
             parts.add(new Page(HOME, 0, 0, HEIGHT));
             for (int i = 0; page == 0 && i < LINES.length; i++) {
-                parts.add(new ChatPick(i, 103, i * 47, 136, 42));
-                parts.add(new ItemPick(i, 246, i * 47, 64, 42));
-                parts.add(new EngineName(i, 317, i * 47, 87, 42));
+                parts.add(new ChatPick(i, 103, i * 39, 136, 35));
+                parts.add(new ItemPick(i, 246, i * 39, 64, 35));
+                parts.add(new EngineName(i, 317, i * 39, 87, 35));
             }
             for (int i = 0; page > 0 && i < 4; i++) addRow(103 + i % 2 * 154, i / 2 * 119, 147, 111, page - 1, i);
         }
@@ -79,23 +78,21 @@ public final class TilesScreen extends EasyDesk {
                     drawTile(canvas, font, part, on ? GREEN : RED, on ? TORCH : TORCH_OFF, power(), Setting.option("enabled"));
                 }
                 case ChatPick pick -> {
-                    State state = state(pick.line);
-                    Component status = Setting.board(state == State.NO_KEY ? "no_key" : state == State.READY ? "ready" : "fault");
                     tile(canvas, pick, pick.line == chatLine() ? GREEN : GREY);
-                    big(canvas, font, shortName(pick.line), 171, pick.y + 6, 128);
-                    small(canvas, font, Component.empty().append(Setting.board("chat")).append(": ").append(status), 171, pick.y + 26, 128);
+                    big(canvas, font, shortName(pick.line), 171, pick.y + 4, 128);
+                    small(canvas, font, Component.empty().append(Setting.board("chat")).append(": ").append(status(pick.line)), 171, pick.y + 21, 128);
                 }
                 case ItemPick pick -> {
                     Component key = itemKey(pick.line);
                     tile(canvas, pick, itemOn(pick.line) ? GREEN : GREY);
                     boolean keyFits = !key.getString().isEmpty() && Part.widthOf(font, key) <= 24;
-                    picture(canvas, ICONS[2], keyFits ? 258 : 270, pick.y + 6, 1);
-                    if (keyFits) canvas.text(key, 279, pick.y + 11, WHITE, true);
-                    small(canvas, font, Setting.board("item"), 278, pick.y + 26, 58);
+                    picture(canvas, ICONS[2], keyFits ? 258 : 270, pick.y + 4, 1);
+                    if (keyFits) canvas.text(key, 279, pick.y + 9, WHITE, true);
+                    small(canvas, font, Setting.board("item"), 278, pick.y + 21, 58);
                 }
                 case EngineName name -> {
                     tile(canvas, name, state(name.line) == State.FAULT ? RED : COLORS[0]);
-                    small(canvas, font, Card.text(LINES[name.line] == TranslationProvider.GOOGLE ? "test" : "key"), 360, name.y + 16, 80);
+                    small(canvas, font, cardLabel(name.line), 360, name.y + 13, 80);
                 }
                 case Row row -> drawRow(canvas, font, row);
                 default -> { }

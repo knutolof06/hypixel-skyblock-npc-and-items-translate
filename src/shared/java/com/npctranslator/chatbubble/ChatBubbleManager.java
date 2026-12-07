@@ -1,5 +1,6 @@
 package com.npctranslator.chatbubble;
 
+import com.npctranslator.chat.ChatTranslator;
 import com.npctranslator.config.ModConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
@@ -37,7 +38,7 @@ public class ChatBubbleManager {
         String clean = stripColor(rawText).trim();
         if (clean.length() < 3) return;
 
-        boolean isNpc = clean.contains("[NPC] ") || clean.contains("[NPC]");
+        boolean isNpc = ChatTranslator.isNpc(clean);
         if (config.chatBubbleNpcOnly && !isNpc) return;
 
         String speaker = "";
@@ -134,6 +135,7 @@ public class ChatBubbleManager {
         if (msgId == null) return;
         ChatBubble bubble = BUBBLES_BY_MSG_ID.get(msgId);
         if (bubble != null) {
+            if (ModConfig.INSTANCE.showOriginal && bubble.original.isEmpty()) bubble.original = bubble.text;
             String clean = stripColor(translatedFullText);
             int colonIdx = clean.indexOf(':');
             if (colonIdx != -1) {
@@ -144,6 +146,12 @@ public class ChatBubbleManager {
             // Ensure at least 4.5 seconds to read the newly translated message
             bubble.extendDuration(4500L);
         }
+    }
+
+    /** Text without a speaker, such as a sign the player wants to read. It takes the place of the last one. */
+    public static void post(String text, double x, double y, double z) {
+        ChatBubble bubble = new ChatBubble("", text, Math.min(30_000, 5000 + text.length() * 80L), x, y, z, -1, false, "reading");
+        BUBBLES_BY_SPEAKER.put("", new CopyOnWriteArrayList<>(List.of(bubble)));
     }
 
     /** Entity ids start over in every world. */

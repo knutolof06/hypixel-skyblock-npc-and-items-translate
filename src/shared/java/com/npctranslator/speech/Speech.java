@@ -17,7 +17,8 @@ import java.util.concurrent.LinkedBlockingDeque;
 /** Reads lines aloud one after another. */
 public final class Speech {
 
-    private record Line(String text, String language) {
+    /** @param wanted the player asked for this line, so it is read even if reading aloud is off */
+    private record Line(String text, String language, float voice, boolean wanted) {
     }
 
     /** In a busy lobby a longer queue would still be reading last minute's chat. */
@@ -35,10 +36,21 @@ public final class Speech {
         thread.start();
     }
 
-    public static void say(String text, String language) {
+    /** @param speaker the NPC who says it, or null */
+    public static void say(String text, String language, String speaker) {
+        if (ModConfig.INSTANCE.enableTts) add(text, language, speaker, false);
+    }
+
+    /** Reads a talk from the call log again. */
+    public static void repeat(List<String> texts, String language, String speaker) {
+        QUEUE.clear();
+        for (String text : texts) add(text, language, speaker, true);
+    }
+
+    private static void add(String text, String language, String speaker, boolean wanted) {
         String clean = SpeechText.clean(text);
-        if (clean.isEmpty() || !ModConfig.INSTANCE.enableTts) return;
-        Line line = new Line(clean, language);
+        if (clean.isEmpty()) return;
+        Line line = new Line(clean, language, ModConfig.INSTANCE.npcVoices ? SpeechText.voice(speaker) : 1, wanted);
         while (!QUEUE.offerLast(line)) QUEUE.pollFirst();
     }
 
@@ -54,10 +66,10 @@ public final class Speech {
                 String lead = " , , "; // The service clips the first syllable without a short pause.
                 for (String part : SpeechText.split(line.text)) {
                     ModConfig config = ModConfig.INSTANCE;
-                    if (!config.enableTts) break;
+                    if (!config.enableTts && !line.wanted) break;
                     byte[] mp3 = fetch(lead + part, line.language);
                     if (mp3 == null) break;
-                    player.play(mp3, Math.clamp(config.ttsSpeed * config.ttsPitch, 0.2f, 3.0f));
+                    player.play(mp3, Math.clamp(config.ttsSpeed * config.ttsPitch * line.voice, 0.2f, 3.0f));
                     lead = "";
                 }
             } catch (InterruptedException e) {

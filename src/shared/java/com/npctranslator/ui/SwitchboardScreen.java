@@ -26,7 +26,7 @@ public final class SwitchboardScreen extends Desk {
         super(parent, Design.SWITCHBOARD);
         parts.add(new LookPart(14, 13, 118, 20));
         parts.add(new LanguagePart(147, 14, 188, 18));
-        for (int i = 0; i < LINES.length; i++) parts.add(new EngineName(i, stripX(i) + 1, 40, 60, 30));
+        for (int i = 0; i < LINES.length; i++) parts.add(new EngineName(i, stripX(i) + 1, 40, stripWidth(i) - 2, 30));
         for (int i = 0; i < LINES.length; i++) parts.add(new ChatPick(i, jackX(i) - 20, CHAT_JACK_Y - 8, 28, 17));
         for (int i = 0; i < LINES.length; i++) parts.add(new ItemPick(i, jackX(i) - 20, ITEM_JACK_Y - 8, 28, 17));
         parts.add(new PowerPart(343, 37, 46, 84));
@@ -42,15 +42,20 @@ public final class SwitchboardScreen extends Desk {
     }
 
     private static int stripX(int line) {
-        return 14 + line * 65;
+        return 14 + line * 52 + (line > 4 ? 13 : 0);
+    }
+
+    /** The fifth strip is wider: OpenRouter has the longest name. */
+    private static int stripWidth(int line) {
+        return line == 4 ? 62 : 49;
     }
 
     private static int jackX(int line) {
-        return stripX(line) + 36;
+        return stripX(line) + (line == 4 ? 30 : 24);
     }
 
     private static int holeX(int line) {
-        return stripX(line) + 50;
+        return jackX(line) + 10;
     }
 
     @Override
@@ -80,9 +85,10 @@ public final class SwitchboardScreen extends Desk {
 
     private void drawLine(Canvas canvas, Font font, int line) {
         int lamp = !ModConfig.INSTANCE.enabled ? 3 : state(line).ordinal();
-        sprite(canvas, stripX(line) + 26, 42, 80 + lamp * 11, 0, 9, 9);
+        int middle = stripX(line) + stripWidth(line) / 2;
+        sprite(canvas, middle - 5, 42, 80 + lamp * 11, 0, 9, 9);
         boolean pressed = held instanceof EngineName name && name.line == line;
-        Part.center(canvas, font, shortName(line), stripX(line) + 31, 59, 60, pressed ? look.accent() : look.ink());
+        Part.center(canvas, font, shortName(line), middle, 59, stripWidth(line) - 2, pressed ? look.accent() : look.ink());
 
         Component key = itemKey(line);
         if (key.getString().isEmpty()) return;

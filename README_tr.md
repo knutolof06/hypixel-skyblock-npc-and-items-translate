@@ -45,9 +45,24 @@ Herhangi bir eşyanın üzerine gelin ve onu tercih ettiğiniz motorla çevirmek
 - **`C`** — **Groq API** ile Çevir (Aşırı Hızlı Yapay Zeka)
 - **`[Tuş Atanabilir]`** — **Mistral API** ile Çevir *(Ayarlar > Kontroller kısmından atanabilir)*
 - **`[Tuş Atanabilir]`** — **OpenRouter API** ile Çevir *(Ayarlar > Kontroller kısmından atanabilir)*
+- **`[Tuş Atanabilir]`** — **Ollama** ile Çevir *(Ayarlar > Kontroller kısmından atanabilir)*
 - **`V`** — Çeviriyi geri al (Orijinale dön)
 
 *Not: Çeviri yaptığınız tuşa tekrar basmak, çeviriyi kapatır ve orijinaline döndürür.*
+
+### 📖 Defter
+**`N`** tuşuna bas ya da ayarlarda **Defter**'e tıkla:
+- **Konuşmalar:** NPC'lerin bugün sana söylediği her şey. Ara, yeniden oku, dinle ya da ne yapman gerektiğini sor. Oyuncuların yazdıkları hiçbir zaman kaydedilmez.
+- **Kelimeler:** Konuşmadaki İngilizce kelimeye tıkla, kelime listene girsin. Dört kelime olunca küçük bir sınav başlar.
+- **İsimler:** Bir ismin hep nasıl çevrileceğini ya da İngilizce kalacağını seç. Yaygın SkyBlock isimleri tek tıkla korunur.
+- **Dosyalar:** Çevirilerini arkadaşın için dosyaya yaz ya da onunkini pencereye sürükle.
+- **Ayarlar:** İngilizcesini de göster, eşyalarda satırlara bölünen cümleleri birleştir, her NPC'ye ayrı ses, NPC susunca kısa görev notu ve NPC'lerin konuşma tarzı: düz, kibar, sokak ağzı, masal.
+
+### 🪧 Tabela, Kitap ve Havadaki Yazılar
+Tabelaya ya da havada duran yazıya bak, **`H`** tuşuna bas. Çevirisi tam orada belirir. Açık bir kitapta `H` ilk 40 sayfayı çevirir, tekrar basınca orijinaline döner.
+
+### ✍️ İngilizce Cevap Ver
+Kendi dilinde yaz, **`F7`** tuşuna ya da sohbet kutusunun yanındaki butona bas. İngilizcesi kutuya gelir. Okuyup Enter'a sen basarsın; mod kendisi hiçbir şey göndermez. `/pc`, `/msg isim` gibi komutlar olduğu gibi kalır.
 
 ### 🎨 Kusursuz Renk Kodu Koruması
 Minecraft formatlarını bozan basit çevirmenlerin aksine, bu mod `§` renk kodlarını çıkarır, ham anlamı çevirir ve orijinal renkleri harika bir şekilde metne geri yerleştirir.  
@@ -96,6 +111,7 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 | 🌪️ **Mistral API** | Mistral'in yüksek performanslı modelleri (Mistral Small, Mistral Large vb.). [console.mistral.ai](https://console.mistral.ai) üzerinden ücretsiz anahtar alınabilir. |
 | 🌍 **OpenRouter API** | Tek API ile ücretsiz modeller (Gemma, Nemotron ve OpenRouter'ın otomatik seçtikleri). [openrouter.ai](https://openrouter.ai) üzerinden anahtar alınabilir. |
 | 🌐 **Google Translate** | API anahtarı gerekmez! Sınırsız, hızlı ve tamamen ücretsiz. |
+| 🏠 **Ollama** | Kendi bilgisayarında çalışır: anahtar, sınır ve internet yok. [Ollama](https://ollama.com)'yı kur, bir model indir, Ollama kartından seç. |
 
 ---
 

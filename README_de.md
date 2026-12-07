@@ -45,9 +45,24 @@ Fahren Sie mit der Maus über ein beliebiges Item und drücken Sie benutzerdefin
 - **`C`** — Übersetzen via **Groq AI** (Ultraschnelles LLM)
 - **`[Belegbar]`** — Übersetzen via **Mistral API** *(In Steuerung belegbar)*
 - **`[Belegbar]`** — Übersetzen via **OpenRouter API** *(In Steuerung belegbar)*
+- **`[Belegbar]`** — Übersetzen via **Ollama** *(In Steuerung belegbar)*
 - **`V`** — Übersetzung auf Original zurücksetzen
 
 *Hinweis: Wenn Sie dieselbe Übersetzungstaste zweimal drücken, wird die Übersetzung zurückgesetzt.*
+
+### 📖 Das Buch
+Drück **`N`** oder klick in den Einstellungen auf **Buch**:
+- **Gespräche:** alles, was NPCs dir heute gesagt haben. Durchsuchen, noch mal lesen, anhören oder fragen, was zu tun ist. Was Spieler schreiben, wird nie gespeichert.
+- **Wörter:** Klick in einem Gespräch auf ein englisches Wort, dann steht es in deiner Wortliste. Ab vier Wörtern gibt es ein kleines Quiz.
+- **Namen:** Leg fest, wie ein Name immer übersetzt wird oder dass er englisch bleibt. Ein Klick behält die üblichen SkyBlock-Namen.
+- **Dateien:** Pack deine Übersetzungen für einen Freund in eine Datei oder zieh seine auf das Fenster.
+- **Optionen:** auch das Englische zeigen, auf mehrere Zeilen verteilte Sätze verbinden, eigene Stimme je NPC, kurze Aufgabennotiz und wie NPCs sprechen: schlicht, höflich, Straße oder Märchen.
+
+### 🪧 Schilder, Bücher und schwebender Text
+Schau auf ein Schild oder schwebenden Text und drück **`H`**. Die Übersetzung erscheint genau dort. In einem offenen Buch übersetzt `H` die ersten 40 Seiten und wechselt zurück zum Original.
+
+### ✍️ Auf Englisch antworten
+Schreib in deiner Sprache und drück **`F7`** oder den Knopf neben dem Chatfeld. Das Englische steht dann im Feld. Lies es und drück Enter; der Mod schickt nie selbst etwas ab. `/pc`, `/msg Name` und ähnliche Befehle bleiben, wie sie sind.
 
 ### 🎨 Makellose Farberhaltung
 Im Gegensatz zu einfachen Übersetzern, die Minecraft-Formatierungen beschädigen, extrahiert dieser Mod `§`-Farbcodes, übersetzt den reinen Text und stellt die Originalfarben wieder her.  
@@ -96,6 +111,7 @@ Wählen Sie Ihre bevorzugte Engine im Konfigurationsmenü (`/translate`, ModMenu
 | 🌪️ **Mistral AI** | Leistungsstarke Modelle von Mistral (Mistral Small, Mistral Large usw.). Kostenloser API-Schlüssel auf [console.mistral.ai](https://console.mistral.ai). |
 | 🌍 **OpenRouter AI** | Kostenlose Modelle (Gemma, Nemotron und die automatische Auswahl von OpenRouter) über eine einzige API. Schlüssel erhältlich auf [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | Kein API-Schlüssel erforderlich! Unbegrenzt, schnell und völlig kostenlos. |
+| 🏠 **Ollama** | Läuft auf deinem eigenen Computer: kein Schlüssel, kein Limit, kein Internet. [Ollama](https://ollama.com) installieren, ein Modell laden und auf der Ollama-Karte auswählen. |
 
 ---
 

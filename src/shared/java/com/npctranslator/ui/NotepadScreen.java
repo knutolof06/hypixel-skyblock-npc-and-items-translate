@@ -164,7 +164,7 @@ public final class NotepadScreen extends EasyDesk {
 
     private static void drawStatus(Canvas canvas, Font font, EngineName name) {
         State state = state(name.line);
-        Component status = Setting.board(state == State.NO_KEY ? "no_key" : state == State.READY ? "ready" : "fault");
+        Component status = status(name.line);
         int width = Math.min(78, Part.widthOf(font, status));
         Part.write(canvas, font, status, EDGE - 10 - width, name.y + 8, 78, state == State.READY ? PEN : RED_PEN, false);
         canvas.text(RIGHT, EDGE - 6, name.y + 8, PENCIL, false);

@@ -33,4 +33,12 @@ class SpeechTextTest {
     void doesNotReadTheTagAloud() {
         assertEquals("Bartender: Hello", SpeechText.clean("§e[NPC] §fBartender: Hello"));
     }
+
+    @Test
+    void everyNameHasAVoiceOfItsOwn() {
+        assertEquals(1, SpeechText.voice(null));
+        assertEquals(SpeechText.voice("Jerry"), SpeechText.voice(" jerry"));
+        assertTrue(List.of("Jerry", "Bartender", "Elizabeth", "Maddox", "Rusty").stream().map(SpeechText::voice).distinct().count() > 3);
+        for (int i = 0; i < 1000; i++) assertTrue(SpeechText.voice("npc" + i) > 0.8f && SpeechText.voice("npc" + i) < 1.25f);
+    }
 }

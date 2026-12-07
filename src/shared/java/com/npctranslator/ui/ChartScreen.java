@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
  */
 public final class ChartScreen extends Desk {
 
-    private static final int[][] ISLANDS = {{62, 108}, {160, 60}, {233, 78}, {200, 124}, {342, 108}};
+    private static final int[][] ISLANDS = {{62, 108}, {152, 52}, {236, 62}, {168, 108}, {346, 108}, {248, 116}};
     private static final int[][] BOXES = {{11, 11}, {281, 11}, {11, 149}, {281, 149}};
     /** The sea: everything inside the frame that no cartouche covers. */
     private static final int[][] SEA = {{9, 9, 386, 2}, {9, 11, 2, 70}, {123, 11, 158, 70}, {393, 11, 2, 70}, {9, 81, 386, 68},
@@ -78,7 +78,10 @@ public final class ChartScreen extends Desk {
         int x = ISLANDS[line][0];
         int y = ISLANDS[line][1];
         State state = state(line);
-        sprite(canvas, x - 25, y - 17, line * 50, state == State.NO_KEY ? 32 : 0, 50, 32);
+        int dotted = state == State.NO_KEY ? 1 : 0;
+        // The sheet has room for five in a row.
+        if (line < 5) sprite(canvas, x - 25, y - 17, line * 50, dotted * 32, 50, 32);
+        else sprite(canvas, x - 25, y - 17, 120 + dotted * 50, 64, 50, 32);
         if (itemOn(line)) sprite(canvas, x + 14, y - 14, 44, 64, 12, 10);
         else sprite(canvas, x + 14, y - 14, 57, 64, 1, 10);
         if (state == State.FAULT) sprite(canvas, x - 9, y - 24, 60, 64, 17, 11);

@@ -8,6 +8,7 @@ import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.item.ItemTranslator;
 import com.npctranslator.platform.Game;
 import com.npctranslator.translate.TranslationDictionary;
+import com.npctranslator.ui.BookScreen;
 import com.npctranslator.ui.Desk;
 import com.npctranslator.ui.GalleryScreen;
 import com.npctranslator.ui.SwitchboardScreen;
@@ -55,7 +56,9 @@ public final class BoardGameTest implements FabricClientGameTest {
             items(world);
             bubbles(world);
             if (LIVE) liveChat(world);
+            new BookGameTest(game, world, this).run();
 
+            bigWindow();
             context.getInput().resizeWindow(640, 480);
             context.runOnClient(client -> Game.setScreen(Desk.open(null)));
             context.waitTicks(5);
@@ -68,6 +71,27 @@ public final class BoardGameTest implements FabricClientGameTest {
         }
         // Outside the world: reloading the language files can deadlock with the test server.
         languages();
+    }
+
+    /** A small GUI scale must not make the board small. */
+    private void bigWindow() {
+        game.runOnClient(client -> client.options.guiScale().set(2));
+        game.getInput().resizeWindow(1920, 1080);
+        for (Design design : List.of(Design.SWITCHBOARD, Design.PLAIN)) {
+            ModConfig.INSTANCE.design = design;
+            game.runOnClient(client -> Game.setScreen(Desk.open(null)));
+            point(design == Design.PLAIN ? 358 : 20, design == Design.PLAIN ? 102 : 168);
+            game.waitTicks(15);
+            game.takeScreenshot("big-window-" + design.name().toLowerCase(Locale.ROOT));
+        }
+        ModConfig.INSTANCE.design = Design.SWITCHBOARD;
+        game.runOnClient(client -> Game.setScreen(new GalleryScreen(null)));
+        game.waitTicks(30);
+        game.takeScreenshot("big-window-gallery");
+        game.runOnClient(client -> {
+            Game.setScreen(null);
+            client.options.guiScale().set(0);
+        });
     }
 
     /** A new player is asked once, then shown how the mod works. */
@@ -112,25 +136,25 @@ public final class BoardGameTest implements FabricClientGameTest {
         game.takeScreenshot("board");
 
         // Carry the red plug from Google to Groq.
-        point(50, 82);
+        point(38, 82);
         game.getInput().holdMouse(0);
         game.waitTicks(2);
         point(120, 110);
         game.waitTicks(3);
         game.takeScreenshot("board-carrying");
-        point(180, 84);
+        point(142, 84);
         game.waitTicks(2);
         game.getInput().releaseMouse(0);
         game.waitTicks(10);
         check(config.chatTranslationProvider == TranslationProvider.GROQ, "dragging the plug must choose the engine");
-        click(50, 82);
+        click(38, 82);
         check(config.chatTranslationProvider == TranslationProvider.GOOGLE, "clicking a socket must choose the engine");
 
-        click(115, 105);
+        click(90, 105);
         check(!config.enableGeminiItem, "clicking an item socket must unplug it");
         game.waitTicks(15);
         game.takeScreenshot("board-item-unplugged");
-        click(115, 105);
+        click(90, 105);
         check(config.enableGeminiItem, "clicking again must plug it back");
 
         click(20, 168);
@@ -151,12 +175,12 @@ public final class BoardGameTest implements FabricClientGameTest {
         game.takeScreenshot("board-off");
         click(366, 80);
 
-        click(176, 60);
+        click(142, 60);
         point(5, 5);
         game.waitTicks(12);
         game.takeScreenshot("card-groq");
         game.getInput().pressKey(InputConstants.KEY_ESCAPE);
-        click(46, 60);
+        click(38, 60);
         game.waitTicks(12);
         if (LIVE) {
             click(84 + 20, 32 + 127);
@@ -188,13 +212,13 @@ public final class BoardGameTest implements FabricClientGameTest {
         check(game.computeOnClient(client -> Game.screen() instanceof SwitchboardScreen), "escape must lead back to the board");
 
         // For each: chat from Google to Groq by hand, an item switch, a toggle, the power and the first card.
-        play(Design.PLAIN, null, new int[]{240, 114}, new int[]{298, 74}, null, new int[]{57, 212}, new int[]{358, 114});
-        play(Design.LIST, null, new int[]{50, 80}, new int[]{95, 62}, new int[]{200, 13}, new int[]{69, 209}, new int[]{118, 80});
-        play(Design.RADIO, new int[]{43, 76}, new int[]{100, 30}, new int[]{70, 182}, new int[]{200, 43}, new int[]{35, 208}, new int[]{100, 44});
-        play(Design.LOOM, new int[]{82, 94}, new int[]{214, 94}, new int[]{140, 76}, new int[]{90, 119}, new int[]{32, 44}, new int[]{214, 55});
-        play(Design.STATION, null, new int[]{40, 80}, new int[]{240, 67}, new int[]{70, 125}, new int[]{20, 22}, new int[]{330, 80});
-        play(Design.CHART, new int[]{96, 112}, new int[]{265, 82}, new int[]{178, 48}, new int[]{20, 31}, new int[]{246, 190}, new int[]{233, 96});
-        play(Design.HANDHELD, null, new int[]{177, 70}, new int[]{260, 53}, null, new int[]{42, 25}, new int[]{205, 70});
+        play(Design.PLAIN, null, new int[]{240, 102}, new int[]{298, 68}, null, new int[]{57, 212}, new int[]{358, 102});
+        play(Design.LIST, null, new int[]{50, 73}, new int[]{95, 58}, new int[]{200, 13}, new int[]{69, 209}, new int[]{118, 73});
+        play(Design.RADIO, new int[]{43, 76}, new int[]{83, 32}, new int[]{61, 182}, new int[]{200, 43}, new int[]{35, 208}, new int[]{86, 49});
+        play(Design.LOOM, new int[]{75, 94}, new int[]{183, 94}, new int[]{121, 76}, new int[]{90, 119}, new int[]{32, 44}, new int[]{183, 55});
+        play(Design.STATION, null, new int[]{40, 76}, new int[]{240, 64}, new int[]{70, 125}, new int[]{20, 22}, new int[]{130, 76});
+        play(Design.CHART, new int[]{96, 112}, new int[]{242, 66}, new int[]{170, 42}, new int[]{20, 31}, new int[]{246, 190}, new int[]{236, 80});
+        play(Design.HANDHELD, null, new int[]{177, 65}, new int[]{260, 50}, null, new int[]{42, 25}, new int[]{205, 65});
 
         config.design = Design.PLAIN;
         game.runOnClient(client -> Game.setScreen(Desk.open(null)));
@@ -231,14 +255,14 @@ public final class BoardGameTest implements FabricClientGameTest {
         game.takeScreenshot("tiles-off");
         click(356, 170);
         click(47, 50);
-        click(170, 115);
+        click(170, 95);
         check(config.chatTranslationProvider == TranslationProvider.GROQ, "tiles: chat must move to Groq");
-        click(278, 68);
+        click(278, 56);
         check(!config.enableGeminiItem, "tiles: the item switch must turn off");
         game.takeScreenshot("tiles-engines");
-        click(278, 68);
+        click(278, 56);
         config.chatTranslationProvider = TranslationProvider.GOOGLE;
-        click(360, 115);
+        click(360, 95);
         point(5, 5);
         game.waitTicks(12);
         game.takeScreenshot("tiles-card");
@@ -403,7 +427,7 @@ public final class BoardGameTest implements FabricClientGameTest {
         ModConfig.INSTANCE.design = Design.SWITCHBOARD;
     }
 
-    private void say(TestSingleplayerContext world, String text) {
+    void say(TestSingleplayerContext world, String text) {
         world.getServer().runOnServer(server -> server.getPlayerList().broadcastSystemMessage(Component.literal(text), false));
         game.waitTicks(3);
     }
@@ -432,6 +456,13 @@ public final class BoardGameTest implements FabricClientGameTest {
                 game.waitTicks(design == Design.STATION || design == Design.HANDHELD ? 50 : 3);
                 game.takeScreenshot("lang-" + language + "-" + design.name().toLowerCase(Locale.ROOT));
             }
+            game.runOnClient(client -> Game.setScreen(new BookScreen(null)));
+            for (int tab = 0; tab < 5; tab++) {
+                click(54 + tab * 74, 12);
+                if (tab == 4) point(60, 56);
+                game.waitTicks(2);
+                game.takeScreenshot("lang-" + language + "-book-" + tab);
+            }
             ModConfig.INSTANCE.design = Design.PLAIN;
             game.runOnClient(client -> Game.setScreen(Desk.open(null)));
             for (int tab = 1; tab < 5; tab++) {
@@ -459,7 +490,7 @@ public final class BoardGameTest implements FabricClientGameTest {
             game.waitTicks(10);
             game.takeScreenshot("lang-" + language + "-tips");
             game.getInput().pressKey(InputConstants.KEY_ESCAPE);
-            click(176, 60);
+            click(142, 60);
             game.waitTicks(10);
             game.takeScreenshot("lang-" + language + "-card");
             game.runOnClient(client -> Game.setScreen(new GalleryScreen(null)));
@@ -471,17 +502,19 @@ public final class BoardGameTest implements FabricClientGameTest {
 
     // ---- hands --------------------------------------------------------------------------
 
-    private void click(int boardX, int boardY) {
+    void click(int boardX, int boardY) {
         point(boardX, boardY);
         game.waitTick();
         game.getInput().pressMouse(0);
         game.waitTick();
     }
 
-    private void point(int boardX, int boardY) {
-        int[] corner = game.computeOnClient(client -> new int[]{
-                (client.getWindow().getGuiScaledWidth() - 404) / 2, (client.getWindow().getGuiScaledHeight() - 230) / 2});
-        pointOnScreen(corner[0] + boardX, corner[1] + boardY);
+    void point(int boardX, int boardY) {
+        int[] window = game.computeOnClient(client -> new int[]{client.getWindow().getWidth(), client.getWindow().getHeight()});
+        // Where the board is, worked out apart from the screen's own code.
+        double fit = Math.min(window[0] / 404.0, window[1] / 230.0);
+        double size = fit < 2 ? fit : fit < 3 ? 2 : Math.floor(fit * 0.92);
+        game.getInput().setCursorPos((window[0] - 404 * size) / 2 + (boardX + 0.5) * size, (window[1] - 230 * size) / 2 + (boardY + 0.5) * size);
     }
 
     private void pointOnScreen(int x, int y) {
@@ -489,7 +522,7 @@ public final class BoardGameTest implements FabricClientGameTest {
         game.getInput().setCursorPos((x + 0.5) * scale, (y + 0.5) * scale);
     }
 
-    private static void check(boolean condition, String message) {
+    static void check(boolean condition, String message) {
         if (!condition) throw new AssertionError(message);
     }
 }

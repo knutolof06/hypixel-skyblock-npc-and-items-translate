@@ -2,6 +2,7 @@ package com.npctranslator.speech;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** Prepares chat lines for the voice service, which refuses anything over 200 characters. */
 public final class SpeechText {
@@ -13,6 +14,13 @@ public final class SpeechText {
 
     public static String clean(String text) {
         return text.replaceAll("§[0-9a-fk-rA-FK-R]", "").strip().replaceFirst("^\\[[^\\]]*\\]", "").strip();
+    }
+
+    /** How fast, and so how high, a character speaks. The same name always gets the same voice. */
+    public static float voice(String speaker) {
+        if (speaker == null) return 1;
+        int hash = speaker.strip().toLowerCase(Locale.ROOT).hashCode() * 0x9E3779B9;
+        return 0.82f + (hash >>> 28) * 0.026f;
     }
 
     /** Splits at sentence ends first, then commas, then spaces, so a pause falls where a reader would make one. */

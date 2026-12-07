@@ -45,9 +45,24 @@ Hover over any item and press customizable hotkeys to translate item lore with y
 - **`C`** — Translate via **Groq AI** (Ultra-fast LLM)
 - **`[Configurable]`** — Translate via **Mistral AI** *(Assign key in Controls)*
 - **`[Configurable]`** — Translate via **OpenRouter AI** *(Assign key in Controls)*
+- **`[Configurable]`** — Translate via **Ollama** *(Assign key in Controls)*
 - **`V`** — Revert translation back to original
 
 *Note: Pressing the same translation key twice acts as a toggle to revert.*
+
+### 📖 The Book
+Press **`N`**, or click **Book** in the settings:
+- **Talks:** everything NPCs told you today. Search it, read it again, listen to it, or ask what you have to do. What players say is never written down.
+- **Words:** click an English word in a talk and it goes into your word list. Four words start a small quiz.
+- **Names:** decide how a name is always translated, or that it stays in English. One click keeps the common SkyBlock names.
+- **Files:** put your translations in a file for a friend, or drop theirs on the window.
+- **Settings:** show the English too, join sentences that items split over several lines, a voice of its own for each NPC, a short task note when an NPC stops talking, and how NPCs speak: plain, polite, street or fairy tale.
+
+### 🪧 Signs, Books and Floating Text
+Look at a sign or floating text and press **`H`**. The translation appears right there. In an open book, `H` translates the first 40 pages and switches back to the original.
+
+### ✍️ Answer in English
+Type in your own language and press **`F7`** or the button next to the chat box. The English appears in the box. Read it and press Enter; the mod never sends anything itself. `/pc`, `/msg name` and similar commands stay as they are.
 
 ### 🎨 Flawless Color Code Preservation
 Unlike basic translators that break Minecraft formatting, this mod extracts `§` color codes, translates the raw meaning, and accurately reapplies the original colors.  
@@ -96,6 +111,7 @@ You have full control over the translation backend through the configuration men
 | 🌪️ **Mistral AI** | Mistral's powerful models (Mistral Small, Mistral Large, Ministral). Reliable and high quality. Get a free API key at [console.mistral.ai](https://console.mistral.ai). |
 | 🌍 **OpenRouter AI** | Free models (Gemma, Nemotron and whatever OpenRouter picks automatically) through a single API. Get a key at [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | No API key required! Enjoy unlimited, fast, and completely free translations with zero setup. |
+| 🏠 **Ollama** | Runs on your own computer: no key, no limit, no internet. Install [Ollama](https://ollama.com), download a model, then pick it on the Ollama card. |
 
 ---
 

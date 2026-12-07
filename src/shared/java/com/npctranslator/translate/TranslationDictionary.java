@@ -11,7 +11,11 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.UnaryOperator;
 
 /** Lines translated so far, per language and engine. The oldest unused lines drop out first. */
 public final class TranslationDictionary {
@@ -38,12 +42,36 @@ public final class TranslationDictionary {
     }
 
     public static synchronized String get(String line, String language, TranslationProvider provider) {
-        String exact = LINES.get(key(language, provider, line));
-        if (exact != null) return exact;
         NumberTemplate template = NumberTemplate.of(line);
-        if (template.numbers().isEmpty()) return null;
-        String slotted = LINES.get(key(language, provider, template.text()));
+        String shared = find(line, template, text -> SharedLines.get(language, text));
+        return shared != null ? shared : find(line, template, text -> LINES.get(key(language, provider, text)));
+    }
+
+    private static String find(String line, NumberTemplate template, UnaryOperator<String> lines) {
+        String exact = lines.apply(line);
+        if (exact != null || template.numbers().isEmpty()) return exact;
+        String slotted = lines.apply(template.text());
         return slotted == null ? null : template.fill(slotted);
+    }
+
+    /** What is remembered for a language, whichever engine translated it. */
+    static synchronized Map<String, String> linesIn(String language) {
+        Map<String, String> found = new LinkedHashMap<>();
+        LINES.forEach((key, translation) -> {
+            String[] parts = key.split("\\|", 3);
+            if (parts.length == 3 && parts[0].equals(language)) found.put(parts[2], translation);
+        });
+        return found;
+    }
+
+    /** Forgets every line with one of these words in it. */
+    static synchronized void forget(Set<String> words) {
+        List<String> small = words.stream().map(word -> word.toLowerCase(Locale.ROOT)).toList();
+        LINES.keySet().removeIf(key -> {
+            // Without the language and the engine, or "de" would forget all German lines.
+            String line = key.substring(key.indexOf('|', key.indexOf('|') + 1) + 1).toLowerCase(Locale.ROOT);
+            return small.stream().anyMatch(line::contains);
+        });
     }
 
     public static synchronized void put(String line, String translation, String language, TranslationProvider provider) {

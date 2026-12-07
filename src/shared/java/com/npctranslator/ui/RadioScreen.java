@@ -11,8 +11,8 @@ public final class RadioScreen extends Desk {
 
     private static final int DIAL_X = 100;
     private static final int DIAL_Y = 88;
-    private static final int[][] NAMES = {{-38, -14}, {-27, -33}, {0, -48}, {27, -33}, {32, -14}};
-    private static final int[] STRIPES = {0xFFB5412A, 0xFF3F6B8C, 0xFF5D7A3A, 0xFFC27F1E, 0xFF7A4A78};
+    private static final int[][] NAMES = {{-38, -14}, {-32, -31}, {-14, -47}, {17, -47}, {17, -31}, {40, -14}};
+    private static final int[] STRIPES = {0xFFB5412A, 0xFF3F6B8C, 0xFF5D7A3A, 0xFFC27F1E, 0xFF7A4A78, 0xFF2E2722};
     private static final int PRINT = 0xFF4B2A14;
 
     private float needle = angle(chatLine());
@@ -29,7 +29,7 @@ public final class RadioScreen extends Desk {
             int[] mark = onDial(angle(i), 66);
             parts.add(new ChatPick(i, mark[0] - 9, mark[1] - 9, 19, 19));
         }
-        for (int i = 0; i < LINES.length; i++) parts.add(new ItemPick(i, 23 + i * 31, 170, 31, 25));
+        for (int i = 0; i < LINES.length; i++) parts.add(new ItemPick(i, 22 + i * 26, 170, 26, 25));
         parts.add(new PowerPart(22, 201, 76, 14));
         parts.add(new LookPart(104, 201, 76, 14));
         for (int g = 0; g < 4; g++) {
@@ -47,7 +47,7 @@ public final class RadioScreen extends Desk {
 
     /** Degrees, clockwise from three o'clock. */
     private static float angle(int line) {
-        return 192 + 39 * line;
+        return 192 + 31.2f * line;
     }
 
     private static int[] onDial(double degrees, double radius) {
@@ -120,12 +120,12 @@ public final class RadioScreen extends Desk {
     }
 
     private void drawKey(Canvas canvas, Font font, int line) {
-        int x = 23 + line * 31;
+        int x = 22 + line * 26;
         int sunk = itemOn(line) ? 4 : 0;
-        sprite(canvas, x, 170, sunk > 0 ? 32 : 0, 16, 31, 25);
-        canvas.fill(x + 12, 173 + sunk, 8, 2, STRIPES[line]);
+        sprite(canvas, x, 170, sunk > 0 ? 32 : 0, 16, 26, 25);
+        canvas.fill(x + 9, 173 + sunk, 8, 2, STRIPES[line]);
         Component key = itemKey(line);
-        Part.center(canvas, font, key.getString().isEmpty() ? Component.literal("-") : key, x + 16, 179 + (sunk > 0 ? 3 : 0), 25, PRINT);
+        Part.center(canvas, font, key.getString().isEmpty() ? Component.literal("-") : key, x + 13, 179 + (sunk > 0 ? 3 : 0), 20, PRINT);
     }
 
     private void drawRow(Canvas canvas, Font font, Row row) {

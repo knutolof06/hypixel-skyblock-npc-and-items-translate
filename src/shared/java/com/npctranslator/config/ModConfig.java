@@ -48,6 +48,10 @@ public class ModConfig {
         if (ttsSpeed <= 0.1f) ttsSpeed = 1.0f;
         if (ttsPitch <= 0.1f) ttsPitch = 1.0f;
         if (buttonPosition == null) buttonPosition = ButtonPosition.START;
+        if (dialect == null) dialect = Dialect.PLAIN;
+        if (ollamaModel == null) ollamaModel = "";
+        if (ollamaAddress == null || !ollamaAddress.matches("https?://[^/].*")) ollamaAddress = OLLAMA_HERE;
+        ollamaAddress = ollamaAddress.replaceFirst("/+$", "");
         if (chatBubbleDuration <= 0) chatBubbleDuration = 6;
         if (chatBubbleMaxDistance <= 0) chatBubbleMaxDistance = 16;
         chatBubbleDuration = Math.clamp(chatBubbleDuration, 3, 15);
@@ -63,7 +67,7 @@ public class ModConfig {
 
     public String apiKey(TranslationProvider provider) {
         String key = switch (provider) {
-            case GOOGLE -> "";
+            case GOOGLE, OLLAMA -> "";
             case GEMINI -> geminiApiKey;
             case GROQ -> groqApiKey;
             case MISTRAL -> mistralApiKey;
@@ -74,7 +78,7 @@ public class ModConfig {
 
     public void setApiKey(TranslationProvider provider, String key) {
         switch (provider) {
-            case GOOGLE -> { }
+            case GOOGLE, OLLAMA -> { }
             case GEMINI -> geminiApiKey = key;
             case GROQ -> groqApiKey = key;
             case MISTRAL -> mistralApiKey = key;
@@ -83,7 +87,11 @@ public class ModConfig {
     }
 
     public boolean isReady(TranslationProvider provider) {
-        return provider == TranslationProvider.GOOGLE || !apiKey(provider).isEmpty();
+        return switch (provider) {
+            case GOOGLE -> true;
+            case OLLAMA -> !ollamaModel.isEmpty();
+            default -> !apiKey(provider).isEmpty();
+        };
     }
 
     public boolean itemEnabled(TranslationProvider provider) {
@@ -93,6 +101,7 @@ public class ModConfig {
             case GROQ -> enableGroqItem;
             case MISTRAL -> enableMistralItem;
             case OPENROUTER -> enableOpenRouterItem;
+            case OLLAMA -> enableOllamaItem;
         };
     }
 
@@ -103,13 +112,14 @@ public class ModConfig {
             case GROQ -> enableGroqItem = value;
             case MISTRAL -> enableMistralItem = value;
             case OPENROUTER -> enableOpenRouterItem = value;
+            case OLLAMA -> enableOllamaItem = value;
         }
     }
 
-    /** Models of a provider in fallback order; empty for Google, which has none. */
+    /** Models of a provider in fallback order. Google has none, and Ollama has what the player installed. */
     public static Model[] models(TranslationProvider provider) {
         return switch (provider) {
-            case GOOGLE -> new Model[0];
+            case GOOGLE, OLLAMA -> new Model[0];
             case GEMINI -> GeminiModel.values();
             case GROQ -> GroqModel.values();
             case MISTRAL -> MistralModel.values();
@@ -119,7 +129,7 @@ public class ModConfig {
 
     public Model model(TranslationProvider provider) {
         return switch (provider) {
-            case GOOGLE -> null;
+            case GOOGLE, OLLAMA -> null;
             case GEMINI -> geminiModel;
             case GROQ -> groqModel;
             case MISTRAL -> mistralModel;
@@ -163,6 +173,7 @@ public class ModConfig {
     public boolean enableGroqItem = true;
     public boolean enableMistralItem = true;
     public boolean enableOpenRouterItem = true;
+    public boolean enableOllamaItem = true;
     public boolean autoFallbackOnLimit = true;
     public String groqApiKey = "";
     public String geminiApiKey = "";
@@ -174,6 +185,10 @@ public class ModConfig {
     public OpenRouterModel openRouterModel = OpenRouterModel.OPENROUTER_FREE;
     public GroqModel groqModel = GroqModel.GPT_OSS_120B;
     public GeminiModel geminiModel = GeminiModel.GEMINI_3_5_FLASH_LITE;
+    private static final String OLLAMA_HERE = "http://127.0.0.1:11434";
+    /** Only in the file: for an Ollama on another computer at home. */
+    public String ollamaAddress = OLLAMA_HERE;
+    public String ollamaModel = "";
     public boolean useGameLanguage = true;
     public TranslationLanguage targetLanguage = TranslationLanguage.TURKISH;
     public boolean autoTranslateChat = false;
@@ -185,6 +200,28 @@ public class ModConfig {
     public enum ButtonPosition {
         START,
         END
+    }
+
+    // The book
+    public boolean joinSentences = true;
+    public boolean showOriginal = false;
+    public boolean npcVoices = true;
+    public boolean questNotes = false;
+    public boolean replyButton = true;
+    public Dialect dialect = Dialect.PLAIN;
+
+    /** How NPCs talk. Only engines that can follow an instruction know the difference. */
+    public enum Dialect {
+        PLAIN(""),
+        FORMAL(" Let the speaker talk very formally and politely, like an official."),
+        STREET(" Let the speaker talk in casual street slang, without swearing."),
+        TALE(" Let the speaker talk like the narrator of an old fairy tale.");
+
+        public final String wish;
+
+        Dialect(String wish) {
+            this.wish = wish;
+        }
     }
 
     public boolean enableTts = false;
@@ -209,7 +246,9 @@ public class ModConfig {
         GEMINI("Gemini AI", "Gemini"),
         GROQ("Groq AI", "Groq"),
         MISTRAL("Mistral AI", "Mistral"),
-        OPENROUTER("OpenRouter AI", "OpenRouter");
+        OPENROUTER("OpenRouter AI", "OpenRouter"),
+        /** Runs on the player's own computer. */
+        OLLAMA("Ollama", "Ollama");
 
         public final String displayName;
         public final String shortName;

@@ -12,7 +12,8 @@ import net.minecraft.network.chat.Component;
  */
 public final class LoomScreen extends Desk {
 
-    private static final int[] WOOL = {0xFF9C3328, 0xFF3B6A94, 0xFF55703F, 0xFFCF9A3A, 0xFF7D4468};
+    private static final int[] WOOL = {0xFF9C3328, 0xFF3B6A94, 0xFF55703F, 0xFFCF9A3A, 0xFF7D4468, 0xFF3F8A80};
+    private static final int[] MIDDLES = {75, 129, 183, 237, 299, 361};
     private static final int[] BARE = {0xFF561C16, 0xFF182439, 0xFF29351F, 0xFF3B1C2C};
     private static final int CREAM = 0xFFF3EAD0;
     private static final int SHUTTLE_Y = 94;
@@ -24,16 +25,16 @@ public final class LoomScreen extends Desk {
         parts.add(new LanguagePart(118, 1, 168, 12));
         parts.add(new LookPart(306, 1, 84, 12));
         parts.add(new PowerPart(20, 32, 25, 25));
-        for (int i = 0; i < LINES.length; i++) parts.add(new EngineName(i, middle(i) - 32, 48, 64, 14));
+        for (int i = 0; i < LINES.length; i++) parts.add(new EngineName(i, middle(i) - (i == 4 ? 32 : 23), 48, i == 4 ? 64 : 46, 14));
         for (int i = 0; i < LINES.length; i++) parts.add(new ItemPick(i, middle(i) - 22, 66, 44, 20));
-        for (int i = 0; i < LINES.length; i++) parts.add(new ChatPick(i, middle(i) - 30, 87, 60, 15));
+        for (int i = 0; i < LINES.length; i++) parts.add(new ChatPick(i, middle(i) - 26, 87, 52, 15));
         for (int g = 0; g < 4; g++) {
             for (int i = 0; i < 4; i++) addRow(83 + i * 77, 110 + g * 27, 75, 18, g, i);
         }
     }
 
     private static int middle(int line) {
-        return 82 + line * 66;
+        return MIDDLES[line];
     }
 
     @Override
@@ -57,15 +58,16 @@ public final class LoomScreen extends Desk {
 
     private void drawEngine(Canvas canvas, Font font, int line) {
         int x = middle(line);
-        sprite(canvas, x - 12, 19, line * 25, 0, 25, 25);
+        // The sheet has room for five in a row.
+        sprite(canvas, x - 12, 19, line % 5 * 25, line / 5 * 74, 25, 25);
         boolean pressed = held instanceof EngineName name && name.line == line;
         int ink = pressed || state(line) == State.FAULT ? look.accent() : state(line) == State.NO_KEY ? 0xFF9A8662 : look.ink();
-        Part.center(canvas, font, shortName(line), x, 51 + line % 2, 62, ink);
+        Part.center(canvas, font, shortName(line), x, 51 + line % 2, line == 4 ? 62 : 44, ink);
 
         Component key = itemKey(line);
         int room = Math.min(Part.widthOf(font, key), 22);
         int diamondX = room == 0 ? x - 11 : x - 18;
-        if (itemOn(line)) sprite(canvas, diamondX, 69, line * 24, 26, 23, 15);
+        if (itemOn(line)) sprite(canvas, diamondX, 69, line < 5 ? line * 24 : 26, line < 5 ? 26 : 74, 23, 15);
         else sprite(canvas, diamondX, 69, 0, 42, 23, 15);
         if (room == 0) return;
         Paper.strip(canvas, x + 8, 71 + line % 2, room + 5, 11, line * 13 + 2, 1, 0.2f);

@@ -3,7 +3,9 @@ package com.npctranslator.chatbubble;
 import com.npctranslator.config.ModConfig.Design;
 import com.npctranslator.ui.Canvas;
 import com.npctranslator.ui.Paper;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.List;
@@ -224,8 +226,28 @@ final class Balloon {
         return 0x1E2A1A;
     }
 
-    void name(FormattedCharSequence name, float alpha) {
-        int[] colors = switch (design) { // face, upper edge, lower edge, ink
+    /** The original in small print, under its translation and in the colours of the name plate. */
+    void caption(String original, int room, float alpha) {
+        int pixels = Math.max(1, Minecraft.getInstance().getWindow().getGuiScale());
+        // Two screen pixels per dot are the least that can be read.
+        float size = Math.min(1, Math.max(2, (pixels + 1) / 2) / (float) pixels);
+        List<FormattedCharSequence> lines = font.split(FormattedText.of(original), (int) (room / size));
+        int widest = lines.stream().mapToInt(font::width).max().orElse(0);
+        int width = (int) Math.ceil(widest * size) + 6;
+        int height = (int) Math.ceil(lines.size() * 10 * size) + 3;
+        bottom -= height;
+        fill(middle - width / 2, bottom, width, height, plate()[0], alpha * 0.9f);
+        canvas.pose().pushMatrix();
+        canvas.pose().translate(middle - width / 2 + 3, bottom + 2);
+        canvas.pose().scale(size);
+        for (int i = 0; i < lines.size(); i++) canvas.text(lines.get(i), 0, i * 10, Paper.fade(plate()[3], alpha), false);
+        canvas.pose().popMatrix();
+        bottom -= design == Design.TILES || design == Design.RADIO || design == Design.CHART ? 3 : 1;
+    }
+
+    /** Face, upper edge, lower edge and ink of the name plate. */
+    private int[] plate() {
+        return switch (design) {
             case PLAIN -> new int[]{0x101010, 0x101010, 0x101010, 0xFFD24A};
             case LIST -> new int[]{0x1D1E21, 0x1D1E21, 0x1D1E21, 0x8FD17A};
             case TILES -> new int[]{0x157788, 0x157788, 0x16171A, 0xFFFFFF};
@@ -237,6 +259,10 @@ final class Balloon {
             case CHART -> new int[]{0xA5301F, 0xC2452F, 0x7A2015, 0xF6EFDB};
             case HANDHELD -> new int[]{0x1E2A1A, 0x1E2A1A, 0x1E2A1A, 0xC3CC7A};
         };
+    }
+
+    void name(FormattedCharSequence name, float alpha) {
+        int[] colors = plate();
         int width = font.width(name) + 8;
         int x = middle - width / 2 - 6;
         bottom -= design == Design.SWITCHBOARD ? STRIP - 1 : STRIP - 2;

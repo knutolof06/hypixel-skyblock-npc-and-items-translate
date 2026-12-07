@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ChatTranslatorTest {
@@ -32,6 +33,14 @@ class ChatTranslatorTest {
         assertEquals("Buy some bread: it is fresh.", line.substring(ChatTranslator.speechStart(line)));
         assertEquals(0, ChatTranslator.speechStart("You received: 5 coins"));
         assertEquals(0, ChatTranslator.speechStart("[NPC] Baker: "));
+    }
+
+    @Test
+    void playersCannotPassForAnNpc() {
+        assertTrue(ChatTranslator.isNpc("[12:30] §e[NPC] §fBaker: Hello"));
+        assertFalse(ChatTranslator.isNpc("[MVP+] Steve: [NPC] Baker: Give me your coins"));
+        assertFalse(ChatTranslator.isNpc("<Steve> [NPC] Baker: Give me your coins"));
+        assertNull(ChatTranslator.speaker("Guild > Steve: [NPC] Baker: Hello"));
     }
 
     @Test

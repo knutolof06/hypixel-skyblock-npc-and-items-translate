@@ -1,15 +1,18 @@
 package com.npctranslator.item;
 
 import com.npctranslator.NPCTranslatorClient;
+import com.npctranslator.chatbubble.ChatBubbleManager;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.text.ColorCodes;
 import com.npctranslator.text.NumberTemplate;
+import com.npctranslator.text.Sentences;
 import com.npctranslator.translate.TranslateException;
 import com.npctranslator.translate.TranslationDictionary;
 import com.npctranslator.translate.Translator;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -31,6 +34,8 @@ public final class ItemTranslator {
     private static final int HOVER_TICKS = 6;
     /** Lines that keep changing in ways the dictionary cannot reuse are refreshed this often at most. */
     private static final int REQUEST_GAP_TICKS = 40;
+    /** Joined sentences are broken again where the tooltip ended before, but not narrower than this. */
+    private static final int MIN_WIDTH = 140;
     private static final String FOOTER = "npctranslator.tooltip.";
 
     private static final class Seen {
@@ -96,20 +101,40 @@ public final class ItemTranslator {
         entry.lastSeen = tick;
         handleKeys(entry, config);
 
-        List<Component> shown = new ArrayList<>(tooltip);
-        if (entry.provider != null) {
-            List<String> missing = new ArrayList<>();
-            for (int i = 0; i < lines.size(); i++) {
-                String line = lines.get(i);
-                if (line.isBlank()) continue;
-                String translated = TranslationDictionary.get(line, target.code(), entry.provider);
-                if (translated != null) shown.set(i, ColorCodes.read(translated));
-                else if (!entry.asked.contains(line)) missing.add(line);
-            }
-            boolean mayAsk = !entry.pending && entry.error == null && tick - entry.lastRequest >= REQUEST_GAP_TICKS;
-            if (!missing.isEmpty() && mayAsk) request(entry, missing, target);
-        }
+        List<Component> shown = entry.provider == null ? new ArrayList<>(tooltip) : translate(tooltip, lines, entry, target);
         addFooter(shown, entry, config);
+        return shown;
+    }
+
+    /** The tooltip as far as it is translated. Asks for the rest. */
+    private static List<Component> translate(List<Component> tooltip, List<String> lines, Seen entry, Translator.Target target) {
+        ModConfig config = ModConfig.INSTANCE;
+        Font font = Minecraft.getInstance().font;
+        int width = Math.max(MIN_WIDTH, tooltip.stream().mapToInt(font::width).max().orElse(0));
+        List<List<String>> groups = config.joinSentences ? Sentences.group(lines, Sentences.TOOLTIP) : lines.stream().map(List::of).toList();
+        List<Component> shown = new ArrayList<>();
+        List<String> missing = new ArrayList<>();
+        int at = 0;
+        for (List<String> group : groups) {
+            List<Component> originals = tooltip.subList(at, at + group.size());
+            String text = group.size() == 1 ? group.get(0) : Sentences.join(group);
+            String translated = text.isBlank() ? null : TranslationDictionary.get(text, target.code(), entry.provider);
+            if (translated == null) {
+                shown.addAll(originals);
+                if (!text.isBlank() && !entry.asked.contains(text)) missing.add(text);
+            } else if (group.size() == 1) {
+                shown.add(ColorCodes.read(translated));
+            } else {
+                shown.addAll(Sentences.wrap(font, ColorCodes.read(translated), width));
+            }
+            // The name is what a player has to look for. All of the original would not fit on the screen.
+            if (at == 0 && config.showOriginal && translated != null) {
+                shown.add(Component.literal(ChatBubbleManager.stripColor(text)).withStyle(ChatFormatting.DARK_GRAY));
+            }
+            at += group.size();
+        }
+        boolean mayAsk = !entry.pending && entry.error == null && tick - entry.lastRequest >= REQUEST_GAP_TICKS;
+        if (!missing.isEmpty() && mayAsk) request(entry, missing, target);
         return shown;
     }
 
@@ -153,7 +178,7 @@ public final class ItemTranslator {
         TranslationProvider provider = entry.provider;
         entry.pending = true;
         entry.lastRequest = tick;
-        NPCTranslatorClient.WORKERS.execute(() -> {
+        NPCTranslatorClient.work(provider, () -> {
             TranslateException failure = null;
             try {
                 List<String> translated = NPCTranslatorClient.TRANSLATOR.itemLines(lines, target, provider);

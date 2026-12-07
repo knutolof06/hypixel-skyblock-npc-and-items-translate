@@ -22,6 +22,10 @@ public final class GalleryScreen extends PaintedScreen {
 
     private final Screen parent;
     private int columns = 4;
+    /** The wall, in units as large as the pixels of an open board. */
+    private float zoom = 1;
+    private int wide;
+    private int high;
     private float scale;
     private float raised;
     private final Desk[] desks = new Desk[DESIGNS.length];
@@ -46,10 +50,13 @@ public final class GalleryScreen extends PaintedScreen {
     /** Takes as many columns as make the pictures largest in this window. */
     @Override
     protected void init() {
+        zoom = Math.max(1, Desk.scale(minecraft.getWindow()));
+        wide = (int) (width / zoom);
+        high = (int) (height / zoom);
         scale = 0;
         for (int tried = 2; tried <= 4; tried++) {
-            float byWidth = (width - GAP * (tried + 1)) / (float) tried / Desk.WIDTH;
-            float byHeight = ((height - TOP) / (float) rows(tried) - LABEL - GAP) / Desk.HEIGHT;
+            float byWidth = (wide - GAP * (tried + 1)) / (float) tried / Desk.WIDTH;
+            float byHeight = ((high - TOP) / (float) rows(tried) - LABEL - GAP) / Desk.HEIGHT;
             float fits = Math.min(1, Math.min(byWidth, byHeight));
             if (fits <= scale) continue;
             scale = fits;
@@ -65,12 +72,12 @@ public final class GalleryScreen extends PaintedScreen {
     private float cellX(int index) {
         float cell = Desk.WIDTH * scale + GAP;
         int inRow = Math.min(columns, DESIGNS.length - index / columns * columns);
-        return (width - cell * inRow + GAP) / 2 + index % columns * cell;
+        return (wide - cell * inRow + GAP) / 2 + index % columns * cell;
     }
 
     private float cellY(int index) {
         float cell = Desk.HEIGHT * scale + LABEL + GAP;
-        return TOP + (height - TOP - cell * rows(columns)) / 2 + index / columns * cell;
+        return TOP + (high - TOP - cell * rows(columns)) / 2 + index / columns * cell;
     }
 
     private int cellAt(double x, double y) {
@@ -88,20 +95,24 @@ public final class GalleryScreen extends PaintedScreen {
         float seconds = lastFrame == 0 ? 0 : Math.min(0.1f, (now - lastFrame) / 1e9f);
         lastFrame = now;
         // A resting mouse does not take the choice away from the keyboard.
-        if (mouseX != lastMouseX || mouseY != lastMouseY) selected = cellAt(mouseX, mouseY);
+        if (mouseX != lastMouseX || mouseY != lastMouseY) selected = cellAt(mouseX / zoom, mouseY / zoom);
         lastMouseX = mouseX;
         lastMouseY = mouseY;
 
-        strip(canvas, title, width / 2, 5, true);
+        canvas.pose().pushMatrix();
+        canvas.pose().scale(zoom);
+        strip(canvas, title, wide / 2, 5, true);
         Component hint = Component.translatable("npctranslator.design.hint");
-        canvas.text(hint, (width - Part.widthOf(font, hint)) / 2, 19, 0xFFE6DDC4, true);
+        canvas.text(hint, (wide - Part.widthOf(font, hint)) / 2, 19, 0xFFE6DDC4, true);
         for (int i = 0; i < desks.length; i++) {
             lifted[i] = Math.clamp(lifted[i] + (i == selected ? seconds : -seconds) * 7, 0, 1);
             if (i != selected) drawDesk(canvas, i, seconds);
         }
-        if (selected < 0) return;
-        canvas.layer();
-        drawDesk(canvas, selected, seconds);
+        if (selected >= 0) {
+            canvas.layer();
+            drawDesk(canvas, selected, seconds);
+        }
+        canvas.pose().popMatrix();
     }
 
     /** The one under the hand comes a little closer. */
@@ -109,8 +120,8 @@ public final class GalleryScreen extends PaintedScreen {
         float size = scale + (raised - scale) * lifted[index];
         float w = Desk.WIDTH * size;
         float h = Desk.HEIGHT * size;
-        float x = Math.clamp(cellX(index) - Desk.WIDTH * (size - scale) / 2, 2, Math.max(2, width - w - 2));
-        float y = Math.clamp(cellY(index) - Desk.HEIGHT * (size - scale) / 2, 2, Math.max(2, height - h - LABEL));
+        float x = Math.clamp(cellX(index) - Desk.WIDTH * (size - scale) / 2, 2, Math.max(2, wide - w - 2));
+        float y = Math.clamp(cellY(index) - Desk.HEIGHT * (size - scale) / 2, 2, Math.max(2, high - h - LABEL));
         canvas.pose().pushMatrix();
         canvas.pose().translate(Math.round(x), Math.round(y));
         canvas.pose().scale(size);
@@ -130,7 +141,7 @@ public final class GalleryScreen extends PaintedScreen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
-        int cell = cellAt(event.x(), event.y());
+        int cell = cellAt(event.x() / zoom, event.y() / zoom);
         if (cell < 0 || event.button() != 0) return false;
         choose(cell);
         return true;

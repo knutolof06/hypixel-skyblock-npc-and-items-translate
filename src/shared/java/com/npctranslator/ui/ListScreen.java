@@ -33,9 +33,9 @@ public final class ListScreen extends EasyDesk {
         super(parent, Design.LIST);
         for (int i = 0; i < LINES.length; i++) {
             int y = engineY(i);
-            parts.add(new ChatPick(i, 8, y, 75, 16));
-            parts.add(new ItemPick(i, 84, y, 22, 16));
-            parts.add(new EngineName(i, 107, y, 23, 16));
+            parts.add(new ChatPick(i, 8, y, 75, 14));
+            parts.add(new ItemPick(i, 84, y, 22, 14));
+            parts.add(new EngineName(i, 107, y, 23, 14));
         }
         parts.add(language);
         parts.add(change);
@@ -46,7 +46,7 @@ public final class ListScreen extends EasyDesk {
     }
 
     private static int engineY(int line) {
-        return 36 + line * 18;
+        return 36 + line * 15;
     }
 
     private static int groupY(int group) {
@@ -94,7 +94,7 @@ public final class ListScreen extends EasyDesk {
     private void drawChat(Canvas canvas, Font font, ChatPick pick) {
         boolean chosen = pick.line == chatLine();
         int x = pick.x + 4;
-        int y = pick.y + 4;
+        int y = pick.y + 3;
         field(canvas, pick);
         int ring = chosen ? ON : DIM;
         canvas.fill(x + 2, y, 4, 1, ring);
@@ -109,7 +109,7 @@ public final class ListScreen extends EasyDesk {
     private void drawItem(Canvas canvas, ItemPick pick) {
         boolean on = itemOn(pick.line);
         int x = pick.x + 7;
-        int y = pick.y + 4;
+        int y = pick.y + 3;
         field(canvas, pick);
         canvas.fill(x, y, 8, 8, on ? ON : DIM);
         canvas.fill(x + 1, y + 1, 6, 6, on ? ON : FIELD);
@@ -126,7 +126,7 @@ public final class ListScreen extends EasyDesk {
             case READY -> TEXT;
             case FAULT -> FAULT;
         };
-        Part.center(canvas, font, CommonComponents.ELLIPSIS, name.x + 12, name.y + 3, 20, color);
+        Part.center(canvas, font, CommonComponents.ELLIPSIS, name.x + 12, name.y + 2, 20, color);
     }
 
     private void drawRow(Canvas canvas, Font font, Row row) {

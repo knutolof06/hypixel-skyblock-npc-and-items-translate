@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.npctranslator.config.ModConfig;
+import com.npctranslator.config.ModConfig.Dialect;
 import com.npctranslator.config.ModConfig.Model;
 import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.translate.TranslateException.Reason;
@@ -25,7 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
-/** Talks to the five translation engines. Blocking: call it from a worker thread. */
+/** Talks to the translation engines. Blocking: call it from a worker thread. */
 public final class Translator {
 
     public record Reply(int status, String body) {
@@ -42,6 +43,11 @@ public final class Translator {
     private static final int MAX_MODELS_PER_REQUEST = 4;
     private static final Duration QUICK = Duration.ofSeconds(5);
     private static final Duration PATIENT = Duration.ofSeconds(20);
+    /** A model on the player's own computer first has to be loaded from the disk. */
+    private static final Duration LOCAL = Duration.ofSeconds(120);
+    /** Google gets its text in the address, which must not grow too long. */
+    private static final int BATCH = 1500;
+    private static final Target ENGLISH = new Target("en", "English");
     private static final String BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
     private static final String PROJECT = "https://github.com/knutolof06/hypixel-skyblock-npc-and-items-translate";
 
@@ -56,6 +62,15 @@ public final class Translator {
     private static final String ITEM_PROMPT = """
             Translate a Minecraft item tooltip to %s. Keep every Minecraft § formatting code attached to the words it colours and keep all numbers as written. \
             Each input line starts with 'ID|'. Return every line on its own line, starting with the same 'ID|'. Output only those lines.""";
+    private static final String REPLY_PROMPT = """
+            Translate a Minecraft player's chat message to %s, the way a player would type it: short and natural. \
+            Leave player names and item names as they are. Output only the message.""";
+    private static final String TASK_PROMPT = """
+            These are the words of a Minecraft NPC. Say in %s, in one short sentence, what the player has to do now. \
+            Name amounts, items, people and places. Output only that sentence, or a single dash if there is nothing to do.""";
+    private static final String WORD_PROMPT = """
+            The first line is an English word, the second line a sentence that uses it. Output only the meaning the word has in that sentence, \
+            in %s, as a dictionary would give it: one to three words.""";
 
     private final Gson gson = new Gson();
     private final Set<TranslationProvider> faults = ConcurrentHashMap.newKeySet();
@@ -76,14 +91,41 @@ public final class Translator {
     }
 
     public String chatLine(String line, Target target, TranslationProvider provider) throws TranslateException {
-        return run(line, target, provider, CHAT_PROMPT);
+        return run(line, target, provider, CHAT_PROMPT, "");
+    }
+
+    /** What an NPC says, in the manner the player chose. */
+    public String npcLine(String line, Target target, TranslationProvider provider, Dialect dialect) throws TranslateException {
+        return run(line, target, provider, CHAT_PROMPT, dialect.wish);
+    }
+
+    /** The player's own words, for others to read. */
+    public String reply(String message, TranslationProvider provider) throws TranslateException {
+        return run(message, ENGLISH, provider, REPLY_PROMPT, "");
+    }
+
+    /** What an NPC wants, in one sentence. Not for Google, which can only translate. */
+    public String task(String talk, Target target, TranslationProvider provider) throws TranslateException {
+        return run(talk, target, provider, TASK_PROMPT, "");
+    }
+
+    public String meaning(String word, String sentence, Target target, TranslationProvider provider) throws TranslateException {
+        return run(provider == TranslationProvider.GOOGLE ? word : word + "\n" + sentence, target, provider, WORD_PROMPT, "");
     }
 
     /** Translates tooltip lines in one request. Lines the engine dropped are null in the result. */
     public List<String> itemLines(List<String> lines, Target target, TranslationProvider provider) throws TranslateException {
-        StringBuilder batch = new StringBuilder();
-        for (int i = 0; i < lines.size(); i++) batch.append(i).append('|').append(lines.get(i)).append('\n');
-        return readBatch(run(batch.toString(), target, provider, ITEM_PROMPT), lines.size());
+        List<String> translated = new ArrayList<>(lines.size());
+        while (translated.size() < lines.size()) {
+            StringBuilder batch = new StringBuilder();
+            int count = 0;
+            for (String line : lines.subList(translated.size(), lines.size())) {
+                if (count > 0 && batch.length() + line.length() > BATCH) break;
+                batch.append(count++).append('|').append(line).append('\n');
+            }
+            translated.addAll(readBatch(run(batch.toString(), target, provider, ITEM_PROMPT, ""), count));
+        }
+        return translated;
     }
 
     static List<String> readBatch(String reply, int count) {
@@ -102,14 +144,19 @@ public final class Translator {
         return out;
     }
 
-    private String run(String content, Target target, TranslationProvider provider, String prompt) throws TranslateException {
+    private String run(String content, Target target, TranslationProvider provider, String prompt, String wish) throws TranslateException {
         ModConfig settings = config.get();
         if (!settings.isReady(provider)) throw new TranslateException(Reason.NO_KEY, provider, "");
         try {
-            String reply = provider == TranslationProvider.GOOGLE
-                    ? google(content, target.code())
-                    : throughModels(content, prompt.formatted(target.name()), provider, settings);
-            String clean = tidy(reply);
+            String clean;
+            if (provider == TranslationProvider.GOOGLE) {
+                Terms.Hidden hidden = Terms.hide(content, target.code());
+                String answer = tidy(google(hidden.text(), target.code()));
+                clean = hidden.isWhole(answer) ? hidden.restore(answer) : tidy(google(content, target.code()));
+            } else {
+                String order = prompt.formatted(target.name()) + wish + Terms.advice(content, target.code());
+                clean = tidy(provider == TranslationProvider.OLLAMA ? ollama(content, order, settings) : throughModels(content, order, provider, settings));
+            }
             if (clean.isEmpty()) throw new TranslateException(Reason.FAILED, provider, "empty reply");
             faults.remove(provider);
             return clean;
@@ -173,23 +220,28 @@ public final class Translator {
     }
 
     private HttpRequest chatRequest(TranslationProvider provider, Model model, String prompt, String content, ModConfig settings) throws TranslateException {
-        JsonArray messages = new JsonArray();
-        messages.add(message("system", prompt));
-        messages.add(message("user", content));
-        JsonObject body = new JsonObject();
-        body.addProperty("model", model.id());
-        body.add("messages", messages);
-
+        JsonObject body = conversation(model.id(), prompt, content);
         String url = switch (provider) {
             case GROQ -> "https://api.groq.com/openai/v1/chat/completions";
             case MISTRAL -> "https://api.mistral.ai/v1/chat/completions";
             case OPENROUTER -> "https://openrouter.ai/api/v1/chat/completions";
             default -> throw new IllegalArgumentException(provider.name());
         };
+        String key = "Bearer " + settings.apiKey(provider);
         Map<String, String> headers = provider == TranslationProvider.OPENROUTER
-                ? Map.of("HTTP-Referer", PROJECT, "X-Title", "Minecraft NPC Translator Mod")
-                : Map.of();
-        return post(url, "Authorization", "Bearer " + settings.apiKey(provider), headers, body, provider);
+                ? Map.of("Authorization", key, "HTTP-Referer", PROJECT, "X-Title", "Minecraft NPC Translator Mod")
+                : Map.of("Authorization", key);
+        return post(url, headers, body, provider, PATIENT);
+    }
+
+    private static JsonObject conversation(String model, String prompt, String content) {
+        JsonArray messages = new JsonArray();
+        messages.add(message("system", prompt));
+        messages.add(message("user", content));
+        JsonObject body = new JsonObject();
+        body.addProperty("model", model);
+        body.add("messages", messages);
+        return body;
     }
 
     private static JsonObject message(String role, String content) {
@@ -226,7 +278,7 @@ public final class Translator {
         body.add("safetySettings", safety);
         // The key goes in a header: addresses end up in logs and error messages.
         return post("https://generativelanguage.googleapis.com/v1beta/models/" + model.id() + ":generateContent",
-                "x-goog-api-key", settings.apiKey(TranslationProvider.GEMINI), Map.of(), body, TranslationProvider.GEMINI);
+                Map.of("x-goog-api-key", settings.apiKey(TranslationProvider.GEMINI)), body, TranslationProvider.GEMINI, PATIENT);
     }
 
     private static JsonObject parts(String text) {
@@ -254,12 +306,11 @@ public final class Translator {
         }
     }
 
-    private HttpRequest post(String url, String authHeader, String auth, Map<String, String> headers, JsonObject body, TranslationProvider provider) throws TranslateException {
+    private HttpRequest post(String url, Map<String, String> headers, JsonObject body, TranslationProvider provider, Duration patience) throws TranslateException {
         try {
             HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(url))
-                    .timeout(PATIENT)
+                    .timeout(patience)
                     .header("Content-Type", "application/json")
-                    .header(authHeader, auth)
                     .POST(HttpRequest.BodyPublishers.ofString(gson.toJson(body)));
             headers.forEach(builder::header);
             return builder.build();
@@ -277,6 +328,35 @@ public final class Translator {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new TranslateException(Reason.OFFLINE, provider, "interrupted");
+        }
+    }
+
+    // ---- Ollama, on the player's own computer --------------------------------------------
+
+    private String ollama(String content, String prompt, ModConfig settings) throws TranslateException {
+        JsonObject body = conversation(settings.ollamaModel, prompt, content);
+        body.addProperty("stream", false);
+        body.addProperty("think", false);
+        Reply reply = send(post(settings.ollamaAddress + "/api/chat", Map.of(), body, TranslationProvider.OLLAMA, LOCAL), TranslationProvider.OLLAMA);
+        if (reply.status() != 200) throw new TranslateException(Reason.FAILED, TranslationProvider.OLLAMA, "HTTP " + reply.status());
+        try {
+            return gson.fromJson(reply.body(), JsonObject.class).getAsJsonObject("message").get("content").getAsString();
+        } catch (RuntimeException e) {
+            throw new TranslateException(Reason.FAILED, TranslationProvider.OLLAMA, "unreadable reply");
+        }
+    }
+
+    /** The models the player has installed. */
+    public List<String> ollamaModels() throws TranslateException {
+        try {
+            Reply reply = send(HttpRequest.newBuilder(URI.create(config.get().ollamaAddress + "/api/tags")).timeout(QUICK).GET().build(), TranslationProvider.OLLAMA);
+            List<String> names = new ArrayList<>();
+            for (JsonElement model : gson.fromJson(reply.body(), JsonObject.class).getAsJsonArray("models")) {
+                names.add(model.getAsJsonObject().get("name").getAsString());
+            }
+            return names;
+        } catch (RuntimeException e) {
+            throw new TranslateException(Reason.FAILED, TranslationProvider.OLLAMA, "unreadable list of models");
         }
     }
 

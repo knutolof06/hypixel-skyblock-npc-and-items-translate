@@ -3,6 +3,8 @@ package com.npctranslator.chatbubble;
 public class ChatBubble {
     public final String speakerName;
     public String text;
+    /** What the translation replaced, if the player wants to see both. */
+    public String original = "";
     public final long createdAt;
     public long durationMs;
     public double x, y, z;

@@ -2,7 +2,6 @@ package com.npctranslator.ui;
 
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Design;
-import com.npctranslator.config.ModConfig.TranslationProvider;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
@@ -60,7 +59,7 @@ public final class PlainScreen extends EasyDesk {
     }
 
     private static int engineY(int line) {
-        return 18 + line * 40;
+        return 18 + line * 34;
     }
 
     // ---- drawing ------------------------------------------------------------------------
@@ -97,9 +96,8 @@ public final class PlainScreen extends EasyDesk {
         int y = engineY(line);
         if (line > 0) rule(canvas, y - 4);
         State state = state(line);
-        Component status = Setting.board(state == State.NO_KEY ? "no_key" : state == State.READY ? "ready" : "fault");
         Part.write(canvas, font, Component.literal(LINES[line].displayName), PAGE_X + 4, y + 6, 88, TEXT, false);
-        Part.write(canvas, font, status, PAGE_X + 4, y + 18, 88, state == State.READY ? GREEN : state == State.FAULT ? RED : SMALL_TEXT, false);
+        Part.write(canvas, font, status(line), PAGE_X + 4, y + 18, 88, state == State.READY ? GREEN : state == State.FAULT ? RED : SMALL_TEXT, false);
 
         for (Part part : parts) {
             boolean lit = lit(part);
@@ -108,7 +106,7 @@ public final class PlainScreen extends EasyDesk {
             } else if (part instanceof ItemPick pick && pick.line == line) {
                 button(canvas, font, part, Setting.board("item"), itemOn(line) ? GREEN : GREY, lit);
             } else if (part instanceof EngineName name && name.line == line) {
-                button(canvas, font, part, Card.text(LINES[line] == TranslationProvider.GOOGLE ? "test" : "key"), GREY, lit);
+                button(canvas, font, part, cardLabel(line), GREY, lit);
             }
         }
     }
