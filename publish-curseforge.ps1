@@ -1,15 +1,14 @@
 # build-all.ps1 ile derlenen jar dosyalarini CurseForge'a yukler.
-#   .\publish-curseforge.ps1 -Project 123456 -Check   hicbir sey gondermez, ne yapacagini yazar
-#   .\publish-curseforge.ps1 -Project 123456          yukler
-#   .\publish-curseforge.ps1 -Versions 26.4           yalniz bu Minecraft surumunun jar dosyasini yukler
-# Proje numarasi: projenin CurseForge sayfasinda "Project ID". Ilk yuklemeden sonra hatirlanir.
+#   .\publish-curseforge.ps1 -Check           hicbir sey gondermez, ne yapacagini yazar
+#   .\publish-curseforge.ps1                  yukler
+#   .\publish-curseforge.ps1 -Versions 26.4   yalniz bu Minecraft surumunun jar dosyasini yukler
 # Jeton: https://authors.curseforge.com/#/settings/api-tokens
 # CurseForge sayfa aciklamasini ve resimleri bu yoldan almaz, onlar sitede elle girilir.
 # Yuklenenler jar klasorundeki curseforge-<proje>.json dosyasina yazilir. Yarida kalirsa tekrar calistirilabilir:
 # yuklenmis olanlar atlanir. Yanit hic gelmezse betik durur ve once siteye bakilmasini ister.
 param(
     [switch] $Check,
-    [string] $Project,
+    [string] $Project = '1582621',
     [string[]] $Versions,
     [string] $JarDir = "$([Environment]::GetFolderPath('Desktop'))\npc-mods",
     [string] $Api = 'https://minecraft.curseforge.com/api'
@@ -32,11 +31,7 @@ $ModVersion = (Select-String -Path "$PSScriptRoot\gradle.properties" -Pattern '^
 $Changelog = [IO.File]::ReadAllText("$PSScriptRoot\modrinth_changelog.md")
 if ($Changelog -notmatch [regex]::Escape("v$ModVersion")) { throw "modrinth_changelog.md $ModVersion icin yazilmamis." }
 
-if (-not $Project) {
-    $known = @(Get-ChildItem "$JarDir\curseforge-*.json" -ErrorAction SilentlyContinue)
-    if ($known.Count -eq 1) { $Project = $known[0].BaseName.Substring(11) }
-}
-if ($Project -notmatch '^\d+$') { throw 'Proje numarasi gerekli: .\publish-curseforge.ps1 -Project 123456' }
+if ($Project -notmatch '^\d+$') { throw "Proje numarasi yalniz rakamlardan olusur: $Project" }
 $Record = "$JarDir\curseforge-$Project.json"
 $Done = @()
 if (Test-Path $Record) { $Done = @((ConvertFrom-Json ([IO.File]::ReadAllText($Record))).files) }
@@ -98,6 +93,9 @@ function Add-Part($Form, $Part, [string] $Name, [string] $FileName) {
 # CurseForge'un henuz tanimadigi bir surum adi yuklemeyi yarida birakirdi. Hepsine bastan bakilir.
 $Names = @(ConvertFrom-Json (Send-CurseForge GET 'game/versions') | ForEach-Object { $_ } | ForEach-Object { $_.name })
 $Missing = @($Uploads | ForEach-Object { $_.Games + $_.Tags } | Select-Object -Unique | Where-Object { $Names -notcontains $_ })
+# Java etiketi yalniz bilgi verir, onsuz da yuklenir.
+foreach ($java in $Missing -like 'Java *') { Write-Host "CurseForge '$java' etiketini tanimiyor, onsuz yuklenecek" -ForegroundColor Yellow }
+$Missing = @($Missing -notlike 'Java *')
 if ($Missing) { throw "CurseForge bu adlari tanimiyor: $($Missing -join ', '). Hicbir sey yuklenmedi." }
 Save-Record # Yazilamiyorsa yuklemeden once belli olsun.
 
@@ -106,7 +104,7 @@ foreach ($upload in $Uploads) {
         changelog        = $Changelog
         changelogType    = 'markdown'
         displayName      = "v$ModVersion (MC $($upload.Games -join ', '))"
-        gameVersionNames = @($upload.Games + $upload.Tags)
+        gameVersionNames = @($upload.Games + $upload.Tags | Where-Object { $Names -contains $_ })
         releaseType      = $upload.Channel
         relations        = @{ projects = @(
                 @{ slug = 'fabric-api'; type = 'requiredDependency' },
