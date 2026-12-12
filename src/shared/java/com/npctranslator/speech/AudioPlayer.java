@@ -1,6 +1,10 @@
 package com.npctranslator.speech;
 
 import com.npctranslator.NPCTranslatorClient;
+import com.npctranslator.platform.Game;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -15,10 +19,13 @@ import java.util.concurrent.TimeUnit;
 /** Plays an MP3 with what the operating system already has, and returns when it ends. */
 final class AudioPlayer {
 
+    enum Outcome { PLAYED, FAILED, NOT_INSTALLED }
+
     private Method invokeInt;
     private Constructor<?> wideString;
     private Object mciSendString;
     private boolean searched;
+    private boolean warned;
 
     void play(byte[] mp3, float rate) throws IOException, InterruptedException {
         Path file = Files.createTempFile("npctts_", ".mp3");
@@ -42,22 +49,38 @@ final class AudioPlayer {
         float clamped = Math.clamp(rate, 0.5f, 2.0f);
         String speed = String.format(Locale.ROOT, "%.2f", clamped);
         String filter = "aresample=44100,asetrate=" + Math.round(44100 * clamped);
-        if (run(List.of("ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-af", filter, file.toString()))) return;
-        if (run(List.of("mpv", "--no-video", "--really-quiet", "--audio-pitch-correction=no", "--speed=" + speed, file.toString()))) return;
-        run(List.of("play", "-q", file.toString(), "speed", speed));
+        boolean installed = false;
+        for (List<String> player : List.of(
+                List.of("ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-af", filter, file.toString()),
+                List.of("mpv", "--no-video", "--really-quiet", "--audio-pitch-correction=no", "--speed=" + speed, file.toString()),
+                List.of("play", "-q", file.toString(), "speed", speed))) {
+            Outcome outcome = run(player);
+            if (outcome == Outcome.PLAYED) return;
+            installed |= outcome == Outcome.FAILED;
+        }
+        if (installed) NPCTranslatorClient.LOGGER.warn("The sound player could not play the voice clip");
+        else warn();
     }
 
-    private static boolean run(List<String> command) throws InterruptedException {
+    /** Silence would look like a broken mod. Once per game is enough. */
+    private void warn() {
+        if (warned) return;
+        warned = true;
+        NPCTranslatorClient.LOGGER.warn("Reading aloud needs ffplay, mpv or play, and none of them is installed");
+        Minecraft.getInstance().execute(() -> Game.addChatLine(Component.translatable("npctranslator.error.no_player").withStyle(ChatFormatting.RED)));
+    }
+
+    static Outcome run(List<String> command) throws InterruptedException {
         try {
             Process process = new ProcessBuilder(new ArrayList<>(command))
                     .redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
             try {
-                return process.waitFor(90, TimeUnit.SECONDS) && process.exitValue() == 0;
+                return process.waitFor(90, TimeUnit.SECONDS) && process.exitValue() == 0 ? Outcome.PLAYED : Outcome.FAILED;
             } finally {
                 process.destroyForcibly();
             }
         } catch (IOException e) {
-            return false; // That player is not installed.
+            return Outcome.NOT_INSTALLED;
         }
     }
 

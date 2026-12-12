@@ -124,6 +124,7 @@
   "npctranslator.read.working": "%s übersetzt...",
   "npctranslator.error.ollama_off": "Ollama läuft auf diesem Computer nicht.",
   "npctranslator.error.ollama_model": "Noch kein Ollama-Modell gewählt. Wähle eins auf seiner Karte.",
+  "npctranslator.error.no_player": "Unter Linux braucht das Vorlesen ein Abspielprogramm. Installiere mpv, ffmpeg oder sox.",
   "npctranslator.card.model": "Modell",
   "npctranslator.card.ollama.again": "Neu suchen",
   "npctranslator.card.ollama.get": "Ollama holen",

@@ -124,6 +124,7 @@
   "npctranslator.read.working": "%s traduit...",
   "npctranslator.error.ollama_off": "Ollama ne tourne pas sur cet ordinateur.",
   "npctranslator.error.ollama_model": "Aucun modèle Ollama choisi. Choisis-en un sur sa fiche.",
+  "npctranslator.error.no_player": "Sous Linux, la lecture à voix haute a besoin d'un lecteur audio. Installe mpv, ffmpeg ou sox.",
   "npctranslator.card.model": "Modèle",
   "npctranslator.card.ollama.again": "Chercher encore",
   "npctranslator.card.ollama.get": "Obtenir Ollama",

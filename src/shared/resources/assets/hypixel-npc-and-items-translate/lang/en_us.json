@@ -124,6 +124,7 @@
   "npctranslator.read.working": "%s is translating...",
   "npctranslator.error.ollama_off": "Ollama is not running on this computer.",
   "npctranslator.error.ollama_model": "No Ollama model chosen yet. Pick one on its card.",
+  "npctranslator.error.no_player": "Reading aloud needs a sound player on Linux. Install mpv, ffmpeg or sox.",
   "npctranslator.card.model": "Model",
   "npctranslator.card.ollama.again": "Look again",
   "npctranslator.card.ollama.get": "Get Ollama",

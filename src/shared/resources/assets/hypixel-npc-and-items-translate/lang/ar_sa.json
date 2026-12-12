@@ -124,6 +124,7 @@
   "npctranslator.read.working": "%s يترجم...",
   "npctranslator.error.ollama_off": "Ollama لا يعمل على هذا الجهاز.",
   "npctranslator.error.ollama_model": "لم تختر نموذج Ollama بعد. اختر واحدًا من بطاقته.",
+  "npctranslator.error.no_player": "تحتاج القراءة بصوت عالٍ على Linux إلى مشغل صوت. ثبّت mpv أو ffmpeg أو sox.",
   "npctranslator.card.model": "النموذج",
   "npctranslator.card.ollama.again": "ابحث مرة أخرى",
   "npctranslator.card.ollama.get": "تثبيت Ollama",

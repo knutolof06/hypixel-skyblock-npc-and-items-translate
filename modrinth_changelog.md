@@ -2,6 +2,7 @@
 
 - **Minecraft 26.4** is supported.
 - **Reading aloud:** the voice no longer says the NPC's name before every line. You hear it when a talk starts, when somebody else begins to speak, and after a minute of silence.
+- **Linux:** if no sound player is installed, the chat now says what to install instead of staying silent.
 
 # NPC Translator v1.8.1
 
