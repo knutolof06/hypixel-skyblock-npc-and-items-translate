@@ -128,7 +128,7 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 ## 📦 Uyumluluk & Gereksinimler
 
 - **Yükleyici:** Fabric
-- **Desteklenen Minecraft Sürümleri:** `1.21.11`, `26.1`, `26.2`, `26.3`
+- **Desteklenen Minecraft Sürümleri:** `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`
 - **Gerekli Modlar:** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
   - [ModMenu](https://modrinth.com/mod/modmenu) (isteğe bağlı)

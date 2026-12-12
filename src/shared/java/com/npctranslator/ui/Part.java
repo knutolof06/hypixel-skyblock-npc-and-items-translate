@@ -1,8 +1,8 @@
 package com.npctranslator.ui;
 
-import net.minecraft.client.Minecraft;
+import com.npctranslator.platform.Basics;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -47,7 +47,12 @@ abstract class Part {
     }
 
     static void sound(SoundEvent event, float pitch) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, 0.35f));
+        Basics.play(event, pitch, 0.35f);
+    }
+
+    /** Which sounds come in a holder differs between Minecraft versions. */
+    static void sound(Holder<SoundEvent> event, float pitch) {
+        sound(event.value(), pitch);
     }
 
     /** Arabic letters join when drawn, which changes their width. Measure what will be on screen. */

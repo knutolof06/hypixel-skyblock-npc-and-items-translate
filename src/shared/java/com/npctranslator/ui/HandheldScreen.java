@@ -4,13 +4,12 @@ import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Design;
 import com.npctranslator.config.ModConfig.TranslationProvider;
+import com.npctranslator.text.Sentences;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.network.chat.Style;
 import net.minecraft.sounds.SoundEvents;
 
 import java.util.ArrayList;
@@ -153,7 +152,7 @@ public final class HandheldScreen extends Desk {
 
         // Arabic letters grow when they join.
         int room = Language.getInstance().isDefaultRightToLeft() ? 160 : 184;
-        List<String> lines = font.getSplitter().splitLines(note, room, Style.EMPTY).stream().map(FormattedText::getString).toList();
+        List<String> lines = Sentences.wrap(font, note, room).stream().map(Component::getString).toList();
         boolean paged = lines.size() > LINES_SPOKEN;
         float at = speaking;
         int first = 0;

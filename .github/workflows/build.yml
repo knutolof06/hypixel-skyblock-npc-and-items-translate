@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: ['1.21.11', '26.1', '26.2', '26.3']
+        mc: ['1.21.11', '26.1', '26.2', '26.3', '26.4']
     steps:
       - name: checkout repository
         uses: actions/checkout@v6

@@ -1,6 +1,7 @@
 package com.npctranslator.platform;
 
 import com.npctranslator.ui.Canvas;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -8,7 +9,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import org.joml.Matrix3x2fStack;
 
+import java.util.function.Consumer;
+
 record GuiCanvas(GuiGraphicsExtractor graphics) implements Canvas {
+
+    static HudElement hud(Consumer<Canvas> painter) {
+        return (graphics, delta) -> painter.accept(new GuiCanvas(graphics));
+    }
 
     @Override
     public void fill(int x, int y, int width, int height, int argb) {

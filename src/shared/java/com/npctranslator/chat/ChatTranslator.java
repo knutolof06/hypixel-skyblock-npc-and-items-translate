@@ -3,6 +3,7 @@ package com.npctranslator.chat;
 import com.npctranslator.NPCTranslatorClient;
 import com.npctranslator.chatbubble.ChatBubbleManager;
 import com.npctranslator.config.ModConfig;
+import com.npctranslator.platform.Basics;
 import com.npctranslator.platform.Game;
 import com.npctranslator.speech.Speech;
 import com.npctranslator.text.ColorCodes;
@@ -91,7 +92,7 @@ public final class ChatTranslator {
             return Component.empty().append(text.copy()).append(Component.literal("​").withStyle(clickable(TRANSLATE + id)));
         }
         if (config.ttsMode == ModConfig.TtsMode.ALL_CHAT || (config.ttsMode == ModConfig.TtsMode.NPC_ONLY && npc)) {
-            Speech.say(plain, "en", speaker);
+            Speech.say(plain, plain.substring(speechStart(plain)), "en", speaker);
         }
         return config.showTranslateButton ? withButton(text, id) : text;
     }
@@ -187,7 +188,9 @@ public final class ChatTranslator {
         ChatBubbleManager.onTranslationComplete(id, translated);
 
         ModConfig config = ModConfig.INSTANCE;
-        if (config.ttsMode != ModConfig.TtsMode.NPC_ONLY || isNpc(original.getString())) Speech.say(translated, target.code(), speaker(original.getString()));
+        if (config.ttsMode != ModConfig.TtsMode.NPC_ONLY || isNpc(original.getString())) {
+            Speech.say(translated, translated.substring(speechStart(translated)), target.code(), speaker(original.getString()));
+        }
 
         MutableComponent tag = Component.translatable("npctranslator.translated", target.code().toUpperCase(Locale.ROOT)).withStyle(clickable(REVERT + id)
                 .withColor(ChatFormatting.GREEN)
@@ -222,13 +225,13 @@ public final class ChatTranslator {
     }
 
     private static Optional<ClickEvent> firstClickEvent(Component text) {
-        return text.visit((style, string) -> Optional.ofNullable(style.getClickEvent()), Style.EMPTY);
+        return Basics.visit(text, (style, string) -> Optional.ofNullable(style.getClickEvent()));
     }
 
     /** Whole-command match: "translate_npc 12" must not find the line that holds "translate_npc 123". */
     public static boolean hasCommand(Component text, String command) {
-        return text.visit((style, string) -> style.getClickEvent() instanceof ClickEvent.RunCommand run && run.command().equals(command)
-                ? Optional.of(true) : Optional.empty(), Style.EMPTY).isPresent();
+        return Basics.visit(text, (style, string) -> style.getClickEvent() instanceof ClickEvent.RunCommand run && run.command().equals(command)
+                ? Optional.of(true) : Optional.empty()).isPresent();
     }
 
     private static void report(TranslateException error, boolean automatic, String id, Component original) {

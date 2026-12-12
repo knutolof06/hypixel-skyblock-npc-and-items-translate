@@ -128,7 +128,7 @@ Wählen Sie Ihre bevorzugte Engine im Konfigurationsmenü (`/translate`, ModMenu
 ## 📦 Kompatibilität & Voraussetzungen
 
 - **Mod-Loader:** Fabric
-- **Unterstützte Minecraft-Versionen:** `1.21.11`, `26.1`, `26.2`, `26.3`
+- **Unterstützte Minecraft-Versionen:** `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`
 - **Benötigte Mods:** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
   - [ModMenu](https://modrinth.com/mod/modmenu) (optional)

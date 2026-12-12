@@ -3,7 +3,7 @@ plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
 
-// One build file for every supported Minecraft version: gradlew build -Pmc=26.3
+// One build file for every supported Minecraft version: gradlew build -Pmc=26.4
 def target = new Properties()
 file("versions/${mc}.properties").withInputStream { target.load(it) }
 
@@ -52,6 +52,11 @@ fabricApi {
 // The game itself crashed on a test PC while several threads loaded 26.3.
 if (mc == '26.3') {
 	loom.runs.configureEach { vmArg '-Dmax.bg.threads=1' }
+}
+
+// On Vulkan an NVIDIA driver gave up when the test enlarged the window, even with only the game's own screens open.
+if (mc == '26.4') {
+	loom.runs.configureEach { programArgs '--graphicsBackend', 'opengl' }
 }
 
 dependencies {

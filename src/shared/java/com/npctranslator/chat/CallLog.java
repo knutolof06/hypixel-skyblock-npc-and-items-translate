@@ -65,7 +65,8 @@ public final class CallLog {
     private static final int MAX_CALLS = 300;
     private static final int MAX_LINES = 60;
     private static final int MAX_LENGTH = 1000;
-    private static final long PAUSE_MS = 60_000;
+    /** After this much silence an NPC starts a new talk. */
+    public static final long PAUSE_MS = 60_000;
     /** An NPC that says nothing for this long has finished. */
     private static final long SILENCE_MS = 5000;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();

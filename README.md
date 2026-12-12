@@ -128,7 +128,7 @@ You have full control over the translation backend through the configuration men
 ## 📦 Compatibility & Requirements
 
 - **Loader:** Fabric
-- **Supported Minecraft Versions:** `1.21.11`, `26.1`, `26.2`, `26.3`
+- **Supported Minecraft Versions:** `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`
 - **Dependencies:** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
   - [ModMenu](https://modrinth.com/mod/modmenu) (optional)

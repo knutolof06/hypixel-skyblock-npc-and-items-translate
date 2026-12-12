@@ -1,6 +1,6 @@
 # Modu versions/ klasorundeki her Minecraft surumu icin derler, jar dosyalarini tek klasore toplar.
 #   .\build-all.ps1
-#   .\build-all.ps1 -Versions 26.3 -OutputDir D:\jarlar
+#   .\build-all.ps1 -Versions 26.4 -OutputDir D:\jarlar
 param(
     [string[]] $Versions = (Get-ChildItem "$PSScriptRoot\versions\*.properties").BaseName,
     [string] $OutputDir = "$([Environment]::GetFolderPath('Desktop'))\npc-mods"

@@ -1,3 +1,8 @@
+# NPC Translator v1.8.2
+
+- **Minecraft 26.4** is supported.
+- **Reading aloud:** the voice no longer says the NPC's name before every line. You hear it when a talk starts, when somebody else begins to speak, and after a minute of silence.
+
 # NPC Translator v1.8.1
 
 **Minecraft 26.3:** mouse clicks work again. You could not choose a look, and in the settings a left click went the wrong way. The other game versions did not have this problem.

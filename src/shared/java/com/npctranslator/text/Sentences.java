@@ -1,5 +1,6 @@
 package com.npctranslator.text;
 
+import com.npctranslator.platform.Basics;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -93,10 +94,10 @@ public final class Sentences {
 
     private static Component component(FormattedText text) {
         MutableComponent result = Component.empty();
-        text.visit((style, part) -> {
+        Basics.visit(text, (style, part) -> {
             result.append(Component.literal(part).withStyle(style));
             return Optional.empty();
-        }, Style.EMPTY);
+        });
         return result;
     }
 }

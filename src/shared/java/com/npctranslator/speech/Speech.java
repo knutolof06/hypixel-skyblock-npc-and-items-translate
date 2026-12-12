@@ -1,6 +1,7 @@
 package com.npctranslator.speech;
 
 import com.npctranslator.NPCTranslatorClient;
+import com.npctranslator.chat.CallLog;
 import com.npctranslator.config.ModConfig;
 
 import java.io.IOException;
@@ -17,8 +18,12 @@ import java.util.concurrent.LinkedBlockingDeque;
 /** Reads lines aloud one after another. */
 public final class Speech {
 
-    /** @param wanted the player asked for this line, so it is read even if reading aloud is off */
-    private record Line(String text, String language, float voice, boolean wanted) {
+    /**
+     * @param text   with the name of who says it
+     * @param words  without it
+     * @param wanted the player asked for this line, so it is read even if reading aloud is off
+     */
+    private record Line(String text, String words, String speaker, String language, boolean wanted) {
     }
 
     /** In a busy lobby a longer queue would still be reading last minute's chat. */
@@ -26,6 +31,9 @@ public final class Speech {
 
     private static final LinkedBlockingDeque<Line> QUEUE = new LinkedBlockingDeque<>(WAITING);
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
+    /** Who was read last, and when that ended. Only the voice thread uses these: a line in the queue may never be read. */
+    private static String talker;
+    private static long talkedAt;
 
     private Speech() {
     }
@@ -36,22 +44,41 @@ public final class Speech {
         thread.start();
     }
 
-    /** @param speaker the NPC who says it, or null */
-    public static void say(String text, String language, String speaker) {
-        if (ModConfig.INSTANCE.enableTts) add(text, language, speaker, false);
+    /**
+     * @param line    the whole chat line, with the name of who says it
+     * @param words   only what is said
+     * @param speaker the NPC who says it, or null
+     */
+    public static void say(String line, String words, String language, String speaker) {
+        if (ModConfig.INSTANCE.enableTts) add(new Line(SpeechText.clean(line), SpeechText.clean(words), speaker, language, false));
     }
 
     /** Reads a talk from the call log again. */
     public static void repeat(List<String> texts, String language, String speaker) {
         QUEUE.clear();
-        for (String text : texts) add(text, language, speaker, true);
+        for (String text : texts) {
+            String clean = SpeechText.clean(text);
+            add(new Line(clean, clean, speaker, language, true));
+        }
     }
 
-    private static void add(String text, String language, String speaker, boolean wanted) {
-        String clean = SpeechText.clean(text);
-        if (clean.isEmpty()) return;
-        Line line = new Line(clean, language, ModConfig.INSTANCE.npcVoices ? SpeechText.voice(speaker) : 1, wanted);
+    private static void add(Line line) {
+        if (line.text.isEmpty()) return;
         while (!QUEUE.offerLast(line)) QUEUE.pollFirst();
+    }
+
+    /** Whether the listener knows who is talking. Hearing the name before every line is tiring. */
+    static boolean isKnown(String speaker, long now) {
+        return speaker != null && speaker.equals(talker) && now - talkedAt <= CallLog.PAUSE_MS;
+    }
+
+    static void heard(String speaker, long now) {
+        talker = speaker;
+        talkedAt = now;
+    }
+
+    private static long now() {
+        return System.nanoTime() / 1_000_000;
     }
 
     public static void stop() {
@@ -64,13 +91,16 @@ public final class Speech {
             try {
                 Line line = QUEUE.takeFirst();
                 String lead = " , , "; // The service clips the first syllable without a short pause.
-                for (String part : SpeechText.split(line.text)) {
+                float voice = ModConfig.INSTANCE.npcVoices ? SpeechText.voice(line.speaker) : 1;
+                for (String part : SpeechText.split(isKnown(line.speaker, now()) ? line.words : line.text)) {
                     ModConfig config = ModConfig.INSTANCE;
                     if (!config.enableTts && !line.wanted) break;
                     byte[] mp3 = fetch(lead + part, line.language);
                     if (mp3 == null) break;
-                    player.play(mp3, Math.clamp(config.ttsSpeed * config.ttsPitch * line.voice, 0.2f, 3.0f));
+                    player.play(mp3, Math.clamp(config.ttsSpeed * config.ttsPitch * voice, 0.2f, 3.0f));
                     lead = "";
+                    // A repeated talk is read without names.
+                    heard(line.wanted ? null : line.speaker, now());
                 }
             } catch (InterruptedException e) {
                 return;

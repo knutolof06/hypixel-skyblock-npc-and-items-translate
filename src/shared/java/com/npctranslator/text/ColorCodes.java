@@ -1,5 +1,6 @@
 package com.npctranslator.text;
 
+import com.npctranslator.platform.Basics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -28,7 +29,7 @@ public final class ColorCodes {
     public static String write(Component text) {
         StringBuilder out = new StringBuilder();
         String[] current = {""};
-        text.visit((style, string) -> {
+        Basics.visit(text, (style, string) -> {
             if (!string.isEmpty()) {
                 String codes = codes(style);
                 if (!codes.equals(current[0])) {
@@ -40,7 +41,7 @@ public final class ColorCodes {
                 out.append(string);
             }
             return Optional.empty();
-        }, Style.EMPTY);
+        });
         return out.toString();
     }
 

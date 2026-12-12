@@ -43,8 +43,7 @@ public final class Game {
     }
 
     public static void drawUnderHud(Consumer<Canvas> painter) {
-        HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(NPCTranslatorClient.MOD_ID, "bubbles"),
-                (graphics, delta) -> painter.accept(new GuiCanvas(graphics)));
+        HudElementRegistry.addFirst(Identifier.fromNamespaceAndPath(NPCTranslatorClient.MOD_ID, "bubbles"), GuiCanvas.hud(painter));
     }
 
     public static void addChatLine(Component line) {

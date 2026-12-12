@@ -1,6 +1,6 @@
 # build-all.ps1 ile derlenen jar dosyalarini Modrinth'e yukler, sayfa aciklamasini README.md ile yeniler.
 #   .\publish-modrinth.ps1          yukler
-#   .\publish-modrinth.ps1 -Versions 26.3   yalniz bu Minecraft surumunu yukler
+#   .\publish-modrinth.ps1 -Versions 26.4   yalniz bu Minecraft surumunu yukler
 #   .\publish-modrinth.ps1 -Check   hicbir sey gondermez, ne yapacagini yazar
 # Jeton: https://modrinth.com/settings/pats ("Create versions" ve "Write projects" izinleri)
 # Yarida kalirsa tekrar calistirilabilir: Modrinth'te olan surum ve resimleri atlar.
@@ -21,7 +21,8 @@ $Targets = @(
     @('26.1.1', '26.1', 'release'),
     @('26.1.2', '26.1', 'release'),
     @('26.2', '26.2', 'release'),
-    @('26.3', '26.3', 'release')
+    @('26.3', '26.3', 'release'),
+    @('26.4', '26.4', 'release')
 )
 
 Add-Type -AssemblyName System.Net.Http

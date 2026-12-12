@@ -128,7 +128,7 @@
 ## 📦 兼容性与运行需求
 
 - **加载器：** Fabric
-- **支持的 Minecraft 版本：** `1.21.11`, `26.1`, `26.2`, `26.3`
+- **支持的 Minecraft 版本：** `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`
 - **前置模组：** 
   - [Fabric API](https://modrinth.com/mod/fabric-api)
   - [ModMenu](https://modrinth.com/mod/modmenu) （可选）
