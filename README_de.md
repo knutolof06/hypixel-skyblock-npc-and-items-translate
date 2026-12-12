@@ -13,6 +13,8 @@ Speziell für anspruchsvolle RPG/MMO-Spielmodi wie **Hypixel SkyBlock** entwicke
 ## ✨ Hauptfunktionen
 
 ### 🗨️ Natürliche Sprechblasen (Über dem Kopf)
+![Ein NPC spricht, und die Übersetzung erscheint über seinem Kopf](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/talk.webp)
+
 Lesen Sie Dialoge genau dort, wo Sie hinsehen! Übersetzte Nachrichten erscheinen direkt über den Köpfen der Charaktere in der 3D-Welt:
 - **Gestapelte Dialoge (Comic-/RPG-Stil):** Wenn ein NPC mehrere Sätze hintereinander sagt, verschwinden vorherige Sätze nicht! Ältere Sprechblasen gleiten sanft nach oben in einen vertikalen Stapel, sodass Sie alles in chronologischer Reihenfolge lesen können.
 - **Dynamische Lesedauer:** Die Anzeigedauer berechnet sich dynamisch anhand der Textlänge (`4s + 65ms pro Zeichen`). Nach Abschluss der Übersetzung wird zusätzliche Lesezeit gewährt, damit kein Text vorzeitig verschwindet.
@@ -39,6 +41,8 @@ Hören Sie NPC-Dialoge laut in Ihrer Sprache!
 - **Intelligente Warteschlange:** Schnelle Dialogfolgen werden flüssig, nacheinander und ohne Überlappungen vorgelesen.
 
 ### 📦 Item-Tooltip-Übersetzung per Tastendruck
+![Eine Gegenstandsbeschreibung wird aus dem Englischen ins Türkische, Spanische und Deutsche übersetzt](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/items.webp)
+
 Fahren Sie mit der Maus über ein beliebiges Item und drücken Sie benutzerdefinierte Tasten, um die Item-Beschreibung mit Ihrer bevorzugten Übersetzungs-Engine zu übersetzen:
 - **`G`** — Übersetzen via **Google Translate** (Kostenlos, Sofort)
 - **`X`** — Übersetzen via **Gemini AI** (Intelligent, Hohe Qualität)
@@ -59,6 +63,8 @@ Drück **`N`** oder klick in den Einstellungen auf **Buch**:
 - **Optionen:** auch das Englische zeigen, auf mehrere Zeilen verteilte Sätze verbinden, eigene Stimme je NPC, kurze Aufgabennotiz und wie NPCs sprechen: schlicht, höflich, Straße oder Märchen.
 
 ### 🪧 Schilder, Bücher und schwebender Text
+![Ein Schild wird mit der Taste H übersetzt](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/sign.webp)
+
 Schau auf ein Schild oder schwebenden Text und drück **`H`**. Die Übersetzung erscheint genau dort. In einem offenen Buch übersetzt `H` die ersten 40 Seiten und wechselt zurück zum Original.
 
 ### ✍️ Auf Englisch antworten
@@ -116,6 +122,8 @@ Wählen Sie Ihre bevorzugte Engine im Konfigurationsmenü (`/translate`, ModMenu
 ---
 
 ## 🔧 Konfiguration & Befehle
+
+![Die zehn Designs der Einstellungen](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/looks.webp)
 
 - **Zehn Designs:** Beim ersten Betreten zeigt der Mod zehn lebendige Einstellungsmenüs und du wählst eines aus. Vier sind für den schnellen Alltag: Schlicht (Reiter und Erklärungen), Dunkle Liste (alles auf einer Seite), Große Knöpfe und Notizblock (zum Abhaken). Sechs sind zum Spaß: Telefonvermittlung, Radio, Webstuhl, Abfahrtstafel, Seekarte und Handheld. Im Menü kannst du das Design jederzeit wechseln.
 - **Menü im Spiel:** Befehl `/translate`, Taste **`Z`** oder `ESC → Mods → NPC & Items Translator`

@@ -13,6 +13,8 @@ Built especially with heavy RPG/MMO game modes like **Hypixel SkyBlock** in mind
 ## ✨ Core Features
 
 ### 🗨️ Natural Floating Chat Bubbles (Overhead Dialogue)
+![An NPC speaks, and its words appear translated above its head](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/talk.webp)
+
 Read NPC dialogue where you're already looking! Translated messages appear directly above character heads in the 3D world:
 - **Stacked Dialogue (Comic/RPG Style):** When an NPC speaks multiple lines rapidly, previous lines don't vanish! Earlier sentences slide upward into an elegant vertical stack so you can read everything in chronological order.
 - **Dynamic Reading Duration:** Bubble display time dynamically calculates based on message length (`4s + 65ms per character`). When translation completes, extra reading time is automatically added so you never run out of time before finishing a sentence.
@@ -39,6 +41,8 @@ Hear NPC dialogue spoken out loud in your language!
 - **Smart Queueing:** High-speed dialogue queue ensures smooth sequential playback without stutter or overlapping audio.
 
 ### 📦 On-Demand Item Tooltip Translation
+![An item description turns from English into Turkish, Spanish and German](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/items.webp)
+
 Hover over any item and press customizable hotkeys to translate item lore with your preferred engine:
 - **`G`** — Translate via **Google Translate** (Free, Instant)
 - **`X`** — Translate via **Gemini AI** (Smart, High quality)
@@ -59,6 +63,8 @@ Press **`N`**, or click **Book** in the settings:
 - **Settings:** show the English too, join sentences that items split over several lines, a voice of its own for each NPC, a short task note when an NPC stops talking, and how NPCs speak: plain, polite, street or fairy tale.
 
 ### 🪧 Signs, Books and Floating Text
+![A sign is translated with the H key](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/sign.webp)
+
 Look at a sign or floating text and press **`H`**. The translation appears right there. In an open book, `H` translates the first 40 pages and switches back to the original.
 
 ### ✍️ Answer in English
@@ -116,6 +122,8 @@ You have full control over the translation backend through the configuration men
 ---
 
 ## 🔧 Configuration & Commands
+
+![The ten looks of the settings](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/looks.webp)
 
 - **Ten Looks:** The first time you join, the mod shows ten live settings screens and you pick one. Four are made for quick everyday use: Simple (tabs and explanations), Dark list (everything on one page), Big buttons and Notepad (a checklist). Six are for fun: Switchboard, Radio, Loom, Departures, Sea chart and Handheld. Change it any time with the **Look** button in the settings.
 - **In-game GUI:** `/translate` command, **`Z`** keybind, or `ESC → Mods → NPC & Items Translator`

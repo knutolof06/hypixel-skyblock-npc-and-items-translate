@@ -13,6 +13,8 @@ Favori sunucularınızda oynarken dil engeli artık bir sorun olmamalı. **NPC &
 ## ✨ Temel Özellikler
 
 ### 🗨️ Doğal Sohbet Balonları (Kafa Üstü Diyaloglar)
+![Bir NPC konuşuyor, sözlerinin çevirisi başının üstünde beliriyor](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/talk.webp)
+
 NPC diyaloglarını okumak için sohbet kutusuna bakmanıza gerek yok! Çevrilen mesajlar doğrudan oyun dünyasında karakterlerin başının üzerinde belirir:
 - **Üst Üste Biriken Balonlar (Çizgi Roman / RPG Stili):** NPC arka arkaya birkaç cümle kurduğunda önceki cümleler kaybolmaz! Eski balonlar zarifçe yukarı doğru kayarak sıralı bir yığın oluşturur, böylece tüm diyaloğu kronolojik sırada rahatça okuyabilirsiniz.
 - **Dinamik Okuma Süresi:** Balonun ekranda kalma süresi metnin uzunluğuna göre dinamik olarak hesaplanır (`4s + her harf için 65ms`). Çeviri tamamlandığında balona otomatik ek okuma süresi tanınır; böylece cümleyi bitiremeden balon asla yok olmaz.
@@ -39,6 +41,8 @@ NPC diyaloglarını ve sohbeti kendi dilinizde sesli olarak dinleyin!
 - **Akıllı Kuyruk Sistemi:** Hızlı akan diyaloglar birbiri üzerine binmeden sırayla ve pürüzsüzce seslendirilir.
 
 ### 📦 İsteğe Bağlı Eşya Açıklaması Çevirisi
+![Bir eşya açıklaması İngilizceden Türkçeye, İspanyolcaya ve Almancaya çevriliyor](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/items.webp)
+
 Herhangi bir eşyanın üzerine gelin ve onu tercih ettiğiniz motorla çevirmek için kısayol tuşuna basın:
 - **`G`** — **Google Translate** ile Çevir (Ücretsiz, Anında)
 - **`X`** — **Gemini API** ile Çevir (Akıllı, Yüksek Kalite)
@@ -59,6 +63,8 @@ Herhangi bir eşyanın üzerine gelin ve onu tercih ettiğiniz motorla çevirmek
 - **Ayarlar:** İngilizcesini de göster, eşyalarda satırlara bölünen cümleleri birleştir, her NPC'ye ayrı ses, NPC susunca kısa görev notu ve NPC'lerin konuşma tarzı: düz, kibar, sokak ağzı, masal.
 
 ### 🪧 Tabela, Kitap ve Havadaki Yazılar
+![Bir tabela H tuşuyla çevriliyor](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/sign.webp)
+
 Tabelaya ya da havada duran yazıya bak, **`H`** tuşuna bas. Çevirisi tam orada belirir. Açık bir kitapta `H` ilk 40 sayfayı çevirir, tekrar basınca orijinaline döner.
 
 ### ✍️ İngilizce Cevap Ver
@@ -116,6 +122,8 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 ---
 
 ## 🔧 Yapılandırma & Komutlar
+
+![Ayarların on görünümü](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/looks.webp)
 
 - **On Arayüz:** İlk girişte mod sana on canlı ayar ekranı gösterir, birini seçersin. Dördü hızlı günlük kullanım için: Sade (sekmeler ve açıklamalar), Koyu liste (her şey tek sayfada), Büyük düğmeler ve Not defteri (tik atılan liste). Altısı keyif için: Santral, Radyo, Kilim tezgâhı, İstasyon, Deniz haritası, El konsolu. Ayarlardaki **Arayüz** düğmesiyle istediğin zaman değiştirirsin.
 - **Oyun İçi Menü:** `/translate` komutu, **`Z`** kısayolu veya `ESC → Seçenekler → Mods → NPC & Items Translator`

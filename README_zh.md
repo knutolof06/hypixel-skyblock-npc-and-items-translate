@@ -13,6 +13,8 @@
 ## ✨ 核心功能
 
 ### 🗨️ 自然浮动聊天气泡（头顶对话）
+![NPC 说话时，译文出现在其头顶](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/talk.webp)
+
 将目光集中在游戏世界中即可阅读！已翻译的消息将直接显示在 3D 世界中 NPC 的头顶上方：
 - **堆叠式对话（漫画/RPG 风格）：** 当 NPC 连续说出多句话时，先前的句子不会消失！较早的气泡会平滑向上滑动堆叠，让您可以按时间顺序从容阅读完整对话。
 - **动态阅读时长：** 气泡停留时间根据文字长度动态计算（`4秒 + 每字符 65毫秒`）。翻译完成后会自动延长停留时间，确保您在阅读完毕前气泡绝不提前消失。
@@ -39,6 +41,8 @@
 - **智能对话队列：** 连续对话流畅有序地依次播放，避免音频重叠。
 
 ### 📦 按需物品提示翻译
+![物品说明从英语翻译成土耳其语、西班牙语和德语](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/items.webp)
+
 将鼠标悬停在任何物品上，按下自定义快捷键即可通过首选引擎翻译物品 Lore：
 - **`G`** — 通过 **Google 翻译** 翻译（免费、即时）
 - **`X`** — 通过 **Gemini AI** 翻译（智能、高质量）
@@ -59,6 +63,8 @@
 - **设置：** 同时显示英文、合并被拆开的句子、每个 NPC 有自己的声音、NPC 说完后给出简短任务提示，以及 NPC 的说话方式。
 
 ### 🪧 告示牌、书和悬浮文字
+![按 H 键翻译告示牌](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/sign.webp)
+
 看着告示牌或悬浮文字按 **`H`**，译文会直接显示在那里。打开书时按 `H` 会翻译前 40 页，再按一次恢复原文。
 
 ### ✍️ 用英文回复
@@ -116,6 +122,8 @@
 ---
 
 ## 🔧 配置与命令
+
+![设置界面的十种外观](https://raw.githubusercontent.com/knutolof06/hypixel-skyblock-npc-and-items-translate/main/docs/images/looks.webp)
 
 - **十种界面：** 首次进入时，模组会展示十个实时的设置界面供你选择。四种适合日常快速使用：简洁（标签页和说明）、深色列表（全部在一页）、大按钮、记事本（勾选清单）。六种更有趣味：电话总机、收音机、织布机、车站翻牌、海图、掌机。之后可随时在设置中更换。
 - **游戏内界面：** `/translate` 命令、**`Z`** 快捷键，或 `ESC → 选项 → 模组 → NPC & Items Translator`

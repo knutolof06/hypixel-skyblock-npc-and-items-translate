@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -45,6 +46,11 @@ public final class BoardGameTest implements FabricClientGameTest {
 
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             context.waitFor(client -> client.player != null && Game.screen() instanceof GalleryScreen, 1200);
+            String film = System.getenv("NPCTRANSLATOR_FILM");
+            if (film != null) {
+                new Film(game, world, Path.of(film)).shoot();
+                return;
+            }
             firstChoice(config);
             context.runOnClient(client -> client.player.connection.sendCommand("npc_setkey stolen"));
             context.waitFor(client -> Game.screen() instanceof SwitchboardScreen);
