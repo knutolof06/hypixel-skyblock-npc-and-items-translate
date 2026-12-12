@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama не запущена на цьому комп'ютері.",
   "npctranslator.error.ollama_model": "Модель Ollama ще не вибрана. Обери її на картці.",
   "npctranslator.error.no_player": "У Linux для читання вголос потрібен аудіопрогравач. Встановіть mpv, ffmpeg або sox.",
+  "npctranslator.error.no_credit": "%s потребує для цього коштів на рахунку. Поповніть рахунок або виберіть безкоштовну модель.",
+  "npctranslator.card.paid": "Платно. Витрачає кошти вашого рахунку OpenRouter.",
   "npctranslator.card.model": "Модель",
   "npctranslator.card.ollama.again": "Шукати знову",
   "npctranslator.card.ollama.get": "Отримати Ollama",

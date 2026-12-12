@@ -109,7 +109,7 @@ Ayarlar menüsü (`/translate`, ModMenu veya **Z** tuşu) üzerinden çeviri mot
 | 🤖 **Gemini API** | Google'ın en yeni Gemini modelleri (Gemini 3.5 Flash-Lite, 3.8 Flash vb.). [Google AI Studio](https://aistudio.google.com) üzerinden ücretsiz anahtar alınabilir. |
 | ⚡ **Groq API** | Minecraft terimlerini bağlam içinde anlamak için aşırı hızlı dil modelleri (GPT OSS 120B, Qwen3.8). [console.groq.com](https://console.groq.com) üzerinden ücretsiz anahtar alınabilir. |
 | 🌪️ **Mistral API** | Mistral'in yüksek performanslı modelleri (Mistral Small, Mistral Large vb.). [console.mistral.ai](https://console.mistral.ai) üzerinden ücretsiz anahtar alınabilir. |
-| 🌍 **OpenRouter API** | Tek API ile ücretsiz modeller (Gemma, Nemotron ve OpenRouter'ın otomatik seçtikleri). [openrouter.ai](https://openrouter.ai) üzerinden anahtar alınabilir. |
+| 🌍 **OpenRouter API** | Tek API ile ücretsiz modeller (Gemma, Nemotron ve OpenRouter'ın otomatik seçtikleri). Ayrıca DeepSeek, Qwen, GLM, MiniMax ve Kimi; bunlar için OpenRouter hesabında bakiye gerekir. [openrouter.ai](https://openrouter.ai) üzerinden anahtar alınabilir. |
 | 🌐 **Google Translate** | API anahtarı gerekmez! Sınırsız, hızlı ve tamamen ücretsiz. |
 | 🏠 **Ollama** | Kendi bilgisayarında çalışır: anahtar, sınır ve internet yok. [Ollama](https://ollama.com)'yı kur, bir model indir, Ollama kartından seç. |
 

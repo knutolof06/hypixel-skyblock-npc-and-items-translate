@@ -147,6 +147,14 @@ final class BookGameTest {
         game.waitTicks(5);
         game.takeScreenshot("ollama-card-chosen");
         check(config.ollamaModel.equals("gemma3:4b"), "a click must choose the model: " + config.ollamaModel);
+        game.getInput().pressKey(InputConstants.KEY_ESCAPE);
+        hands.click(246, 60);
+        game.waitTicks(5);
+        hands.click(84 + 132, 32 + 63);
+        game.waitTicks(12);
+        game.takeScreenshot("openrouter-card");
+        check(config.openRouterModel == ModConfig.OpenRouterModel.DEEPSEEK_V4_1_FLASH, "the second column must work: " + config.openRouterModel);
+        config.openRouterModel = ModConfig.OpenRouterModel.OPENROUTER_FREE;
         game.runOnClient(client -> Game.setScreen(null));
         config.chatTranslationProvider = TranslationProvider.OLLAMA;
     }

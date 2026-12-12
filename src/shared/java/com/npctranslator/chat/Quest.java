@@ -39,12 +39,11 @@ public final class Quest {
         return orders.size() <= SENTENCES ? orders : orders.subList(orders.size() - SENTENCES, orders.size());
     }
 
-    /** Google cannot sum up, so another engine does it if the player has one. */
-    private static TranslationProvider engine() {
-        ModConfig config = ModConfig.INSTANCE;
+    /** Google cannot sum up, so another engine does it if the player has one. Not one that costs money: nobody chose it for this. */
+    static TranslationProvider engine(ModConfig config) {
         if (config.chatTranslationProvider != TranslationProvider.GOOGLE) return config.chatTranslationProvider;
         for (TranslationProvider provider : TranslationProvider.values()) {
-            if (provider != TranslationProvider.GOOGLE && config.isReady(provider)) return provider;
+            if (provider != TranslationProvider.GOOGLE && config.isReady(provider) && !config.isPaid(provider)) return provider;
         }
         return TranslationProvider.GOOGLE;
     }
@@ -53,7 +52,7 @@ public final class Quest {
     public static void ask(CallLog.Call call, Consumer<TranslateException> failed, Runnable done) {
         List<String> said = call.lines.stream().map(line -> line.said).toList();
         Translator.Target target = NPCTranslatorClient.target();
-        TranslationProvider provider = engine();
+        TranslationProvider provider = engine(ModConfig.INSTANCE);
         NPCTranslatorClient.work(provider, () -> {
             try {
                 String task = find(said, target, provider);
@@ -83,6 +82,8 @@ public final class Quest {
     }
 
     static void announce(CallLog.Call call) {
+        ModConfig config = ModConfig.INSTANCE;
+        if (config.isPaid(engine(config)) && !Allowance.AUTOMATIC.take(0, System.currentTimeMillis())) return;
         ask(call, error -> NPCTranslatorClient.LOGGER.warn("No quest note: {}", error.getMessage()), () -> {
             if (call.task.isEmpty() || Minecraft.getInstance().player == null) return;
             Game.addChatLine(Component.translatable("npctranslator.quest", call.speaker, call.task).withStyle(ChatFormatting.GOLD));

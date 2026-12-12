@@ -39,7 +39,7 @@ class ModConfigTest {
     @Test
     void everyEngineFitsOnItsCard() {
         for (TranslationProvider provider : TranslationProvider.values()) {
-            assertTrue(ModConfig.models(provider).length <= 5, provider.name());
+            assertTrue(ModConfig.models(provider).length <= 10, provider.name());
         }
     }
 }

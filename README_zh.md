@@ -109,7 +109,7 @@
 | 🤖 **Gemini AI** | 谷歌最新的 Gemini 模型（如 Gemini 3.5 Flash-Lite、3.8 Flash 等）。可在 [Google AI Studio](https://aistudio.google.com) 获取免费 API 密钥。 |
 | ⚡ **Groq AI** | 超快速的开源 LLM（GPT OSS 120B、Qwen3.8 等），上下文理解准确。可在 [console.groq.com](https://console.groq.com) 获取免费 API 密钥。 |
 | 🌪️ **Mistral AI** | Mistral 的高性能模型（Mistral Small、Mistral Large 等）。可在 [console.mistral.ai](https://console.mistral.ai) 获取免费 API 密钥。 |
-| 🌍 **OpenRouter AI** | 通过统一的 API 使用免费模型（Gemma、Nemotron 以及 OpenRouter 自动选择的模型）。可在 [openrouter.ai](https://openrouter.ai) 获取密钥。 |
+| 🌍 **OpenRouter AI** | 通过统一的 API 使用免费模型（Gemma、Nemotron 以及 OpenRouter 自动选择的模型）。还可使用 DeepSeek、Qwen、GLM、MiniMax 和 Kimi，这些模型需要 OpenRouter 账户余额。可在 [openrouter.ai](https://openrouter.ai) 获取密钥。 |
 | 🌐 **Google 翻译** | 无需 API 密钥！免配置、完全免费且快速可用。 |
 | 🏠 **Ollama** | 在你自己的电脑上运行：不需要密钥、没有限额、不用联网。安装 [Ollama](https://ollama.com)，下载一个模型，再在 Ollama 卡片上选择它。 |
 

@@ -137,6 +137,12 @@ public class ModConfig {
         };
     }
 
+    /** Whether every request to this engine costs the player money. */
+    public boolean isPaid(TranslationProvider provider) {
+        Model model = model(provider);
+        return model != null && model.paid();
+    }
+
     public void setModel(Model model) {
         if (model instanceof GeminiModel m) geminiModel = m;
         else if (model instanceof GroqModel m) groqModel = m;
@@ -147,6 +153,11 @@ public class ModConfig {
     public interface Model {
         String id();
         String label();
+
+        /** Costs the player money with every request. */
+        default boolean paid() {
+            return false;
+        }
     }
 
     public boolean hasSeenWelcomeScreen = false;
@@ -343,14 +354,32 @@ public class ModConfig {
         GEMMA_4_31B("google/gemma-4-31b-it:free", "Gemma 4 31B"),
         GEMMA_4_26B("google/gemma-4-26b-a4b-it:free", "Gemma 4 26B"),
         NEMOTRON_3_ULTRA("nvidia/nemotron-3-ultra-550b-a55b:free", "Nemotron 3 Ultra"),
-        NEMOTRON_3_5_LIGHTNING("nvidia/nemotron-3.5-lightning:free", "Nemotron 3.5 Lightning");
+        NEMOTRON_3_5_LIGHTNING("nvidia/nemotron-3.5-lightning:free", "Nemotron 3.5"),
+        // From China, checked on 2026-12-12. OpenRouter has none of them for free.
+        DEEPSEEK_V4_1_FLASH("deepseek/deepseek-v4.1-flash", "DeepSeek V4.1 $", "none"),
+        QWEN4_35B("qwen/qwen4-35b-a3b", "Qwen4 35B $", "none"),
+        GLM_5_3_FLASH("z-ai/glm-5.3-flash", "GLM 5.3 Flash $", "low"),
+        MINIMAX_M3_1_FLASH("minimax/minimax-m3.1-flash", "MiniMax M3.1 $", "low"),
+        KIMI_K3_1_PRO("moonshotai/kimi-k3.1-pro", "Kimi K3.1 Pro $", "none");
 
         public final String modelId;
         public final String displayName;
+        /** The least thinking a paid model allows. A translation needs none, and it costs time and money. Null for free ones. */
+        public final String thinking;
 
         OpenRouterModel(String modelId, String displayName) {
+            this(modelId, displayName, null);
+        }
+
+        OpenRouterModel(String modelId, String displayName, String thinking) {
             this.modelId = modelId;
             this.displayName = displayName;
+            this.thinking = thinking;
+        }
+
+        @Override
+        public boolean paid() {
+            return thinking != null;
         }
 
         @Override

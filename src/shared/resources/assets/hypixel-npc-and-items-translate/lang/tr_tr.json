@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama bu bilgisayarda çalışmıyor.",
   "npctranslator.error.ollama_model": "Ollama modeli seçilmemiş. Kartından birini seç.",
   "npctranslator.error.no_player": "Linux'ta sesli okuma için bir ses oynatıcı gerekir. mpv, ffmpeg veya sox kur.",
+  "npctranslator.error.no_credit": "%s bunun için bakiye istiyor. Bakiye yükle ya da ücretsiz bir model seç.",
+  "npctranslator.card.paid": "Ücretsiz değil. OpenRouter hesabındaki bakiyeyi kullanır.",
   "npctranslator.card.model": "Model",
   "npctranslator.card.ollama.again": "Yeniden bak",
   "npctranslator.card.ollama.get": "Ollama'yı indir",

@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "O Ollama não está rodando neste computador.",
   "npctranslator.error.ollama_model": "Nenhum modelo do Ollama escolhido ainda. Escolha um no cartão.",
   "npctranslator.error.no_player": "No Linux, a leitura em voz alta precisa de um reprodutor de áudio. Instale mpv, ffmpeg ou sox.",
+  "npctranslator.error.no_credit": "%s precisa de crédito para isso. Adicione crédito ou escolha um modelo grátis.",
+  "npctranslator.card.paid": "Não é grátis. Usa o crédito da sua conta OpenRouter.",
   "npctranslator.card.model": "Modelo",
   "npctranslator.card.ollama.again": "Ver de novo",
   "npctranslator.card.ollama.get": "Baixar o Ollama",

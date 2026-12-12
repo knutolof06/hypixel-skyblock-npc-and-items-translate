@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "这台电脑上没有运行Ollama。",
   "npctranslator.error.ollama_model": "还没选择Ollama模型。请在它的卡片上选一个。",
   "npctranslator.error.no_player": "在 Linux 上朗读需要音频播放器。请安装 mpv、ffmpeg 或 sox。",
+  "npctranslator.error.no_credit": "%s 需要余额才能执行此操作。请充值或选择免费模型。",
+  "npctranslator.card.paid": "非免费，会使用你 OpenRouter 账户的余额。",
   "npctranslator.card.model": "模型",
   "npctranslator.card.ollama.again": "重新查找",
   "npctranslator.card.ollama.get": "获取Ollama",

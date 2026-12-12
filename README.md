@@ -109,7 +109,7 @@ You have full control over the translation backend through the configuration men
 | 🤖 **Gemini AI** | Google's latest Gemini models (e.g. Gemini 3.5 Flash-Lite, 3.8 Flash). Excellent contextual understanding and formatting retention. Get a free API key at [Google AI Studio](https://aistudio.google.com). |
 | ⚡ **Groq AI** | Ultra-fast LLMs (GPT OSS 120B, Qwen3.8) to contextually understand Minecraft and MMO terminology. Get a free API key at [console.groq.com](https://console.groq.com). |
 | 🌪️ **Mistral AI** | Mistral's powerful models (Mistral Small, Mistral Large, Ministral). Reliable and high quality. Get a free API key at [console.mistral.ai](https://console.mistral.ai). |
-| 🌍 **OpenRouter AI** | Free models (Gemma, Nemotron and whatever OpenRouter picks automatically) through a single API. Get a key at [openrouter.ai](https://openrouter.ai). |
+| 🌍 **OpenRouter AI** | Free models (Gemma, Nemotron and whatever OpenRouter picks automatically) through a single API. Also DeepSeek, Qwen, GLM, MiniMax and Kimi, which need credit on your OpenRouter account. Get a key at [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | No API key required! Enjoy unlimited, fast, and completely free translations with zero setup. |
 | 🏠 **Ollama** | Runs on your own computer: no key, no limit, no internet. Install [Ollama](https://ollama.com), download a model, then pick it on the Ollama card. |
 

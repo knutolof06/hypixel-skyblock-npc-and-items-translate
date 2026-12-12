@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama läuft auf diesem Computer nicht.",
   "npctranslator.error.ollama_model": "Noch kein Ollama-Modell gewählt. Wähle eins auf seiner Karte.",
   "npctranslator.error.no_player": "Unter Linux braucht das Vorlesen ein Abspielprogramm. Installiere mpv, ffmpeg oder sox.",
+  "npctranslator.error.no_credit": "%s braucht dafür Guthaben. Lade es auf oder wähle ein kostenloses Modell.",
+  "npctranslator.card.paid": "Nicht kostenlos. Verbraucht Guthaben deines OpenRouter-Kontos.",
   "npctranslator.card.model": "Modell",
   "npctranslator.card.ollama.again": "Neu suchen",
   "npctranslator.card.ollama.get": "Ollama holen",

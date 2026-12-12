@@ -7,6 +7,7 @@ import com.google.gson.JsonObject;
 import com.npctranslator.config.ModConfig;
 import com.npctranslator.config.ModConfig.Dialect;
 import com.npctranslator.config.ModConfig.Model;
+import com.npctranslator.config.ModConfig.OpenRouterModel;
 import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.translate.TranslateException.Reason;
 
@@ -184,12 +185,8 @@ public final class Translator {
     // ---- AI engines ---------------------------------------------------------------------
 
     private String throughModels(String content, String prompt, TranslationProvider provider, ModConfig settings) throws TranslateException {
-        Model[] models = ModConfig.models(provider);
-        int first = ((Enum<?>) settings.model(provider)).ordinal();
-        int attempts = settings.autoFallbackOnLimit ? Math.min(models.length, MAX_MODELS_PER_REQUEST) : 1;
         TranslateException last = null;
-        for (int i = 0; i < attempts; i++) {
-            Model model = models[(first + i) % models.length];
+        for (Model model : candidates(provider, settings)) {
             HttpRequest request = provider == TranslationProvider.GEMINI
                     ? geminiRequest(model, prompt, content, settings)
                     : chatRequest(provider, model, prompt, content, settings);
@@ -197,10 +194,24 @@ public final class Translator {
             if (reply.status() == 200) {
                 return provider == TranslationProvider.GEMINI ? geminiText(reply.body()) : chatText(reply.body(), provider);
             }
-            last = new TranslateException(reasonFor(reply), provider, "HTTP " + reply.status() + ", " + model.id());
+            last = new TranslateException(reply.status() == 402 && provider == TranslationProvider.OPENROUTER ? Reason.NO_CREDIT : reasonFor(reply),
+                    provider, "HTTP " + reply.status() + ", " + model.id());
             if (!anotherModelMayWork(reply)) break;
         }
         throw last;
+    }
+
+    /** The chosen model, then those that may stand in for it. Never one that costs money: only the player may choose that. */
+    private static List<Model> candidates(TranslationProvider provider, ModConfig settings) {
+        Model[] models = ModConfig.models(provider);
+        int first = ((Enum<?>) settings.model(provider)).ordinal();
+        List<Model> candidates = new ArrayList<>(List.of(models[first]));
+        if (!settings.autoFallbackOnLimit) return candidates;
+        for (int i = 1; i < models.length && candidates.size() < MAX_MODELS_PER_REQUEST; i++) {
+            Model model = models[(first + i) % models.length];
+            if (!model.paid()) candidates.add(model);
+        }
+        return candidates;
     }
 
     /** Busy, over its limit, or retired by the provider. */
@@ -221,6 +232,13 @@ public final class Translator {
 
     private HttpRequest chatRequest(TranslationProvider provider, Model model, String prompt, String content, ModConfig settings) throws TranslateException {
         JsonObject body = conversation(model.id(), prompt, content);
+        if (model instanceof OpenRouterModel routed && routed.thinking != null) {
+            JsonObject reasoning = new JsonObject();
+            reasoning.addProperty("effort", routed.thinking);
+            body.add("reasoning", reasoning);
+            // Room for a translation and a little thinking. Without a limit OpenRouter wants credit for the longest answer possible.
+            body.addProperty("max_tokens", 1000 + 2 * content.length());
+        }
         String url = switch (provider) {
             case GROQ -> "https://api.groq.com/openai/v1/chat/completions";
             case MISTRAL -> "https://api.mistral.ai/v1/chat/completions";

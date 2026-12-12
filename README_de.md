@@ -109,7 +109,7 @@ Wählen Sie Ihre bevorzugte Engine im Konfigurationsmenü (`/translate`, ModMenu
 | 🤖 **Gemini AI** | Googles neueste Gemini-Modelle (Gemini 3.5 Flash-Lite, 3.8 Flash usw.). Kostenloser API-Schlüssel auf [Google AI Studio](https://aistudio.google.com). |
 | ⚡ **Groq AI** | Extrem schnelle LLMs (GPT OSS 120B, Qwen3.8) für optimales Minecraft-Kontextverständnis. Kostenloser API-Schlüssel auf [console.groq.com](https://console.groq.com). |
 | 🌪️ **Mistral AI** | Leistungsstarke Modelle von Mistral (Mistral Small, Mistral Large usw.). Kostenloser API-Schlüssel auf [console.mistral.ai](https://console.mistral.ai). |
-| 🌍 **OpenRouter AI** | Kostenlose Modelle (Gemma, Nemotron und die automatische Auswahl von OpenRouter) über eine einzige API. Schlüssel erhältlich auf [openrouter.ai](https://openrouter.ai). |
+| 🌍 **OpenRouter AI** | Kostenlose Modelle (Gemma, Nemotron und die automatische Auswahl von OpenRouter) über eine einzige API. Dazu DeepSeek, Qwen, GLM, MiniMax und Kimi, die Guthaben auf deinem OpenRouter-Konto brauchen. Schlüssel erhältlich auf [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | Kein API-Schlüssel erforderlich! Unbegrenzt, schnell und völlig kostenlos. |
 | 🏠 **Ollama** | Läuft auf deinem eigenen Computer: kein Schlüssel, kein Limit, kein Internet. [Ollama](https://ollama.com) installieren, ein Modell laden und auf der Ollama-Karte auswählen. |
 

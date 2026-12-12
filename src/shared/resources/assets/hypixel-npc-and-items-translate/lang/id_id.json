@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama tidak berjalan di komputer ini.",
   "npctranslator.error.ollama_model": "Belum ada model Ollama yang dipilih. Pilih satu di kartunya.",
   "npctranslator.error.no_player": "Di Linux, pembacaan suara membutuhkan pemutar audio. Pasang mpv, ffmpeg, atau sox.",
+  "npctranslator.error.no_credit": "%s membutuhkan saldo untuk ini. Isi saldo atau pilih model gratis.",
+  "npctranslator.card.paid": "Tidak gratis. Memakai saldo akun OpenRouter kamu.",
   "npctranslator.card.model": "Model",
   "npctranslator.card.ollama.again": "Cari lagi",
   "npctranslator.card.ollama.get": "Unduh Ollama",

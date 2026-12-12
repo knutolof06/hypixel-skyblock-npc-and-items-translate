@@ -109,7 +109,7 @@
 | 🤖 **Gemini AI** | Новейшие модели Gemini от Google (Gemini 3.5 Flash-Lite, 3.8 Flash и др.). Бесплатный ключ на [Google AI Studio](https://aistudio.google.com). |
 | ⚡ **Groq AI** | Сверхбыстрые модели LLM (GPT OSS 120B, Qwen3.8) для точного понимания игрового контекста. Бесплатный ключ на [console.groq.com](https://console.groq.com). |
 | 🌪️ **Mistral AI** | Мощные модели Mistral (Mistral Small, Mistral Large и др.). Бесплатный ключ на [console.mistral.ai](https://console.mistral.ai). |
-| 🌍 **OpenRouter AI** | Бесплатные модели (Gemma, Nemotron и автоматический выбор OpenRouter) через единый API. Ключ на [openrouter.ai](https://openrouter.ai). |
+| 🌍 **OpenRouter AI** | Бесплатные модели (Gemma, Nemotron и автоматический выбор OpenRouter) через единый API. А также DeepSeek, Qwen, GLM, MiniMax и Kimi: для них нужны средства на счёте OpenRouter. Ключ на [openrouter.ai](https://openrouter.ai). |
 | 🌐 **Google Translate** | API-ключ не требуется! Неограниченный, быстрый и абсолютно бесплатный перевод. |
 | 🏠 **Ollama** | Работает на твоём компьютере: без ключа, лимитов и интернета. Установи [Ollama](https://ollama.com), скачай модель и выбери её на карточке Ollama. |
 

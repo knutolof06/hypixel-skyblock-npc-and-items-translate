@@ -1,6 +1,7 @@
 package com.npctranslator.translate;
 
 import com.npctranslator.config.ModConfig;
+import com.npctranslator.config.ModConfig.OpenRouterModel;
 import com.npctranslator.config.ModConfig.TranslationProvider;
 import com.npctranslator.translate.TranslateException.Reason;
 import com.npctranslator.translate.Translator.Reply;
@@ -157,6 +158,43 @@ class TranslatorTest {
         TranslateException error = assertThrows(TranslateException.class, () -> translator.chatLine("Hello", TURKISH, TranslationProvider.GOOGLE));
         assertEquals(Reason.FAILED, error.reason);
         assertEquals(3, sent.size());
+    }
+
+    @Test
+    void nothingCostsMoneyUnlessThePlayerChoseIt() {
+        giveEveryEngineAKey();
+        for (OpenRouterModel model : OpenRouterModel.values()) {
+            config.openRouterModel = model;
+            sent.clear();
+            for (int i = 0; i < 4; i++) replies.add(new Reply(429, ""));
+            assertThrows(TranslateException.class, () -> translator.chatLine("Hello", TURKISH, TranslationProvider.OPENROUTER));
+            assertEquals(4, sent.size());
+            assertTrue(body(sent.get(0)).contains("\"" + model.id() + "\""));
+            for (HttpRequest standIn : sent.subList(1, 4)) {
+                assertTrue(body(standIn).contains("free\""), body(standIn));
+                assertFalse(body(standIn).contains("reasoning"));
+            }
+        }
+    }
+
+    @Test
+    void aPaidModelIsToldNotToThinkLong() throws Exception {
+        giveEveryEngineAKey();
+        config.openRouterModel = OpenRouterModel.DEEPSEEK_V4_1_FLASH;
+        replies.add(answer(TranslationProvider.OPENROUTER, "Merhaba"));
+        assertEquals("Merhaba", translator.chatLine("Hello", TURKISH, TranslationProvider.OPENROUTER));
+        assertTrue(body(sent.get(0)).contains("\"reasoning\":{\"effort\":\"none\"}"));
+        assertTrue(body(sent.get(0)).contains("\"max_tokens\":1010"));
+    }
+
+    @Test
+    void missingCreditIsNamedAndNotHidden() {
+        giveEveryEngineAKey();
+        config.openRouterModel = OpenRouterModel.KIMI_K3_1_PRO;
+        replies.add(new Reply(402, "{}"));
+        TranslateException error = assertThrows(TranslateException.class, () -> translator.chatLine("Hello", TURKISH, TranslationProvider.OPENROUTER));
+        assertEquals(Reason.NO_CREDIT, error.reason);
+        assertEquals(1, sent.size());
     }
 
     @Test

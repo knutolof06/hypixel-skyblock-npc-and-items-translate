@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "このパソコンでOllamaが動いていません。",
   "npctranslator.error.ollama_model": "Ollamaのモデルがまだ選ばれていません。カードで選んでください。",
   "npctranslator.error.no_player": "Linuxで読み上げるには音声プレーヤーが必要です。mpv、ffmpeg、soxのいずれかをインストールしてください。",
+  "npctranslator.error.no_credit": "%sの利用には残高が必要です。残高を追加するか、無料のモデルを選んでください。",
+  "npctranslator.card.paid": "無料ではありません。OpenRouterアカウントの残高を使います。",
   "npctranslator.card.model": "モデル",
   "npctranslator.card.ollama.again": "もう一度探す",
   "npctranslator.card.ollama.get": "Ollamaを入手",

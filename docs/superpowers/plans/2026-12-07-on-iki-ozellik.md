@@ -47,7 +47,7 @@
 
 GitHub'a gönderildi, Modrinth'te yayında (7 Aralık 2026). 1.8.1 (26.3'te fare tıkları) hazır, yalnız 26.3 için yüklenecek. 26.3 oyun testi `-Dmax.bg.threads=1` ile burada çalışıyor ve geçiyor. Gerçek Ollama ve Linux'ta ses tonu denenmedi.
 
-**1.8.2 (12 Aralık 2026):** Minecraft 26.4 desteği ve sesli okumada NPC adının tekrarlanmaması. Beş sürüm derlendi; oyun testi 1.21.11, 26.3 ve 26.4'te geçti, 26.1 ve 26.2'de bu sürümle çalıştırılmadı. 26.4 testi OpenGL ile çalışıyor: Vulkan'da pencere büyüyünce NVIDIA sürücüsü (621.47) oyunun kendi ekranlarında da çöküyor. GitHub'a gönderilmedi, Modrinth'e yüklenmedi.
+**1.8.2 (12 Aralık 2026):** Minecraft 26.4 desteği ve sesli okumada NPC adının tekrarlanmaması. Beş sürüm derlendi; oyun testi 1.21.11, 26.3 ve 26.4'te geçti, 26.1 ve 26.2'de bu sürümle çalıştırılmadı. 26.4 testi OpenGL ile çalışıyor: Vulkan'da pencere büyüyünce NVIDIA sürücüsü (621.47) oyunun kendi ekranlarında da çöküyor. Ayrıca Linux'ta ses programı yoksa uyarı ve OpenRouter'da beş ücretli Çinli model (DeepSeek, Qwen, GLM, MiniMax, Kimi); anahtar olmadığı için gerçek çeviriyle denenmedi. Bu eklerle oyun testi 26.4 ve 1.21.11'de geçti. GitHub'a gönderilmedi, Modrinth'e yüklenmedi.
 
 ## Açık Sorular / Bekleyen Onaylar
 

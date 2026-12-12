@@ -86,7 +86,8 @@ public final class ChatTranslator {
         HEARD.put(id, new Heard(text.copy(), speaker == null ? null : CallLog.hear(speaker, said)));
         ChatBubbleManager.onChatMessage(id, plain);
 
-        if (config.autoTranslateChat && (npc || !config.onlyTranslateNpcChat) && IN_FLIGHT.size() < AUTO_QUEUE) {
+        if (config.autoTranslateChat && (npc || !config.onlyTranslateNpcChat) && IN_FLIGHT.size() < AUTO_QUEUE
+                && (!config.isPaid(config.chatTranslationProvider) || Allowance.AUTOMATIC.take(plain.length(), System.currentTimeMillis()))) {
             translate(id, true);
             // An invisible mark, so the finished translation finds this line again.
             return Component.empty().append(text.copy()).append(Component.literal("​").withStyle(clickable(TRANSLATE + id)));

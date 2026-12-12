@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama is not running on this computer.",
   "npctranslator.error.ollama_model": "No Ollama model chosen yet. Pick one on its card.",
   "npctranslator.error.no_player": "Reading aloud needs a sound player on Linux. Install mpv, ffmpeg or sox.",
+  "npctranslator.error.no_credit": "%s needs credit for this. Add some, or choose a free model.",
+  "npctranslator.card.paid": "Not free. It uses credit from your OpenRouter account.",
   "npctranslator.card.model": "Model",
   "npctranslator.card.ollama.again": "Look again",
   "npctranslator.card.ollama.get": "Get Ollama",

@@ -9,6 +9,7 @@ public class TranslateException extends Exception {
         NO_KEY("npctranslator.error.no_key"),
         BAD_KEY("npctranslator.error.api_key_invalid"),
         LIMIT("npctranslator.error.api_limit_exceeded"),
+        NO_CREDIT("npctranslator.error.no_credit"),
         OFFLINE("npctranslator.error.offline"),
         FAILED("npctranslator.error.api_general");
 

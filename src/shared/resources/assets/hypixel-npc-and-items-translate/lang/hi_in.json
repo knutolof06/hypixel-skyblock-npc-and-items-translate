@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "इस कंप्यूटर पर Ollama नहीं चल रहा।",
   "npctranslator.error.ollama_model": "अभी Ollama मॉडल नहीं चुना। उसके कार्ड पर से एक चुनो।",
   "npctranslator.error.no_player": "Linux पर ज़ोर से पढ़ने के लिए एक ऑडियो प्लेयर चाहिए। mpv, ffmpeg या sox इंस्टॉल करें।",
+  "npctranslator.error.no_credit": "इसके लिए %s को बैलेंस चाहिए। बैलेंस जोड़ें या कोई मुफ़्त मॉडल चुनें।",
+  "npctranslator.card.paid": "मुफ़्त नहीं है। यह आपके OpenRouter खाते का बैलेंस इस्तेमाल करता है।",
   "npctranslator.card.model": "मॉडल",
   "npctranslator.card.ollama.again": "फिर से देखो",
   "npctranslator.card.ollama.get": "Ollama पाओ",

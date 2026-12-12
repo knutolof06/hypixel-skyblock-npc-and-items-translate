@@ -93,8 +93,14 @@ class Card {
                 Model[] models = ModConfig.models(provider);
                 for (int i = 0; i < models.length; i++) {
                     Model model = models[i];
-                    parts.add(new Choice(10, line(2 + i) - 2, 216, Component.literal(model.label()),
-                            () -> ModConfig.INSTANCE.model(provider) == model, () -> ModConfig.INSTANCE.setModel(model)));
+                    boolean columns = models.length > MODELS;
+                    parts.add(new Choice(i < MODELS ? 10 : 122, line(2 + i % MODELS) - 2, columns ? 106 : 216, Component.literal(model.label()),
+                            () -> ModConfig.INSTANCE.model(provider) == model, () -> ModConfig.INSTANCE.setModel(model)) {
+                        @Override
+                        Component note() {
+                            return model.paid() ? text("paid") : super.note();
+                        }
+                    });
                 }
             }
             testWidth = Math.min(Part.widthOf(font, text("test")) + 8, 100);
@@ -302,7 +308,7 @@ class Card {
     }
 
     /** A box to cross in pencil. */
-    static final class Choice extends Written {
+    static class Choice extends Written {
         private final Component label;
         private final BooleanSupplier chosen;
         private final Runnable choose;

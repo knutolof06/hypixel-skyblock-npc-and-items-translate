@@ -125,6 +125,8 @@
   "npctranslator.error.ollama_off": "Ollama không chạy trên máy tính này.",
   "npctranslator.error.ollama_model": "Chưa chọn mô hình Ollama. Hãy chọn một mô hình trên thẻ.",
   "npctranslator.error.no_player": "Trên Linux, tính năng đọc to cần một trình phát âm thanh. Hãy cài mpv, ffmpeg hoặc sox.",
+  "npctranslator.error.no_credit": "%s cần số dư cho việc này. Hãy nạp thêm hoặc chọn một mô hình miễn phí.",
+  "npctranslator.card.paid": "Không miễn phí. Dùng số dư trong tài khoản OpenRouter của bạn.",
   "npctranslator.card.model": "Mô hình",
   "npctranslator.card.ollama.again": "Tìm lại",
   "npctranslator.card.ollama.get": "Tải Ollama",
