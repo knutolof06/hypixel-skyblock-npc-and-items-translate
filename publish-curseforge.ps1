@@ -3,7 +3,7 @@
 #   .\publish-curseforge.ps1                  yukler
 #   .\publish-curseforge.ps1 -Versions 26.4   yalniz bu Minecraft surumunun jar dosyasini yukler
 # Jeton: https://authors.curseforge.com/#/settings/api-tokens
-# CurseForge sayfa aciklamasini ve resimleri bu yoldan almaz, onlar sitede elle girilir.
+# CurseForge sayfa aciklamasini ve resimleri bu yoldan almaz, onlar sitede elle girilir: docs\curseforge-page.md
 # Yuklenenler jar klasorundeki curseforge-<proje>.json dosyasina yazilir. Yarida kalirsa tekrar calistirilabilir:
 # yuklenmis olanlar atlanir. Yanit hic gelmezse betik durur ve once siteye bakilmasini ister.
 param(
